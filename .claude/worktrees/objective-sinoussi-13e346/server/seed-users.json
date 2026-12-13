@@ -1,0 +1,37 @@
+[
+  {
+    "email": "maria.santos@example.com",
+    "name": "Maria Santos",
+    "role": "mother"
+  },
+  {
+    "email": "nina.flores@example.com",
+    "name": "Nina Flores",
+    "role": "mother"
+  },
+  {
+    "email": "b.reyes@bhw.example",
+    "name": "Brenda Reyes",
+    "role": "bhw"
+  },
+  {
+    "email": "c.lim@rhu.example",
+    "name": "Corazon Lim",
+    "role": "midwife"
+  },
+  {
+    "email": "a.okafor@rhu.example",
+    "name": "Dr. Adaeze Okafor",
+    "role": "physician"
+  },
+  {
+    "email": "rhu.admin@rhu.example",
+    "name": "RHU Administrator",
+    "role": "rhu_admin"
+  },
+  {
+    "email": "admin@example.com",
+    "name": "System Administrator",
+    "role": "sysadmin"
+  }
+]

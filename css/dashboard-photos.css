@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════════════════════════
+   DASHBOARD PHOTOS
+   Pictures of mothers and babies on every dashboard except the
+   administrator's. They are free Pexels photos loaded by URL, like the
+   ones on the landing page. They only decorate, so the images have empty
+   alt text, and a soft tint shows in their place if one cannot load.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── The greeting as a card with a photo on the right ───────────
+   Doctor, caretaker and BHW (.pov-greeting-bar) and the mother
+   (.patient-welcome). */
+
+.page.app-page .pov-greeting-bar.dash-hero,
+#page-dashboard .patient-welcome.dash-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 40%);
+  grid-template-areas:
+    "copy photo"
+    "actions photo";
+  align-content: center;
+  gap: 16px 32px;
+  padding: 22px 22px 22px 32px;
+  border: 1px solid #e2ddd7;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 0% 0%, #eef7f3 0 150px, transparent 151px),
+    radial-gradient(circle at 46% 120%, #e8f3ed 0 110px, transparent 111px),
+    #fff;
+  box-shadow: 0 1px 3px rgba(15, 26, 20, .04), 0 12px 32px rgba(15, 26, 20, .06);
+}
+
+.page.app-page .pov-greeting-bar.dash-hero { margin: 0 32px; }
+#page-dashboard .patient-welcome.dash-hero { margin-bottom: 18px; }
+
+.dash-hero > div:first-child { grid-area: copy; align-self: end; min-width: 0; }
+.dash-hero > .pov-greeting-actions,
+.dash-hero > .patient-welcome-actions { grid-area: actions; align-self: start; padding-top: 0; }
+
+.dash-hero-photo {
+  position: relative;
+  grid-area: photo;
+  min-height: 210px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #e4f2ec 0%, #cfe7de 100%);
+}
+
+.dash-hero-photo img,
+.pregnancy-photo img,
+.mw-hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A white circle with a heart, like the badge on the reference's photo cards */
+.dash-photo-heart {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: #2f7d62;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(15, 26, 20, .12);
+}
+
+/* Where each photo's subject sits */
+#provider-overview .dash-hero-photo img { object-position: 50% 50%; }
+#page-caretaker .dash-hero-photo img { object-position: 50% 30%; }
+#page-bhw .dash-hero-photo img { object-position: 30% 78%; }
+
+/* ── Mother: a sleeping newborn with her weeks ───────────────── */
+
+.dash-baby { background: #f6f3ee; }
+.dash-baby img { object-position: 35% 50%; }
+
+.dash-week-chips {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.dash-week-chip {
+  position: absolute;
+  display: flex;
+  min-width: 112px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px 11px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .78);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(15, 26, 20, .12);
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.dash-week-chip strong { color: #0f1a14; font-size: 28px; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+.dash-week-chip--done { top: 14px; right: 14px; transform: rotate(5deg); }
+.dash-week-chip--left { bottom: 14px; left: 14px; transform: rotate(-5deg); }
+
+/* ── Mother: the pregnancy timeline photo with the week bar on it ─ */
+
+.pregnancy-photo {
+  position: relative;
+  height: 220px;
+  margin: 2px 0 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #e4f2ec 0%, #cfe7de 100%);
+}
+.pregnancy-photo img { object-position: 50% 42%; }
+
+.pregnancy-photo-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #0f1a14;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pregnancy-photo-label .dash-photo-heart {
+  position: static;
+  width: 28px;
+  height: 28px;
+  background: #e4f2ec;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+/* The share of the 40 weeks done (28 of 40 is about .71); the bar and the
+   week marker both follow it */
+.pregnancy-photo-track {
+  --week-progress: .71;
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  padding: 12px 16px 9px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.pregnancy-photo-track .pregnancy-progress-track { height: 10px; background: rgba(15, 26, 20, .1); }
+.pregnancy-photo-track .pregnancy-progress-track span { width: calc(var(--week-progress) * 100%); }
+.pregnancy-photo-track .pregnancy-progress-labels { margin-top: 8px; color: #4b5563; font-size: 11px; font-weight: 600; }
+.pregnancy-photo-track .pregnancy-progress-labels span { white-space: nowrap; }
+
+.pregnancy-progress-thumb {
+  position: absolute;
+  top: 5px;
+  left: calc(16px + (100% - 32px) * var(--week-progress));
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #1a3c34;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(15, 26, 20, .28);
+  transform: translateX(-50%);
+}
+
+/* ── Midwife: a mother with her newborn inside the plum banner ── */
+
+#provider-midwife-overview .mw-hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(170px, .55fr) minmax(0, 1fr);
+}
+
+.mw-hero-photo {
+  position: relative;
+  align-self: stretch;
+  min-height: 170px;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, .3);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .12);
+}
+.mw-hero-photo img { object-position: 50% 40%; }
+
+/* ── Smaller screens ─────────────────────────────────────────── */
+
+@media (max-width: 1180px) {
+  #provider-midwife-overview .mw-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, .8fr);
+  }
+  #provider-midwife-overview .mw-hero-stats { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 899px) {
+  .page.app-page .pov-greeting-bar.dash-hero { margin: 22px 20px 0; }
+}
+
+@media (max-width: 760px) {
+  /* The photo becomes a banner above the greeting */
+  .page.app-page .pov-greeting-bar.dash-hero,
+  #page-dashboard .patient-welcome.dash-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "photo"
+      "copy"
+      "actions";
+    gap: 14px;
+    padding: 12px 12px 20px;
+    border-radius: 24px;
+  }
+  .dash-hero > div:first-child,
+  .dash-hero > .pov-greeting-actions,
+  .dash-hero > .patient-welcome-actions { padding-inline: 8px; }
+  .dash-hero-photo { min-height: 190px; border-radius: 18px; }
+
+  #provider-midwife-overview .mw-hero { grid-template-columns: minmax(0, 1fr); }
+  #provider-midwife-overview .mw-hero-stats { grid-template-columns: 1fr 1fr; }
+  .mw-hero-photo { order: -1; min-height: 180px; }
+
+  .pregnancy-photo { height: 200px; }
+}
+
+@media (max-width: 420px) {
+  .dash-week-chip { min-width: 96px; padding: 8px 11px 9px; font-size: 11px; }
+  .dash-week-chip strong { font-size: 23px; }
+  .pregnancy-photo-track { padding-inline: 12px; }
+  .pregnancy-photo-track .pregnancy-progress-labels { font-size: 10px; }
+  .pregnancy-progress-thumb { left: calc(12px + (100% - 24px) * var(--week-progress)); }
+}

@@ -1,0 +1,424 @@
+/* admin-manage.css — the administrator's mothers, schedules, high-risk, reports, settings and activity panels. */
+
+/* ── Shared pieces ─────────────────────────────────────────── */
+
+.am-section-title {
+  margin: 28px 0 12px;
+  color: var(--txt-head, #0f1a14);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.am-stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.am-stat-row:empty { display: none; }
+
+.am-stat {
+  padding: 14px 16px;
+  border: 1px solid var(--border, #e2ddd7);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.am-stat-label { margin: 0; color: var(--txt-muted, #6b7280); font-size: 12.5px; font-weight: 600; }
+.am-stat-value { margin: 4px 0 0; color: var(--txt-head, #0f1a14); font-size: 26px; font-weight: 800; line-height: 1.1; }
+.am-stat-meta { margin: 4px 0 0; color: var(--txt-light, #9ca3af); font-size: 12px; }
+.am-stat-alert { border-color: #f3c3bb; background: #fff7f5; }
+.am-stat-alert .am-stat-value { color: #b42318; }
+.am-stat-warn { border-color: #f1dcae; background: #fffbf2; }
+.am-stat-warn .am-stat-value { color: #9a6200; }
+
+.am-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+.am-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e9f3ee;
+  color: #1a3c34;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.am-chip-alert { background: #fde7e4; color: #b42318; }
+.am-chip-warn { background: #fdf1d8; color: #8a5a00; }
+.am-chip-ok { background: #dcf2e5; color: #0d6b38; }
+.am-chip-muted { background: #f0eeea; color: #6b7280; }
+
+.am-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border, #e2ddd7);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--txt-head, #0f1a14);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.am-btn:hover { background: #f6f3ee; }
+.am-btn-primary { border-color: #1a3c34; background: #1a3c34; color: #fff; }
+.am-btn-primary:hover { background: #0f2920; }
+
+.am-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1a3c34;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.am-row-sub { display: block; margin-top: 2px; color: var(--txt-muted, #6b7280); font-size: 12px; font-weight: 500; }
+
+.am-status-select {
+  padding: 5px 8px;
+  border: 1px solid var(--border, #e2ddd7);
+  border-radius: 9px;
+  background: #fff;
+  font: inherit;
+  font-size: 12.5px;
+}
+
+/* The accounts table's fixed widths are for its five columns: these tables set their own, at a readable size. */
+.accounts-table.am-table th { padding: 14px 16px; font-size: 12px; }
+.accounts-table.am-table th:last-child { text-align: left; }
+.accounts-table.am-table td { height: auto; padding: 14px 16px; font-size: 13.5px; vertical-align: top; }
+.accounts-table.am-table tbody tr:hover { background: #faf8f5; }
+.am-table .account-actions { flex-wrap: wrap; justify-content: flex-start; }
+.am-table .account-identity span { font-size: 12px; }
+.am-table .account-avatar { width: 36px; height: 36px; font-size: 12.5px; }
+
+#admin-mothers .am-table { min-width: 980px; }
+#admin-mothers .am-table th:nth-child(1) { width: 26%; }
+#admin-mothers .am-table th:nth-child(2) { width: 19%; }
+#admin-mothers .am-table th:nth-child(3) { width: 12%; }
+#admin-mothers .am-table th:nth-child(4) { width: 17%; }
+#admin-mothers .am-table th:nth-child(5) { width: 14%; }
+#admin-mothers .am-table th:nth-child(6) { width: 12%; }
+
+#admin-schedules .am-table { min-width: 900px; }
+#admin-schedules .am-table th:nth-child(1) { width: 15%; }
+#admin-schedules .am-table th:nth-child(2) { width: 20%; }
+#admin-schedules .am-table th:nth-child(3) { width: 27%; }
+#admin-schedules .am-table th:nth-child(4) { width: 18%; }
+#admin-schedules .am-table th:nth-child(5) { width: 20%; }
+
+#amSettingsOut .am-table { table-layout: auto; min-width: 860px; }
+#amSettingsOut .am-table th { width: auto; }
+
+#ovCare .am-stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { #ovCare .am-stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.am-heading-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.am-month {
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border-field, #ccc8c0);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+}
+
+.am-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.am-filters label {
+  display: grid;
+  gap: 4px;
+  color: var(--txt-muted, #6b7280);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.am-filters input,
+.am-filters select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-field, #ccc8c0);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--txt-head, #0f1a14);
+  font: inherit;
+  font-size: 13px;
+}
+
+.am-activity-filters { margin: 0 0 16px; }
+.am-activity-filters input[type="search"] { min-width: 220px; }
+
+.am-card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* ── Overview: maternal health ─────────────────────────────── */
+
+.am-ov-care:empty { display: none; }
+
+.am-ov-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+#admin-overview .am-ov-grid .ov-card { margin: 0; }
+#admin-overview .ov-role-row + .ov-role-row { margin-top: 0; }
+#admin-overview .am-track-muted span { background: #c9c3ba; }
+
+.am-fact-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+.am-fact-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--txt-body, #374151);
+  font-size: 13px;
+}
+
+.am-fact-list strong { color: var(--txt-head, #0f1a14); }
+.am-quick-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+/* ── Account detail ───────────────────────────────────────── */
+
+.am-subhead { margin: 18px 0 8px; font-size: 14px; font-weight: 800; }
+.am-mini-activity { display: grid; gap: 6px; max-height: 220px; overflow: auto; }
+
+.am-mini-row {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f7f6f3;
+  font-size: 12.5px;
+}
+
+.am-mini-row span { color: var(--txt-muted, #6b7280); }
+
+/* ── Dialogs ──────────────────────────────────────────────── */
+
+.am-record-dialog {
+  width: min(980px, calc(100vw - 32px));
+  overflow: auto;
+  padding: 24px 26px 22px;
+}
+
+.am-record-dialog > .am-chips { margin: 12px 0 4px; }
+
+.am-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px 18px;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f7f6f3;
+}
+
+.am-facts dt { color: var(--txt-muted, #6b7280); font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.am-facts dd { margin: 2px 0 0; color: var(--txt-head, #0f1a14); font-size: 13.5px; font-weight: 600; }
+
+.am-record-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.am-record-section {
+  padding: 14px 16px;
+  border: 1px solid var(--border, #e2ddd7);
+  border-radius: 14px;
+}
+
+.am-record-section h3 { margin: 0 0 10px; font-size: 14px; font-weight: 800; }
+
+.am-record-list { display: grid; gap: 10px; max-height: 260px; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.am-record-list li { padding-bottom: 10px; border-bottom: 1px solid #f0ece6; font-size: 13px; }
+.am-record-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+.am-record-list small { display: block; margin-top: 2px; color: var(--txt-muted, #6b7280); font-size: 12px; }
+.am-record-list p { margin: 4px 0 0; color: var(--txt-body, #374151); }
+
+.am-record-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+.am-dialog .na-single-check { align-items: center; }
+
+/* ── Clinic sessions ──────────────────────────────────────── */
+
+.am-session-list { display: grid; gap: 18px; }
+.am-session-day h3 { margin: 0 0 8px; color: var(--txt-muted, #6b7280); font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+
+.am-session {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border, #e2ddd7);
+  border-radius: 12px;
+}
+
+.am-session + .am-session { margin-top: 8px; }
+.am-session.is-cancelled { opacity: .6; }
+.am-session-time { font-size: 13px; font-weight: 800; }
+.am-session-body strong { display: block; font-size: 14px; }
+.am-session-body small { color: var(--txt-muted, #6b7280); font-size: 12px; }
+.am-session-body p { margin: 4px 0 0; font-size: 12.5px; color: var(--txt-body, #374151); }
+
+/* ── High risk ────────────────────────────────────────────── */
+
+.am-risk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.am-risk-card .admin-card-heading h2 i { color: #b42318; }
+.am-risk-card .am-record-list { max-height: 340px; }
+
+/* ── Reports ──────────────────────────────────────────────── */
+
+.am-report-sheet {
+  padding: 28px 30px;
+  border: 1px solid var(--border, #e2ddd7);
+  border-radius: 18px;
+  background: #fff;
+}
+
+.am-report-head h2 { margin: 4px 0 6px; font-size: 22px; }
+.am-report-head p { margin: 0; color: var(--txt-muted, #6b7280); font-size: 13px; }
+.am-report-sheet h3 { margin: 24px 0 10px; font-size: 15px; font-weight: 800; }
+
+.am-report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.am-report-cell {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f7f6f3;
+}
+
+.am-report-cell strong { font-size: 22px; }
+.am-report-cell span { color: var(--txt-muted, #6b7280); font-size: 12.5px; }
+
+.am-report-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.am-report-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.am-report-table th { padding: 8px 10px; border-bottom: 2px solid #e2ddd7; text-align: left; color: var(--txt-muted, #6b7280); font-size: 12px; }
+.am-report-table td { padding: 8px 10px; border-bottom: 1px solid #f0ece6; }
+.am-report-note { margin: 12px 0 0; color: var(--txt-muted, #6b7280); font-size: 12.5px; }
+
+@media print {
+  body.am-printing * { visibility: hidden; }
+  body.am-printing #amReportOut,
+  body.am-printing #amReportOut * { visibility: visible; }
+  body.am-printing #amReportOut { position: absolute; inset: 0; }
+  body.am-printing .am-report-sheet { border: 0; padding: 0; }
+  body.am-printing .am-report-cell { border: 1px solid #ddd; background: none; }
+}
+
+/* ── Settings ─────────────────────────────────────────────── */
+
+#amSettingsOut .admin-card { margin-top: 4px; }
+
+.am-announcements { display: grid; gap: 12px; }
+
+.am-announcement {
+  padding: 14px 16px;
+  border: 1px solid var(--border, #e2ddd7);
+  border-left: 4px solid #5aa187;
+  border-radius: 12px;
+}
+
+.am-announcement.am-priority-important { border-left-color: #d69e2e; }
+.am-announcement.am-priority-urgent { border-left-color: #c53030; }
+.am-announcement p { margin: 6px 0; color: var(--txt-body, #374151); font-size: 13.5px; white-space: pre-line; }
+.am-announcement small { display: block; margin-bottom: 8px; color: var(--txt-muted, #6b7280); font-size: 12px; }
+
+.am-settings-form { display: grid; gap: 14px; max-width: 560px; }
+.am-settings-form .na-field input { width: 100%; }
+
+.am-switch-row { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.am-switch-row input { width: 18px; height: 18px; accent-color: #1a3c34; }
+
+/* ── Activity log and bell ────────────────────────────────── */
+
+#auditEventStream .am-event-warn h3 { color: #b42318; }
+.am-bell-panel .na-notify-head + div { margin-bottom: 6px; }
+.am-bell-panel .am-clickable { cursor: pointer; }
+.am-bell-panel .am-clickable:hover { background: #f7f6f3; }
+
+/* ── Small screens ────────────────────────────────────────── */
+
+@media (max-width: 980px) {
+  .am-ov-grid,
+  .am-risk-grid,
+  .am-record-grid,
+  .am-report-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .am-session { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .am-report-sheet { padding: 18px; }
+  .am-activity-filters input[type="search"] { min-width: 0; }
+}
+
+/* ── Top bar: eight sections on one line ──────────────────────────────────────
+   design-upgrade.css sizes the tabs for three or four links, which pushed the name and the sign-out
+   button past the right edge. The tabs get smaller, the ADMIN badge and role label give way first, and
+   on narrower screens the tabs show their icons only (the label stays as tooltip and for screen
+   readers). Phones keep their own two-column menu (dashboard.css, html.bp-max-768). */
+html:not(.bp-max-768) #page-admin > header.app-bar { gap: 12px; }
+html:not(.bp-max-768) #page-admin > header.app-bar .app-brand { flex: 0 0 auto; margin-right: 0; }
+html:not(.bp-max-768) #page-admin > header.app-bar .app-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 2px !important;
+}
+html:not(.bp-max-768) #page-admin > header.app-bar .app-nav::-webkit-scrollbar { display: none; }
+html:not(.bp-max-768) #page-admin > header.app-bar .app-nav-item {
+  flex: 0 0 auto;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 9px 12px !important;
+  font-size: 13px !important;
+}
+html:not(.bp-max-768) #page-admin > header.app-bar .app-bar-right { flex: 0 0 auto; }
+
+@media (max-width: 1440px) {
+  html:not(.bp-max-768) #page-admin > header.app-bar .admin-space-badge,
+  html:not(.bp-max-768) #page-admin > header.app-bar .user-meta { display: none; }
+}
+
+@media (max-width: 1320px) {
+  html:not(.bp-max-768) #page-admin > header.app-bar .user-info { display: none; }
+  html:not(.bp-max-768) #page-admin > header.app-bar .app-nav-item { gap: 0; padding: 9px 11px !important; font-size: 0 !important; }
+  html:not(.bp-max-768) #page-admin > header.app-bar .app-nav-item i { font-size: 15px; }
+}

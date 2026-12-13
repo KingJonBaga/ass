@@ -1,0 +1,153 @@
+/* Patient appointment booking card on the dashboard. */
+
+#bookingCard {
+  margin: 0 0 16px;
+}
+
+.booking-head h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.booking-head p {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.booking-date-label,
+.booking-type-label {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.booking-date-label input,
+.booking-type-label select {
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1.5px solid #d4cfc8;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f1a14;
+}
+
+.booking-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.booking-slot {
+  display: grid;
+  gap: 2px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1.5px solid #e6e1da;
+  background: #fff;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background-color .2s;
+}
+
+.booking-slot-time {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f1a14;
+}
+
+.booking-slot-label {
+  font-size: 10px;
+  color: #6b7280;
+}
+
+.booking-slot.is-free:hover {
+  border-color: #2f6b57;
+}
+
+.booking-slot.is-selected {
+  border-color: #1f4d3f;
+  background: #e7f0eb;
+}
+
+.booking-slot.is-booked {
+  background: #f3f1ee;
+  cursor: not-allowed;
+  opacity: .8;
+}
+
+.booking-slot.is-booked .booking-slot-time {
+  color: #9ca3af;
+}
+
+.booking-slot.is-yours {
+  border-color: #2f6b57;
+  background: #f1f8f4;
+  cursor: default;
+}
+
+.booking-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.booking-confirm {
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 18px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: #1f4d3f;
+  cursor: pointer;
+}
+
+.booking-confirm:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.booking-message {
+  min-height: 18px;
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #1f4d3f;
+}
+
+.booking-message.is-error {
+  color: #b91c1c;
+}
+
+.booking-subhead {
+  margin: 18px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f1a14;
+}
+
+.booking-mine-row {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #faf8f5;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.booking-empty {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 6px 0;
+}

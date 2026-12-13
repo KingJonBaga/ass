@@ -1,0 +1,18 @@
+# Google sign-in for NURTURA
+#
+# Paste your Google OAuth client ID on its own line below these notes, save, and restart the
+# server (start.bat). Until a client ID is here, the "Continue with Google" buttons tell people
+# that Google sign-in isn't switched on yet.
+#
+# How to get a client ID (free):
+#   1. Open https://console.cloud.google.com/ and create a project (or pick one).
+#   2. APIs & Services > OAuth consent screen: choose "External", fill in the app name and your
+#      email, and add yourself as a test user while you try it out.
+#   3. APIs & Services > Credentials > Create credentials > OAuth client ID.
+#      Application type: Web application.
+#      Authorised JavaScript origins: http://localhost:3000
+#      (add any other address the app runs at, for example http://localhost:3001)
+#   4. Copy the client ID. It looks like 1234567890-abc123.apps.googleusercontent.com
+#
+# The client ID is not a secret (the page shows it to Google), so it's fine in this file.
+# Never put the "client secret" here: NURTURA doesn't need it.

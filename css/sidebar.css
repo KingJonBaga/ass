@@ -1,0 +1,166 @@
+/* Shared left sidebar for every signed-in page (task: match the Bloom Health reference).
+   On wide screens the top bar becomes a sticky sidebar. On phones the top bar stays as it is.
+   Loaded last so it refines the page styles. */
+
+@media (min-width: 900px) {
+  .page.app-page.active {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .page.app-page > header.app-bar,
+  .page.app-page > header.patient-topbar {
+    grid-column: 1;
+    grid-row: 1 / 60;
+    position: sticky;
+    top: 0;
+    height: 100vh !important;
+    min-height: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+    padding: 22px 16px;
+    width: auto;
+    max-width: none;
+    background: #fbf9f6;
+    border-right: 1px solid #e6e1da;
+    border-radius: 0;
+    box-shadow: none;
+    z-index: 20;
+  }
+
+  .page.app-page > :not(header.app-bar):not(header.patient-topbar) {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  /* Brand at the top of the sidebar */
+  .page.app-page > header.app-bar .app-brand,
+  .page.app-page > header.patient-topbar .patient-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 12px;
+    border-bottom: 1px solid #ece7e1;
+    text-decoration: none;
+  }
+
+  /* Navigation becomes a vertical list */
+  .page.app-page > header.app-bar .app-nav,
+  .page.app-page > header.patient-topbar .patient-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    flex: 0 0 auto;
+  }
+
+  .page.app-page > header.app-bar .app-nav-item,
+  .page.app-page > header.patient-topbar .patient-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #4b5563;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color .25s, color .25s;
+  }
+
+  .page.app-page > header.app-bar .app-nav-item i,
+  .page.app-page > header.patient-topbar .patient-nav a i {
+    width: 18px;
+    text-align: center;
+    font-size: 15px;
+  }
+
+  .page.app-page > header.app-bar .app-nav-item:hover,
+  .page.app-page > header.patient-topbar .patient-nav a:hover {
+    background: #f1ede8;
+    color: #0f1a14;
+  }
+
+  .page.app-page > header.app-bar .app-nav-item.active,
+  .page.app-page > header.patient-topbar .patient-nav a.active {
+    background: #e7f0eb;
+    color: #1f4d3f;
+    font-weight: 600;
+  }
+
+  /* Account block and actions sit at the bottom of the sidebar */
+  .page.app-page > header.app-bar .app-bar-right,
+  .page.app-page > header.patient-topbar .patient-topbar-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #ece7e1;
+  }
+
+  .page.app-page > header.app-bar .user-chip,
+  .page.app-page > header.patient-topbar .patient-user-chip {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .page.app-page > header.app-bar .notif-btn,
+  .page.app-page > header.patient-topbar .patient-notification {
+    align-self: flex-start;
+  }
+
+  /* Keep the content from running under the sidebar edge */
+  .page.app-page > .page-breadcrumb {
+    padding-top: 22px;
+  }
+}
+
+/* Content beside the sidebar is narrower, so dense card grids use fewer columns. */
+@media (min-width: 900px) and (max-width: 1500px) {
+  .page.app-page .vitals-grid,
+  .page.app-page .patient-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .page.app-page .pregnancy-detail-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .page.app-page .vital-card,
+  .page.app-page .patient-stat-card,
+  .page.app-page .pregnancy-detail-card {
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: normal;
+    letter-spacing: .03em;
+  }
+}
+
+/* Phones and small tablets keep the top bar */
+@media (max-width: 899px) {
+  .page.app-page > header.app-bar,
+  .page.app-page > header.patient-topbar {
+    position: static;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page.app-page > header.app-bar .app-nav-item,
+  .page.app-page > header.patient-topbar .patient-nav a {
+    transition: none !important;
+  }
+}

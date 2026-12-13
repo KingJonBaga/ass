@@ -1,0 +1,187 @@
+/* mother-dashboard.css — the live sections of the pregnant woman's dashboard (js/mother-dashboard.js). */
+
+.md-panel-body { padding: 4px 15px 14px; }
+
+.md-empty { margin: 6px 0; color: var(--patient-muted, #718096); font-size: 13px; line-height: 1.5; }
+
+.md-footnote {
+  margin: 0;
+  padding: 0 15px 14px;
+  color: var(--patient-muted, #718096);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.md-panel .patient-panel-heading p { margin: 2px 0 0; }
+
+/* Pregnancy details link under the due date */
+.md-edd-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 10px 0 4px;
+  color: var(--patient-muted, #718096);
+  font-size: 12.5px;
+}
+
+.md-edd-note .patient-button { min-height: 30px; padding: 0 12px; font-size: 12.5px; }
+
+/* Announcements */
+.md-announcements { display: grid; gap: 10px; margin: 0 0 14px; }
+.md-announcements[hidden] { display: none; }
+
+.md-announcement {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px 15px;
+  border: 1px solid #cfe7df;
+  border-left: 4px solid #2f8a6f;
+  border-radius: 14px;
+  background: #f3fbf8;
+}
+
+.md-announcement > i { margin-top: 2px; color: #1c665a; }
+.md-announcement strong { display: block; color: var(--patient-ink, #101714); font-size: 14px; }
+.md-announcement p { margin: 3px 0 4px; color: #3f4d5c; font-size: 13px; line-height: 1.5; white-space: pre-line; }
+.md-announcement small { color: var(--patient-muted, #718096); font-size: 11.5px; }
+.md-priority-important { border-color: #f1dcae; border-left-color: #d69e2e; background: #fffbf2; }
+.md-priority-important > i { color: #9a6200; }
+.md-priority-urgent { border-color: #f3c3bb; border-left-color: #c53030; background: #fff6f4; }
+.md-priority-urgent > i { color: #b42318; }
+
+/* Weekly update */
+.md-week { display: grid; gap: 14px; }
+
+.md-week-size { display: flex; align-items: center; gap: 12px; }
+
+.md-week-badge {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--patient-mint, #d8f1eb);
+  color: var(--patient-green, #174f45);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.md-week-size strong { display: block; color: var(--patient-ink, #101714); font-size: 15px; }
+.md-week-size small { color: var(--patient-muted, #718096); font-size: 12.5px; }
+.md-week-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.md-week-cols h3 { margin: 0 0 4px; color: var(--patient-green, #174f45); font-size: 13px; font-weight: 800; }
+.md-week-cols p { margin: 0; color: #3f4d5c; font-size: 13px; line-height: 1.6; }
+
+/* Lists used by records, clinic days */
+.md-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+
+.md-list li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0ebdf;
+  font-size: 13px;
+}
+
+.md-list li:last-child { border-bottom: 0; }
+.md-list li > i { margin-top: 3px; color: #1c665a; font-size: 13px; }
+.md-list strong { display: block; color: var(--patient-ink, #101714); font-weight: 700; line-height: 1.4; }
+.md-list small { display: block; margin-top: 2px; color: var(--patient-muted, #718096); font-size: 12px; }
+.md-list p { margin: 3px 0 0; color: #3f4d5c; line-height: 1.5; }
+
+.md-records { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.md-record-block h3 { margin: 4px 0 2px; color: var(--patient-green, #174f45); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.md-record-block .md-list { max-height: 260px; overflow: auto; }
+
+.md-sessions { padding: 0 15px 8px; }
+.md-sessions li { grid-template-columns: 42px minmax(0, 1fr); align-items: center; }
+
+.md-date-badge {
+  display: grid;
+  width: 42px;
+  padding: 4px 0;
+  border-radius: 10px;
+  background: var(--patient-mint, #d8f1eb);
+  color: var(--patient-green, #174f45);
+  text-align: center;
+  line-height: 1.1;
+}
+
+.md-date-badge strong { color: inherit; font-size: 16px; }
+.md-date-badge small { margin: 0; color: inherit; font-size: 10.5px; font-weight: 700; text-transform: uppercase; }
+
+/* Danger signs */
+.md-warning-panel { border-color: #f3c3bb; }
+.md-warning-panel .patient-panel-heading h2 { color: #b42318; }
+.md-warning-list { display: grid; gap: 6px; margin: 0; padding: 2px 15px 10px; list-style: none; }
+.md-warning-list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; color: #3f4d5c; font-size: 13px; line-height: 1.45; }
+.md-warning-list i { margin-top: 3px; color: #c53030; font-size: 12px; }
+
+.md-hotline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 15px 14px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #b42318;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.md-hotline:hover { background: #8f1c13; }
+
+/* Tips */
+.md-tip-list { display: grid; gap: 8px; margin: 0; padding: 2px 15px 12px; list-style: none; }
+.md-tip-list li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; color: #3f4d5c; font-size: 13px; line-height: 1.5; }
+.md-tip-list i { margin-top: 4px; color: #2f8a6f; font-size: 11px; }
+
+/* Facility contact */
+.md-contact { display: grid; gap: 8px; font-size: 13px; color: #3f4d5c; }
+.md-contact a { color: var(--patient-green, #174f45); font-weight: 700; }
+.md-contact i { width: 16px; color: #1c665a; }
+
+/* Updates from the care team: keep the text readable */
+.patient-care-update-list li.md-unread strong::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: #2f8a6f;
+  vertical-align: middle;
+}
+
+.patient-care-update-list li span strong { display: block; color: var(--patient-ink, #101714); }
+.patient-care-update-list li span small { display: block; margin-top: 2px; color: var(--patient-muted, #718096); }
+
+/* Weight chart with no data */
+.weight-chart.md-chart-empty { display: none; }
+
+/* Appointments page: no visits */
+.md-appointments-empty {
+  padding: 22px 20px;
+  border: 1px dashed var(--patient-line, #e9e3d6);
+  border-radius: 15px;
+  background: var(--patient-card, #fcfaf5);
+}
+
+.md-appointments-empty strong { display: block; font-size: 15px; }
+.md-appointments-empty p { margin: 4px 0 0; color: var(--patient-muted, #718096); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .md-records { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .md-week-cols { grid-template-columns: minmax(0, 1fr); }
+}

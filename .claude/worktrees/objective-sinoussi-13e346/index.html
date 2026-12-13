@@ -1,0 +1,3367 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    if (location.protocol === 'file:') {
+      var probe = document.createElement('script');
+      probe.src = 'http://localhost:3000/js/session.js?probe';
+      probe.onload = function () { location.replace('http://localhost:3000/'); };
+    }
+  </script>
+  <title>NURTURA — Maternal Health Management</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/inputs.css">
+  <link rel="stylesheet" href="css/buttons.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/provider.css">
+  <link rel="stylesheet" href="css/caseload.css">
+  <link rel="stylesheet" href="css/caretaker.css">
+  <link rel="stylesheet" href="css/register.css">
+  <link rel="stylesheet" href="css/care-tools.css">
+  <link rel="stylesheet" href="css/schedule.css">
+  <!-- CSS — sign-in, register and reset polish (loaded last) -->
+  <link rel="stylesheet" href="css/auth-polish.css">
+  <!-- CSS — whole-app polish: page entrances, card hover, focus rings (loaded last) -->
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/education.css">
+  <link rel="stylesheet" href="css/admin-overview.css">
+  <link rel="stylesheet" href="css/pages-polish.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/landing-bg.css">
+  <!-- Design upgrade — loaded last, refines all earlier styles -->
+  <link rel="stylesheet" href="css/design-upgrade.css">
+
+  <script src="js/breakpoints.js"></script>
+  <script src="js/session.js"></script>
+</head>
+
+<body>
+
+
+  <div id="page-register" class="page register-page">
+    <header class="ln-nav">
+      <a href="#" class="ln-brand" onclick="showPage('login');return false;">
+        <div class="ln-brand-icon">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <div class="ln-brand-text">
+          <span class="ln-brand-name">NURTURA</span>
+          <span class="ln-brand-tag">Maternal health management</span>
+        </div>
+      </a>
+    </header>
+
+    <main class="register-main">
+      <div class="register-card">
+        <p class="ln-patient-badge"><i class="fa-regular fa-heart"></i> NEW PATIENT</p>
+        <h2 class="ln-welcome">Create your<br>account</h2>
+        <p class="ln-welcome-sub">Keep your appointments and care in one place.</p>
+
+        <form class="ln-form" id="registerForm" novalidate onsubmit="handleRegister(event)">
+          <div class="ln-field">
+            <label for="registerName">Full name</label>
+            <input type="text" id="registerName" name="name" placeholder="Your full name" autocomplete="name">
+            <span class="ln-error" id="registerNameError"></span>
+          </div>
+
+          <div class="ln-field">
+            <label for="registerEmail">Email address</label>
+            <input type="email" id="registerEmail" name="email" placeholder="you@example.com" autocomplete="email">
+            <span class="ln-error" id="registerEmailError"></span>
+          </div>
+
+          <div class="ln-field">
+            <label for="registerPhone">Mobile number</label>
+            <input type="tel" id="registerPhone" name="phone" placeholder="09XX XXX XXXX" autocomplete="tel">
+            <span class="ln-error" id="registerPhoneError"></span>
+          </div>
+          <div class="register-row-2">
+            <div class="ln-field">
+              <label for="registerDob">Date of birth</label>
+              <input type="date" id="registerDob" name="dateOfBirth" autocomplete="bday">
+              <span class="ln-error" id="registerDobError"></span>
+            </div>
+            <div class="ln-field">
+              <label for="registerDue">Expected due date <span class="ln-optional">(if known)</span></label>
+              <input type="date" id="registerDue" name="dueDate">
+              <span class="ln-error" id="registerDueError"></span>
+            </div>
+          </div>
+          <div class="ln-field">
+            <label for="registerAddress">Home address</label>
+            <input type="text" id="registerAddress" name="address" placeholder="House no., street, barangay, town"
+              autocomplete="street-address">
+            <span class="ln-error" id="registerAddressError"></span>
+          </div>
+          <div class="ln-field">
+            <label for="registerPassword">Password</label>
+            <input type="password" id="registerPassword" name="password" placeholder="At least 8 characters"
+              autocomplete="new-password">
+            <span class="ln-error" id="registerPasswordError"></span>
+          </div>
+
+          <div class="ln-field">
+            <label for="registerConfirm">Confirm password</label>
+            <input type="password" id="registerConfirm" name="confirm" placeholder="Type the password again"
+              autocomplete="new-password">
+            <span class="ln-error" id="registerConfirmError"></span>
+          </div>
+
+          <button type="submit" class="ln-submit" id="registerBtn">
+            Create account
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="ln-register">
+          Already registered? <a href="#" onclick="showPage('login');return false;">Sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div id="page-reset" class="page register-page">
+    <header class="ln-nav">
+      <a href="#" class="ln-brand" onclick="showPage('login');return false;">
+        <div class="ln-brand-icon">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <div class="ln-brand-text">
+          <span class="ln-brand-name">NURTURA</span>
+          <span class="ln-brand-tag">Maternal health management</span>
+        </div>
+      </a>
+    </header>
+
+    <main class="register-main">
+      <div class="register-card">
+        <p class="ln-patient-badge"><i class="fa-solid fa-key"></i> PASSWORD RESET</p>
+        <h2 class="ln-welcome">Forgot your<br>password?</h2>
+        <p class="ln-welcome-sub">Enter your email and we'll create a one-time code. No email is sent yet: the code
+          appears in the server terminal.</p>
+
+        <form class="ln-form" id="resetRequestForm" onsubmit="handleResetRequest(event)" novalidate>
+          <div class="ln-field">
+            <label for="resetEmail">Email address</label>
+            <input type="email" id="resetEmail" placeholder="you@example.com" autocomplete="email">
+            <span class="ln-error" id="resetEmailError"></span>
+          </div>
+          <button type="submit" class="ln-submit">
+            Send code
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div id="resetStepCode" hidden>
+          <p class="ln-welcome-sub" id="resetCodeInfo"></p>
+          <form class="ln-form" id="resetForm" onsubmit="handleResetConfirm(event)" novalidate>
+            <div class="ln-field">
+              <label for="resetCode">One-time code</label>
+              <input type="text" id="resetCode" placeholder="8-character code" autocomplete="one-time-code"
+                maxlength="8">
+            </div>
+            <div class="ln-field">
+              <label for="resetNewPassword">New password</label>
+              <input type="password" id="resetNewPassword" placeholder="At least 8 characters"
+                autocomplete="new-password">
+            </div>
+            <div class="ln-field">
+              <label for="resetConfirmPassword">Confirm new password</label>
+              <input type="password" id="resetConfirmPassword" placeholder="Type the new password again"
+                autocomplete="new-password">
+              <span class="ln-error" id="resetConfirmError"></span>
+            </div>
+            <button type="submit" class="ln-submit">
+              Change password
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+
+        <p class="ln-register">
+          <a href="#" onclick="showPage('login');return false;">Back to sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <div id="page-login" class="page active">
+    <div class="ln-hero-bg" aria-hidden="true"></div>
+
+
+    <header class="ln-nav">
+      <a href="#" class="ln-brand">
+        <div class="ln-brand-icon">
+          <i class="fa-solid fa-heart"></i>
+        </div>
+        <div class="ln-brand-text">
+          <span class="ln-brand-name">NURTURA</span>
+          <span class="ln-brand-tag">Maternal health management</span>
+        </div>
+      </a>
+      <nav class="ln-nav-links">
+        <a href="#home" onclick="scrollToSection('home');return false;">Home</a>
+        <a href="#about" onclick="scrollToSection('about');return false;">About</a>
+        <a href="#community" onclick="scrollToSection('community');return false;">Our community</a>
+        <a href="#contact" onclick="scrollToSection('contact');return false;">Contact us</a>
+        <a href="#help" class="ln-btn-hand" onclick="scrollToSection('help');return false;">
+          <span class="ln-btn-hand-circle"></span>
+          Need a hand?
+        </a>
+      </nav>
+    </header>
+
+
+    <main class="ln-main" id="home">
+
+      <div class="ln-left">
+
+
+        <div class="ln-blue-card">
+          <div class="ln-blue-card-text">
+            <h1>Good care.<br>Great company.</h1>
+            <p>For mums, care teams, and the people who bring us together.</p>
+          </div>
+          <div class="ln-blob">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+        </div>
+
+        <div class="ln-photo-card">
+          <img
+            src="https://images.pexels.com/photos/7108418/pexels-photo-7108418.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600"
+            alt="A pregnant patient receiving an ultrasound examination" />
+          <div class="ln-photo-pill">
+            <i class="fa-solid fa-heart"></i>
+            A whole community, in your corner.
+          </div>
+        </div>
+
+
+        <div class="ln-teal-card">
+          <div class="ln-teal-icon">
+            <i class="fa-regular fa-heart"></i>
+          </div>
+          <div class="ln-teal-text">
+            <h3>Different roles. One circle of care.</h3>
+            <p>Appointments, health records, and follow-ups — connected from home to clinic.</p>
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="ln-right">
+
+        <div class="ln-patient-badge" id="loginRoleBadge">
+          <i class="fa-regular fa-heart"></i>
+          PATIENT SPACE
+        </div>
+
+        <h2 class="ln-welcome">Hey, welcome<br>back!</h2>
+        <p class="ln-welcome-sub">Your next chapter of care starts here. Sign in to catch up.</p>
+
+        <form class="ln-form" id="loginForm" novalidate onsubmit="handleLogin(event)">
+
+          <input type="hidden" id="loginRole" name="role" value="patient">
+
+          <div class="ln-field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="Your email address" autocomplete="email"
+              oninput="syncLoginRoleFromEmail()">
+            <span class="ln-error" id="emailError"></span>
+          </div>
+
+          <div class="ln-field">
+            <label for="password">Password</label>
+            <div class="ln-pw-wrap">
+              <input type="password" id="password" name="password" placeholder="Enter your password"
+                autocomplete="current-password">
+              <button type="button" class="ln-pw-toggle" onclick="togglePw()" aria-label="Toggle password">
+                <i class="fa-regular fa-eye" id="pwIcon"></i>
+              </button>
+            </div>
+            <span class="ln-error" id="pwError"></span>
+          </div>
+
+          <div class="ln-form-row">
+            <label class="ln-checkbox">
+              <input type="checkbox" id="rememberMe">
+              <span class="ln-check-box"></span>
+              Remember me
+            </label>
+            <a href="#" class="ln-forgot" onclick="showPage('reset');return false;">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="ln-submit" id="submitBtn">
+            Let's get you signed in
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+        </form>
+
+        <p class="ln-register">
+          Joining our circle? <a href="#" onclick="showPage('register');return false;">Register here</a>
+        </p>
+        <div class="ln-privacy">
+          <i class="fa-solid fa-lock"></i>
+          Your records are private. Your care is connected.
+        </div>
+
+      </div>
+
+    </main>
+
+    <section class="landing-section" id="about">
+      <div class="landing-section-inner">
+        <p class="landing-eyebrow">ABOUT NURTURA</p>
+        <h2>Maternal care, connected through every step.</h2>
+        <p class="landing-section-intro">NURTURA is a maternal health management system designed to help patients and
+          care teams keep important parts of care organized in one place.</p>
+        <div class="landing-feature-grid">
+          <article class="landing-info-card">
+            <span class="landing-info-icon"><i class="fa-regular fa-calendar-check"></i></span>
+            <h3>Appointments</h3>
+            <p>Keep upcoming visits and care follow-ups visible to the patient and care team.</p>
+          </article>
+          <article class="landing-info-card">
+            <span class="landing-info-icon"><i class="fa-regular fa-file-lines"></i></span>
+            <h3>Health records</h3>
+            <p>Review maternal health information and records in the patient workspace.</p>
+          </article>
+          <article class="landing-info-card">
+            <span class="landing-info-icon"><i class="fa-solid fa-people-arrows-left-right"></i></span>
+            <h3>Connected care</h3>
+            <p>Patient, care-provider, and administrator views support different parts of the workflow.</p>
+          </article>
+        </div>
+        <div class="landing-story-panel">
+          <div class="landing-story-image">
+            <img
+              src="https://images.pexels.com/photos/7108418/pexels-photo-7108418.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200"
+              alt="A patient receiving prenatal care from a clinician">
+          </div>
+          <div class="landing-story-copy">
+            <span class="landing-story-mark"><i class="fa-solid fa-heart-pulse"></i></span>
+            <p class="landing-eyebrow">CARE, THROUGH EVERY STEP</p>
+            <h3>Thoughtful support for the journey to motherhood.</h3>
+            <p>Keep care conversations, appointments, and follow-up needs connected between the patient and care team.
+            </p>
+            <a class="landing-text-link" href="#community" onclick="scrollToSection('community');return false;">Explore
+              our community <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+    </section>
+    </section>
+
+
+
+    <section class="landing-section landing-section-tint" id="community">
+      <div class="landing-section-inner">
+        <p class="landing-eyebrow">OUR COMMUNITY</p>
+        <h2>Different roles. One circle of care.</h2>
+        <p class="landing-section-intro">Maternal care works best when people can stay informed and connected. Each role
+          has a dedicated area in the system.</p>
+        <div class="landing-feature-grid">
+          <article class="landing-info-card">
+            <span class="landing-info-icon"><i class="fa-regular fa-heart"></i></span>
+            <h3>For patients</h3>
+            <p>View a personal dashboard, appointments, pregnancy records, and postpartum follow-up information.</p>
+            <button type="button" class="landing-role-link" data-login-role="patient"
+              onclick="selectLandingRole('patient')">Open patient space <i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="landing-info-card">
+            <span class="landing-info-icon"><i class="fa-solid fa-user-doctor"></i></span>
+            <h3>For care providers</h3>
+            <p>Review patient information, appointments, and follow-up items in the care-team workspace.</p>
+            <button type="button" class="landing-role-link" data-login-role="provider"
+              onclick="selectLandingRole('provider')">Open care-team space <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="landing-info-card">
+            <span class="landing-info-icon"><i class="fa-solid fa-user-shield"></i></span>
+            <h3>For administrators</h3>
+            <p>Use the administration workspace to review accounts and reports.</p>
+            <button type="button" class="landing-role-link" data-login-role="admin"
+              onclick="selectLandingRole('admin')">Open administrator space <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="landing-info-card">
+            <span class="landing-info-icon"><i class="fa-solid fa-user-nurse"></i></span>
+            <h3>For nurses</h3>
+            <p>Use the care-team workspace with nurse access to patient follow-ups and schedules.</p>
+            <button type="button" class="landing-role-link" data-login-role="nurse"
+              onclick="selectLandingRole('nurse')">Open nurse space <i class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="landing-info-card">
+            <span class="landing-info-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+            <h3>For caretakers</h3>
+            <p>See appointments and support tasks for the patient you look after. Clinical records stay with the care
+              team.</p>
+            <button type="button" class="landing-role-link" data-login-role="caretaker"
+              onclick="selectLandingRole('caretaker')">Open caretaker space <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </article>
+        </div>
+        <p class="landing-prototype-note">Some records shown are sample records for testing. It is not a medical record
+          system and does not provide medical advice.</p>
+        <div class="care-journey-panel">
+          <div class="care-journey-heading">
+            <span class="landing-eyebrow">CONNECTED CARE JOURNEY</span>
+            <h3>One team around every step.</h3>
+          </div>
+          <div class="care-journey-steps">
+            <div class="care-journey-step">
+              <span><i class="fa-regular fa-calendar-check"></i></span>
+              <strong>Plan</strong>
+              <small>Appointments and check-ins</small>
+            </div>
+            <i class="fa-solid fa-arrow-right care-journey-arrow" aria-hidden="true"></i>
+            <div class="care-journey-step">
+              <span><i class="fa-solid fa-heart-pulse"></i></span>
+              <strong>Connect</strong>
+              <small>Patient and care team</small>
+            </div>
+            <i class="fa-solid fa-arrow-right care-journey-arrow" aria-hidden="true"></i>
+            <div class="care-journey-step">
+              <span><i class="fa-solid fa-baby"></i></span>
+              <strong>Follow up</strong>
+              <small>Maternal wellbeing</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section contact-section" id="contact">
+      <div class="contact-card">
+        <div class="contact-card-left">
+          <p class="landing-eyebrow">CONTACT</p>
+          <h2 class="contact-heading">We are here to help!</h2>
+          <p class="contact-desc">Let us know how we can best support you. Share a general question about using NURTURA
+            or about the maternal health management system.</p>
+          <p class="contact-care-note">
+            <i class="fa-regular fa-heart"></i>
+            For pregnancy concerns, appointment changes, or urgent medical needs, contact your healthcare provider or
+            clinic directly.
+          </p>
+          <div class="contact-support-list">
+            <div class="contact-support-item">
+              <span><i class="fa-solid fa-user-doctor"></i></span>
+              <div>
+                <strong>Your care team comes first</strong>
+                <p>Contact your clinic directly for medical or appointment needs.</p>
+              </div>
+            </div>
+            <div class="contact-support-item">
+              <span><i class="fa-solid fa-lock"></i></span>
+              <div>
+                <strong>Protect your privacy</strong>
+                <p>Please do not include private medical information in this form.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-card-right">
+          <form class="contact-form-new" id="contactForm" onsubmit="sendContactMessage(event)">
+            <div class="contact-field">
+              <label for="contactName">Name</label>
+              <input id="contactName" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="contact-row-2col">
+              <div class="contact-field">
+                <label for="contactEmail">Email</label>
+                <input id="contactEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email"
+                  required>
+              </div>
+              <div class="contact-field">
+                <label for="contactPhone">Phone <span class="contact-optional">(optional)</span></label>
+                <input id="contactPhone" name="phone" type="tel" placeholder="+1 (555) 000-0000" autocomplete="tel">
+              </div>
+            </div>
+            <div class="contact-field">
+              <label for="contactComment">Comment</label>
+              <textarea id="contactComment" name="comment" placeholder="How can we help?" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="contact-submit-new">SEND MESSAGE</button>
+            <p class="contact-form-note-new">This form is monitored for general enquiries. Please do not
+              include private medical information.</p>
+            <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-section help-section" id="help">
+      <div class="help-inner">
+        <p class="landing-eyebrow">NEED A HAND?</p>
+        <h2 class="help-heading">Quick answers before you start.</h2>
+        <div class="help-cards">
+          <div class="help-card">
+            <div class="help-card-header">
+              <span class="help-card-icon"><i class="fa-solid fa-user-doctor"></i></span>
+              <h3>Medical or pregnancy concerns</h3>
+            </div>
+            <p>Contact your healthcare provider or clinic. This system is not for diagnosis, treatment, or
+              emergencies.</p>
+          </div>
+          <div class="help-card">
+            <div class="help-card-header">
+              <span class="help-card-icon"><i class="fa-solid fa-laptop-medical"></i></span>
+              <h3>Using NURTURA</h3>
+            </div>
+            <p>Sign in to use the patient, care-team and administrator workspaces. Changes are not
+              stored permanently.</p>
+          </div>
+        </div>
+        <div class="help-return-bar">
+          <span>Ready to look around? Jump back up and pick your space.</span>
+          <button class="help-return-btn" onclick="scrollToSection('home')">Return to sign in <i
+              class="fa-solid fa-arrow-up"></i></button>
+        </div>
+      </div>
+    </section>
+
+
+    <footer class="ln-footer">
+      <div class="ln-footer-inner">
+        <div class="ln-footer-col">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;">
+            <div class="ln-footer-brand-icon"><i class="fa-solid fa-heart"></i></div>
+            <div>
+              <span class="ln-footer-brand-name">NURTURA</span>
+              <span class="ln-footer-brand-tag">Maternal health management</span>
+            </div>
+          </div>
+          <p class="ln-footer-about">A maternal health management system connecting expectant mothers, care teams,
+            and clinic administrators through every step of the care journey.</p>
+          <div class="ln-footer-icons">
+            <span role="img" aria-label="Maternal care"><i class="fa-regular fa-heart" aria-hidden="true"></i></span>
+            <span role="img" aria-label="Privacy protection"><i class="fa-solid fa-shield-heart"
+                aria-hidden="true"></i></span>
+            <span role="img" aria-label="Secure records"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+          </div>
+        </div>
+        <div class="ln-footer-col">
+          <p class="ln-footer-col-title">Explore</p>
+          <a href="#about" onclick="scrollToSection('about');return false;">About NURTURA</a>
+          <a href="#community" onclick="scrollToSection('community');return false;">Our community</a>
+          <a href="#contact" onclick="scrollToSection('contact');return false;">Contact us</a>
+        </div>
+        <div class="ln-footer-col">
+          <p class="ln-footer-col-title">Important Note</p>
+          <p class="ln-footer-note">Some records shown are sample records for testing. It is not a medical record system
+            and does not provide medical advice. For urgent concerns, contact your clinic.</p>
+          <a href="#help" class="ln-footer-note-link" onclick="scrollToSection('help');return false;">Get help <i
+              class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="ln-footer-bottom">
+        <span>© 2026 NURTURA · Maternal health management</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+  <div id="page-dashboard" class="page app-page patient-dashboard-page">
+    <header class="patient-topbar">
+      <a href="#" class="patient-brand" onclick="showPage('login');return false;" aria-label="Nurtura home">
+        <span class="patient-brand-mark"><i class="fa-solid fa-heart"></i></span>
+        <span>NURTURA</span>
+      </a>
+      <nav class="patient-nav" aria-label="Patient navigation">
+        <a href="#" class="active" aria-current="page" onclick="showPage('dashboard');return false;"><i
+            class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="#" onclick="showPage('profile');return false;"><i class="fa-regular fa-user"></i> My profile</a>
+        <a href="#" onclick="showPage('records');return false;"><i class="fa-regular fa-file-lines"></i>
+          Records</a>
+        <a href="#" onclick="showPatientAppointments();return false;"><i class="fa-regular fa-calendar-check"></i>
+          Appointments</a>
+        <a href="#" onclick="showPage('postpartum');return false;"><i class="fa-regular fa-heart"></i>
+          Postpartum</a>
+      </nav>
+      <div class="patient-topbar-actions">
+        <span class="patient-space-badge">PATIENT SPACE</span>
+        <button class="patient-notification" type="button" aria-label="Notifications"
+          onclick="toggleNotifications(this)" aria-haspopup="dialog">
+          <i class="fa-regular fa-bell"></i><span>2</span>
+        </button>
+        <div class="patient-user-chip">
+          <span class="patient-user-avatar">MS</span>
+          <span class="patient-user-info"><strong>Maria</strong><small>Patient · PT-1041</small></span>
+          <button class="patient-logout" type="button" aria-label="Sign out" onclick="signOut()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="patient-dashboard">
+      <section class="patient-welcome">
+        <div>
+          <p class="patient-eyebrow">PATIENT DASHBOARD</p>
+          <h1>Good morning, Maria.</h1>
+          <p>Here is how you and your baby are tracking this week, along with what is coming up next.</p>
+        </div>
+        <div class="patient-welcome-actions">
+          <button class="patient-button patient-button-light" type="button" onclick="showProfileTab('prenatal-info')"><i
+              class="fa-solid fa-download"></i> Care summary</button>
+          <button class="patient-button patient-button-primary" type="button"
+            onclick="openBookingCard()"><i
+              class="fa-regular fa-calendar-plus"></i> Book appointment</button>
+        </div>
+      </section>
+
+      <section class="patient-stat-grid" aria-label="Pregnancy summary">
+        <article class="patient-stat-card"><span>WEEKS PREGNANT</span><strong>28w 2d</strong><small>Third
+            trimester</small></article>
+        <article class="patient-stat-card"><span>BABY SIZE</span><strong>38 cm</strong><small>About a small
+            aubergine</small></article>
+        <article class="patient-stat-card"><span>ESTIMATED WEIGHT</span><strong>1.15 kg</strong><small>Within expected
+            range</small></article>
+        <article class="patient-stat-card"><span>VISITS COMPLETED</span><strong>9 of 13</strong><small>Next: 28-week
+            check</small></article>
+      </section>
+
+      <div class="patient-dashboard-grid">
+        <div class="patient-dashboard-main">
+          <section class="patient-panel pregnancy-progress">
+            <header class="patient-panel-heading">
+              <div>
+                <h2>Pregnancy progress</h2>
+                <p>Third trimester · 28 weeks</p>
+              </div>
+              <span class="progress-badge">71% of the way</span>
+            </header>
+            <div class="pregnancy-overview">
+              <div class="due-date-row">
+                <div><span>Estimated due date</span><strong>09 Jan 2027</strong></div>
+                <div><span>Days to go</span><strong>84</strong></div>
+              </div>
+              <div class="pregnancy-progress-track"><span></span></div>
+              <div class="pregnancy-progress-labels"><span>Week 0</span><span>Week 14</span><span>Week
+                  28</span><span>Week 40</span></div>
+              <div class="pregnancy-detail-grid">
+                <article class="pregnancy-detail-card"><span>BABY LENGTH</span><strong>38 <small>cm</small></strong>
+                  <p>Crown to heel</p>
+                </article>
+                <article class="pregnancy-detail-card"><span>ESTIMATED WEIGHT</span><strong>1.15
+                    <small>kg</small></strong>
+                  <p>Within range</p>
+                </article>
+                <article class="pregnancy-detail-card"><span>VISITS COMPLETED</span><strong>9 <small>/
+                      13</small></strong>
+                  <p>Next at 28 weeks</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="patient-panel vitals-panel">
+            <header class="patient-panel-heading">
+              <div>
+                <h2>Vital signs</h2>
+                <p>Recorded at home and in clinic</p>
+              </div>
+              <button class="patient-button patient-button-outline" type="button"
+                onclick="openLogReading()"><i
+                  class="fa-solid fa-plus"></i> Log reading</button>
+            </header>
+            <div class="vitals-content">
+              <div class="vitals-grid">
+                <article class="vital-card vital-card-highlight"><span>BLOOD PRESSURE</span><strong>114/71
+                    <small>mmHg</small></strong>
+                  <p>Normal</p>
+                </article>
+                <article class="vital-card"><span>WEIGHT</span><strong>66.4 <small>kg</small></strong>
+                  <p>+1.2 kg since last visit</p>
+                </article>
+                <article class="vital-card vital-card-highlight"><span>FETAL HEART RATE</span><strong>145
+                    <small>bpm</small></strong>
+                  <p>Normal range</p>
+                </article>
+                <article class="vital-card vital-card-highlight"><span>BLOOD GLUCOSE</span><strong>4.8
+                    <small>mmol/L</small></strong>
+                  <p>Normal</p>
+                </article>
+              </div>
+              <div class="weight-trend-heading"><strong>Weight trend</strong><span>+7.3 kg since week 16</span></div>
+              <div class="weight-chart" role="img" aria-label="Sample weight trend from week 16 to week 28">
+                <svg viewBox="0 0 600 92" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="weight-chart-area"
+                    d="M0 72 C45 67 57 63 100 64 S154 56 200 56 S257 48 300 49 S357 39 400 40 S458 32 500 34 S557 22 600 17 L600 92 L0 92 Z">
+                  </path>
+                  <path class="weight-chart-line"
+                    d="M0 72 C45 67 57 63 100 64 S154 56 200 56 S257 48 300 49 S357 39 400 40 S458 32 500 34 S557 22 600 17">
+                  </path>
+                </svg>
+                <div>
+                  <span>W16</span><span>W18</span><span>W20</span><span>W22</span><span>W24</span><span>W26</span><span>W28</span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="pov-card booking-card" id="bookingCard" aria-labelledby="bookingTitle">
+            <header class="booking-head">
+              <h2 id="bookingTitle">Book an appointment</h2>
+              <p>Pick a weekday. Times already taken are greyed out.</p>
+            </header>
+            <label class="booking-date-label">Day
+              <input type="date" id="bookingDate" onchange="loadBookingDay()">
+            </label>
+            <div class="booking-slots" id="bookingSlots" aria-live="polite"></div>
+            <label class="booking-type-label">Visit type
+              <select id="bookingType">
+                <option>Prenatal check-up</option>
+                <option>Blood pressure check</option>
+                <option>Antenatal class</option>
+                <option>Question for the care team</option>
+              </select>
+            </label>
+            <div class="booking-actions">
+              <button class="booking-confirm" id="bookingConfirm" type="button" onclick="confirmBooking()" disabled>Confirm booking</button>
+            </div>
+            <p class="booking-message" id="bookingMessage" role="status"></p>
+            <h3 class="booking-subhead">My upcoming visits</h3>
+            <div id="bookingMine"></div>
+          </section>
+        </div>
+
+        <aside class="patient-dashboard-side">
+          <section class="next-appointment-card" id="patientAppointments">
+            <div class="next-appointment-top"><span>NEXT APPOINTMENT</span><i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <h2>28-week prenatal check</h2>
+            <p><i class="fa-regular fa-clock"></i> 27 Oct 2026 · 10:30 AM</p>
+            <p><i class="fa-solid fa-location-dot"></i> Bayview Women's Health · Room 4</p>
+            <div class="appointment-provider"><span>AO</span> Dr. Adaeze Okafor</div>
+            <button type="button" onclick="showPatientAppointments()">View appointment details <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </section>
+
+          <section class="patient-panel care-plan-panel">
+            <header class="patient-panel-heading">
+              <div>
+                <h2>Your care plan</h2>
+                <p>3 of 6 complete</p>
+              </div><span class="care-plan-count">3</span>
+            </header>
+            <ul class="care-plan-list">
+              <li class="is-complete"><label><input type="checkbox" checked><span>Take prenatal vitamins and iron
+                    daily<small>Daily</small></span></label></li>
+              <li class="is-complete"><label><input type="checkbox" checked><span>Track blood pressure twice a
+                    week<small>Weekly</small></span></label></li>
+              <li class="is-complete"><label><input type="checkbox" checked><span>Complete kick counting every
+                    evening<small>Daily</small></span></label></li>
+              <li><label><input type="checkbox"><span>Book 32-week growth scan<small>By 05 Nov</small></span></label>
+              </li>
+              <li><label><input type="checkbox"><span>Attend antenatal class (session 3)<small>31
+                      Oct</small></span></label></li>
+              <li><label><input type="checkbox"><span>Pack hospital bag essentials<small>By 34
+                      weeks</small></span></label></li>
+            </ul>
+          </section>
+
+        <section class="pov-card education-card" id="educationCard" aria-labelledby="educationTitle">
+          <div class="education-head">
+            <div>
+              <h2 id="educationTitle">Learn about your care</h2>
+              <p>Information approved by your care team.</p>
+            </div>
+            <div class="education-stage" role="group" aria-label="Choose a stage">
+              <button type="button" class="education-stage-btn active" aria-pressed="true" onclick="loadEducation('prenatal', this)">Pregnancy</button>
+              <button type="button" class="education-stage-btn" aria-pressed="false" onclick="loadEducation('postpartum', this)">After birth</button>
+            </div>
+          </div>
+          <div class="education-list" id="educationList" aria-live="polite"></div>
+        </section>
+          <section class="patient-panel recent-activity-panel">
+            <header class="patient-panel-heading">
+              <div>
+                <h2>Recent activity</h2>
+                <p>Last 7 days</p>
+              </div>
+            </header>
+            <ol class="patient-activity-list">
+              <li><strong>Blood pressure recorded</strong>
+                <p>114/71 mmHg · self-check at home</p><small>Today, 8:10 AM</small>
+              </li>
+              <li><strong>Kick counter completed</strong>
+                <p>10 movements in 42 minutes</p><small>Yesterday, 9:20 PM</small>
+              </li>
+              <li><strong>Lab result available</strong>
+                <p>Glucose tolerance test · Normal</p><small>22 Oct 2026</small>
+              </li>
+              <li><strong>Appointment confirmed</strong>
+                <p>28-week prenatal check with Dr. Okafor</p><small>20 Oct 2026</small>
+              </li>
+            </ol>
+          </section>
+
+          <section class="patient-panel patient-care-updates">
+            <header class="patient-panel-heading">
+              <div>
+                <h2>Updates from your care team</h2>
+                <p>Helpful reminders for your care</p>
+              </div>
+            </header>
+            <ul class="patient-care-update-list">
+              <li><i class="fa-regular fa-note-sticky" aria-hidden="true"></i><span>Your glucose tolerance results are
+                  normal. Your care team can discuss them with you at your next visit.</span></li>
+              <li><i class="fa-regular fa-calendar-check" aria-hidden="true"></i><span>Your next prenatal check is
+                  scheduled for 27 Oct at 10:30 AM.</span></li>
+              <li><i class="fa-regular fa-heart" aria-hidden="true"></i><span>Your care team reviewed your latest weekly
+                  wellness update.</span></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+      <div class="app-toast" id="patientToast" role="status" aria-live="polite"></div>
+    </main>
+    <footer class="patient-dashboard-footer">
+      <span>© 2026 NURTURA · Maternal health management</span>
+    </footer>
+  </div><!-- /#page-dashboard -->
+
+
+  <div id="page-profile" class="page app-page patient-profile-page">
+    <header class="patient-topbar">
+      <a href="#" class="patient-brand" onclick="showPage('login');return false;" aria-label="Nurtura home">
+        <span class="patient-brand-mark"><i class="fa-solid fa-heart"></i></span>
+        <span>NURTURA</span>
+      </a>
+      <nav class="patient-nav" aria-label="Patient navigation">
+        <a href="#" onclick="showPage('dashboard');return false;"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="#" class="active" aria-current="page" onclick="showPage('profile');return false;"><i
+            class="fa-regular fa-user"></i> My profile</a>
+        <a href="#" onclick="showPage('records');return false;"><i class="fa-regular fa-file-lines"></i>
+          Records</a>
+        <a href="#" onclick="showPatientAppointments();return false;"><i class="fa-regular fa-calendar-check"></i>
+          Appointments</a>
+        <a href="#" onclick="showPage('postpartum');return false;"><i class="fa-regular fa-heart"></i>
+          Postpartum</a>
+      </nav>
+      <div class="patient-topbar-actions">
+        <span class="patient-space-badge">PATIENT SPACE</span>
+        <button class="patient-notification" type="button" aria-label="Notifications"
+          onclick="toggleNotifications(this)" aria-haspopup="dialog">
+          <i class="fa-regular fa-bell"></i><span>2</span>
+        </button>
+        <div class="patient-user-chip">
+          <span class="patient-user-avatar">MS</span>
+          <span class="patient-user-info"><strong>Maria</strong><small>Patient · PT-1041</small></span>
+          <button class="patient-logout" type="button" aria-label="Sign out" onclick="signOut()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="patient-profile-content">
+      <div class="profile-page-header">
+        <div>
+          <p class="profile-eyebrow">MY PROFILE</p>
+          <h1>Profile and care details</h1>
+          <p class="profile-sub">Keep your contact information and pregnancy baseline up to date so your care team can
+            reach you.</p>
+        </div>
+        <button class="patient-button patient-button-primary" type="button"
+          onclick="openEditProfile()"><i
+            class="fa-solid fa-pen-to-square"></i> Edit profile</button>
+      </div>
+      <div class="patient-profile-layout">
+        <aside class="patient-profile-sidebar">
+          <section class="patient-profile-card">
+            <div class="patient-profile-identity">
+              <span class="patient-profile-avatar">MS</span>
+              <div><strong>Maria Elena Santos</strong><small>Patient ID · PT-1041</small></div>
+            </div>
+            <div class="patient-profile-badges">
+              <span>28 weeks</span><span>Low risk</span><span>O+</span>
+            </div>
+            <dl class="patient-profile-facts">
+              <div>
+                <dt>Care provider</dt>
+                <dd>Dr. Adaeze Okafor</dd>
+              </div>
+              <div>
+                <dt>Clinic</dt>
+                <dd>Bayview Women's Health</dd>
+              </div>
+              <div>
+                <dt>Due date</dt>
+                <dd>09 Jan 2027</dd>
+              </div>
+              <div>
+                <dt>Trimester</dt>
+                <dd>Third trimester</dd>
+              </div>
+            </dl>
+          </section>
+          <section class="patient-profile-card care-team-card">
+            <h2>Your care team</h2>
+            <ul>
+              <li><span>AO</span>
+                <div><strong>Dr. Adaeze Okafor</strong><small>Lead obstetrician</small></div>
+              </li>
+              <li><span>NL</span>
+                <div><strong>Nurse Lena Park</strong><small>Clinic nurse</small></div>
+              </li>
+              <li><span>MR</span>
+                <div><strong>Midwife Ruth Alvarez</strong><small>Midwife</small></div>
+              </li>
+            </ul>
+          </section>
+        </aside>
+        <div class="profile-main patient-profile-main">
+          <div class="profile-tabs profile-tab-nav">
+            <button type="button" class="profile-tab active" onclick="switchTab(this,'profile-info')">Profile</button>
+            <button type="button" class="profile-tab" onclick="switchTab(this,'medical-info')">Medical History</button>
+            <button type="button" class="profile-tab" onclick="switchTab(this,'prenatal-info')">Prenatal
+              Records</button>
+            <button type="button" class="profile-tab" onclick="switchTab(this,'postpartum-info')">Postpartum
+              Checklist</button>
+            <button type="button" class="profile-tab" onclick="switchTab(this,'documents-info')">Documents</button>
+          </div>
+          <div class="tab-panel active" id="profile-info">
+            <section class="patient-profile-section">
+              <header>
+                <h2>Personal information</h2>
+                <p>How your care team reaches you</p>
+              </header>
+              <div class="patient-profile-fields">
+                <div class="patient-profile-field full"><label>Full name</label>
+                  <div>Maria Elena Santos</div>
+                </div>
+                <div class="patient-profile-field"><label>Date of birth</label>
+                  <div>14 March 1996</div>
+                </div>
+                <div class="patient-profile-field"><label>Phone</label>
+                  <div>+1 (415) 555-0142</div>
+                </div>
+                <div class="patient-profile-field full"><label>Email</label>
+                  <div>maria.santos@example.com</div>
+                </div>
+                <div class="patient-profile-field full"><label>Street address</label>
+                  <div>1842 Maple Avenue, Apt 3B</div>
+                </div>
+                <div class="patient-profile-field"><label>City / postcode</label>
+                  <div>San Francisco, CA 94117</div>
+                </div>
+                <div class="patient-profile-field"><label>Occupation</label>
+                  <div>Primary school teacher</div>
+                </div>
+                <div class="patient-profile-field"><label>Marital status</label>
+                  <div>Married</div>
+                </div>
+                <div class="patient-profile-field"><label>Preferred language</label>
+                  <div>English</div>
+                </div>
+              </div>
+            </section>
+            <section class="patient-profile-section">
+              <header>
+                <h2>Pregnancy details</h2>
+                <p>Baseline measurements recorded at booking</p>
+              </header>
+              <div class="patient-profile-fields">
+                <div class="patient-profile-field"><label>Blood type</label>
+                  <div>O+</div>
+                </div>
+                <div class="patient-profile-field"><label>Height</label>
+                  <div>165 cm</div>
+                </div>
+                <div class="patient-profile-field"><label>Pre-pregnancy weight</label>
+                  <div>58.0 kg</div>
+                </div>
+                <div class="patient-profile-field"><label>Expected due date</label>
+                  <div>2027-01-09</div>
+                </div>
+              </div>
+            </section>
+            <section class="patient-profile-section">
+              <header>
+                <h2>Emergency contact</h2>
+                <p>Who we contact if we cannot reach you</p>
+              </header>
+              <div class="patient-profile-fields">
+                <div class="patient-profile-field"><label>Contact name</label>
+                  <div>Daniel Santos</div>
+                </div>
+                <div class="patient-profile-field"><label>Relationship</label>
+                  <div>Husband</div>
+                </div>
+                <div class="patient-profile-field full"><label>Contact phone</label>
+                  <div>+1 (415) 555-0193</div>
+                </div>
+              </div>
+            </section>
+            <section class="patient-profile-section">
+              <header>
+                <h2>Insurance</h2>
+                <p>Maternity coverage on file</p>
+              </header>
+              <div class="patient-profile-fields">
+                <div class="patient-profile-field"><label>Provider</label>
+                  <div>Blue Harbor Health</div>
+                </div>
+                <div class="patient-profile-field"><label>Policy number</label>
+                  <div>BH-4471-8820</div>
+                </div>
+                <div class="patient-profile-field full"><label>Coverage</label>
+                  <div>Maternity plus newborn</div>
+                </div>
+              </div>
+            </section>
+            <div class="patient-profile-notice"><i class="fa-regular fa-shield-halved"></i> Changes to clinical details
+              are reviewed by your care team. If something looks wrong, message your clinic or raise it at your next
+              appointment.</div>
+          </div>
+          <div class="tab-panel" id="medical-info">
+            <div class="profile-section-card">
+              <h4 class="profile-section-title">Medical history</h4>
+              <p class="profile-section-sub">Health information for care coordination</p>
+              <div class="profile-fields-grid two-col">
+                <div class="profile-field"><label>Blood type</label>
+                  <div class="field-value">O+</div>
+                </div>
+                <div class="profile-field"><label>Known allergies</label>
+                  <div class="field-value">Penicillin</div>
+                </div>
+                <div class="profile-field full-width"><label>Reported medical history</label>
+                  <div class="field-value">Mild seasonal asthma</div>
+                </div>
+              </div>
+            </div>
+            <p class="prototype-inline-note">Information depends on what is entered and has not been clinically verified.</p>
+          </div>
+          <div class="tab-panel" id="prenatal-info">
+            <div class="profile-section-card">
+              <h4 class="profile-section-title">Prenatal records</h4>
+              <p class="profile-section-sub">Pregnancy timeline and visit records</p>
+              <div class="patient-table-wrap">
+                <table class="patient-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Record</th>
+                      <th>Care team</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>June 4</td>
+                      <td>Routine prenatal check-up</td>
+                      <td>Dr. Aisha Rahman</td>
+                      <td><span class="status-badge status-confirmed">Recorded</span></td>
+                    </tr>
+                    <tr>
+                      <td>May 21</td>
+                      <td>Pregnancy progress update · Week 26</td>
+                      <td>Dr. Aisha Rahman</td>
+                      <td><span class="status-badge status-confirmed">Recorded</span></td>
+                    </tr>
+                    <tr>
+                      <td>May 7</td>
+                      <td>Routine prenatal check-up</td>
+                      <td>Dr. Aisha Rahman</td>
+                      <td><span class="status-badge status-confirmed">Recorded</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="prototype-inline-note">Pregnancy tracking and screening do not replace
+              professional assessment.</p>
+          </div>
+          <div class="tab-panel" id="postpartum-info">
+            <div class="profile-section-card">
+              <h4 class="profile-section-title">Postpartum checklist</h4>
+              <p class="profile-section-sub">Follow-up items to discuss with your care team</p>
+              <ul class="postpartum-list">
+                <li><label><input type="checkbox"> Confirm postpartum follow-up appointment</label></li>
+                <li><label><input type="checkbox"> Review recovery questions with a provider</label></li>
+                <li><label><input type="checkbox"> Update care team with new health information</label></li>
+              </ul>
+            </div>
+            <p class="prototype-inline-note">Checklist selections are not saved yet and reset when this page reloads.</p>
+          </div>
+          <div class="tab-panel" id="documents-info">
+            <div class="tab-placeholder"><i class="fa-regular fa-file"></i>
+              <p>Document upload and storage are not available yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-toast" id="profileToast" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="patient-dashboard-footer">
+      <span>© 2026 NURTURA · Maternal health management</span>
+    </footer>
+  </div>
+
+
+  <div id="page-records" class="page app-page patient-records-page">
+    <header class="patient-topbar">
+      <a href="#" class="patient-brand" onclick="showPage('login');return false;" aria-label="Nurtura home">
+        <span class="patient-brand-mark"><i class="fa-solid fa-heart"></i></span>
+        <span>NURTURA</span>
+      </a>
+      <nav class="patient-nav" aria-label="Patient navigation">
+        <a href="#" onclick="showPage('dashboard');return false;"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="#" onclick="showPage('profile');return false;"><i class="fa-regular fa-user"></i> My profile</a>
+        <a href="#" class="active" aria-current="page" onclick="showPage('records');return false;"><i
+            class="fa-regular fa-file-lines"></i> Records</a>
+        <a href="#" onclick="showPatientAppointments();return false;"><i class="fa-regular fa-calendar-check"></i>
+          Appointments</a>
+        <a href="#" onclick="showPage('postpartum');return false;"><i class="fa-regular fa-heart"></i>
+          Postpartum</a>
+      </nav>
+      <div class="patient-topbar-actions">
+        <span class="patient-space-badge">PATIENT SPACE</span>
+        <button class="patient-notification" type="button" aria-label="Notifications"
+          onclick="toggleNotifications(this)" aria-haspopup="dialog">
+          <i class="fa-regular fa-bell"></i><span>2</span>
+        </button>
+        <div class="patient-user-chip">
+          <span class="patient-user-avatar">MS</span>
+          <span class="patient-user-info"><strong>Maria</strong><small>Patient · PT-1041</small></span>
+          <button class="patient-logout" type="button" aria-label="Sign out" onclick="signOut()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="patient-records-content">
+      <header class="records-page-heading">
+        <p class="profile-eyebrow">PREGNANCY RECORDS</p>
+        <h1>Your health records</h1>
+        <p>Prenatal visits, laboratory results, scans, and medical history collected across your pregnancy.</p>
+      </header>
+      <div class="records-tabs" role="tablist" aria-label="Health record categories">
+        <button class="records-tab active" type="button" role="tab" aria-selected="true" aria-controls="record-visits"
+          onclick="showRecordTab('visits', this)">Prenatal visits</button>
+        <button class="records-tab" type="button" role="tab" aria-selected="false" aria-controls="record-labs"
+          onclick="showRecordTab('labs', this)">Lab results</button>
+        <button class="records-tab" type="button" role="tab" aria-selected="false" aria-controls="record-history"
+          onclick="showRecordTab('history', this)">Medical history</button>
+        <button class="records-tab" type="button" role="tab" aria-selected="false" aria-controls="record-scans"
+          onclick="showRecordTab('scans', this)">Scans</button>
+      </div>
+
+      <section class="records-panel active" id="record-visits" role="tabpanel">
+        <header class="records-panel-heading">
+          <div>
+            <h2>Prenatal visit history</h2>
+            <p>5 recorded visits</p>
+          </div>
+        </header>
+        <ol class="prenatal-timeline">
+          <li>
+            <span class="timeline-dot"></span>
+            <div class="timeline-entry">
+              <h3>Routine prenatal check <span>27w 6d</span></h3>
+              <p class="timeline-meta">22 Oct 2026 · Dr. Adaeze Okafor</p>
+              <p class="timeline-note">Fundal height 27 cm. Fetal heart rate 147 bpm. Glucose tolerance test normal.
+                Mild ankle swelling reviewed.</p>
+              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 116/73</span><span><i
+                    class="fa-solid fa-weight-scale"></i> 65.2 kg</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-dot"></span>
+            <div class="timeline-entry">
+              <h3>Routine prenatal check <span>23w 5d</span></h3>
+              <p class="timeline-meta">24 Sep 2026 · Nurse Lena Park</p>
+              <p class="timeline-note">Growth on track. Iron levels rechecked and improving. Discussed sleep and pelvic
+                discomfort.</p>
+              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 114/72</span><span><i
+                    class="fa-solid fa-weight-scale"></i> 62.6 kg</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-dot"></span>
+            <div class="timeline-entry">
+              <h3>Anatomy ultrasound <span>19w 2d</span></h3>
+              <p class="timeline-meta">20 Aug 2026 · Dr. Adaeze Okafor</p>
+              <p class="timeline-note">Anatomy scan completed. All measurements within expected range. Baby measurements
+                consistent with dates.</p>
+              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 116/73</span><span><i
+                    class="fa-solid fa-weight-scale"></i> 61.4 kg</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-dot"></span>
+            <div class="timeline-entry">
+              <h3>Routine prenatal check <span>15w 6d</span></h3>
+              <p class="timeline-meta">23 Jul 2026 · Midwife Ruth Alvarez</p>
+              <p class="timeline-note">Nausea settling. Prenatal vitamins reviewed. First trimester screening results
+                reviewed as low risk.</p>
+              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 110/70</span><span><i
+                    class="fa-solid fa-weight-scale"></i> 59.1 kg</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-dot"></span>
+            <div class="timeline-entry">
+              <h3>First trimester screening <span>11w 4d</span></h3>
+              <p class="timeline-meta">25 Jun 2026 · Dr. Adaeze Okafor</p>
+              <p class="timeline-note">Dating scan confirmed 11w 3d. Heartbeat detected. Baseline blood work collected.
+              </p>
+              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 108/68</span><span><i
+                    class="fa-solid fa-weight-scale"></i> 58.4 kg</span></p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="records-panel" id="record-labs" role="tabpanel" hidden>
+        <header class="records-panel-heading">
+          <div>
+            <h2>Laboratory results</h2>
+            <p>Reference ranges shown for context only</p>
+          </div>
+        </header>
+        <div class="lab-results-table-wrap">
+          <table class="lab-results-table">
+            <thead>
+              <tr>
+                <th scope="col">Test</th>
+                <th scope="col">Date</th>
+                <th scope="col">Result</th>
+                <th scope="col">Reference</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Glucose tolerance (75 g)</th>
+                <td>22 Oct 2026</td>
+                <td>4.8 mmol/L</td>
+                <td>3.5 – 7.8 mmol/L</td>
+                <td><span class="record-status">Normal</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Haemoglobin</th>
+                <td>22 Oct 2026</td>
+                <td>11.4 g/dL</td>
+                <td>11.0 – 15.0 g/dL</td>
+                <td><span class="record-status">Normal</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Ferritin</th>
+                <td>24 Sep 2026</td>
+                <td>28 μg/L</td>
+                <td>15 – 150 μg/L</td>
+                <td><span class="record-status">Normal</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Blood group &amp; antibodies</th>
+                <td>25 Jun 2026</td>
+                <td>O positive, no antibodies</td>
+                <td>—</td>
+                <td><span class="record-status record-status-neutral">Recorded</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Urine protein</th>
+                <td>22 Oct 2026</td>
+                <td>Negative</td>
+                <td>Negative</td>
+                <td><span class="record-status">Normal</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Thyroid stimulating hormone</th>
+                <td>25 Jun 2026</td>
+                <td>1.9 mIU/L</td>
+                <td>0.4 – 4.0 mIU/L</td>
+                <td><span class="record-status">Normal</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="records-panel" id="record-history" role="tabpanel" hidden>
+        <div class="medical-history-grid">
+          <section class="records-panel medical-history-card">
+            <header class="records-panel-heading">
+              <div>
+                <h2>Conditions &amp; procedures</h2>
+                <p>Recorded by your care team</p>
+              </div>
+            </header>
+            <div class="history-entry-list">
+              <article>
+                <div>
+                  <h3>Mild iron-deficiency anemia</h3>
+                  <p>Managed with oral iron supplements</p>
+                </div><time>Mar 2025</time>
+              </article>
+              <article>
+                <div>
+                  <h3>Seasonal allergic rhinitis</h3>
+                  <p>Antihistamines as needed</p>
+                </div><time>2011</time>
+              </article>
+              <article>
+                <div>
+                  <h3>Appendectomy</h3>
+                  <p>Laparoscopic, no complications</p>
+                </div><time>Aug 2018</time>
+              </article>
+            </div>
+          </section>
+          <section class="records-panel medical-history-card">
+            <header class="records-panel-heading">
+              <div>
+                <h2>Allergies</h2>
+                <p>Always share these before any treatment</p>
+              </div>
+            </header>
+            <div class="allergy-list">
+              <article>
+                <div>
+                  <h3>Penicillin</h3>
+                  <p>Rash and mild swelling</p>
+                </div><span class="allergy-severity">Moderate</span>
+              </article>
+              <article>
+                <div>
+                  <h3>Peanuts</h3>
+                  <p>Oral itching</p>
+                </div><span class="allergy-severity">Mild</span>
+              </article>
+            </div>
+          </section>
+          <section class="records-panel medical-history-card">
+            <header class="records-panel-heading">
+              <div>
+                <h2>Current medications</h2>
+              </div>
+            </header>
+            <ul class="medication-list">
+              <li><i class="fa-solid fa-pills"></i>
+                <div>
+                  <h3>Ferrous fumarate 210 mg</h3>
+                  <p>1 tablet daily · Anaemia</p>
+                </div>
+              </li>
+              <li><i class="fa-solid fa-pills"></i>
+                <div>
+                  <h3>Prenatal multivitamin</h3>
+                  <p>1 tablet daily · Routine pregnancy support</p>
+                </div>
+              </li>
+              <li><i class="fa-solid fa-pills"></i>
+                <div>
+                  <h3>Vitamin D3 1000 IU</h3>
+                  <p>1 capsule daily · Vitamin D support</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+          <section class="records-panel medical-history-card">
+            <header class="records-panel-heading">
+              <div>
+                <h2>Family &amp; pregnancy history</h2>
+              </div>
+            </header>
+            <div class="family-history-content">
+              <article>
+                <div>
+                  <h3>Gestational diabetes</h3>
+                  <p>Both pregnancies</p>
+                </div><span>Mother</span>
+              </article>
+              <article>
+                <div>
+                  <h3>Hypertension</h3>
+                  <p>Diagnosed at age 52</p>
+                </div><span>Father</span>
+              </article>
+              <div class="previous-pregnancy"><strong>2021 · Live birth · Vaginal delivery</strong>
+                <p>39w 4d · Luca, 3.2 kg · No complications</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="records-panel" id="record-scans" role="tabpanel" hidden>
+        <div class="scan-card-grid">
+          <article class="records-panel scan-card">
+            <header class="records-panel-heading">
+              <div>
+                <h2>Anatomy scan · 19 weeks</h2>
+                <p>20 Aug 2026</p>
+              </div>
+            </header>
+            <div class="scan-card-content">
+              <p>Cephalic presentation, placenta anterior, amniotic fluid normal. Estimated fetal weight 310 g.</p>
+              <div class="scan-image-note"><i class="fa-regular fa-image"></i> Image stored in clinic records</div>
+            </div>
+          </article>
+          <article class="records-panel scan-card">
+            <header class="records-panel-heading">
+              <div>
+                <h2>Dating scan · 11 weeks</h2>
+                <p>25 Jun 2026</p>
+              </div>
+            </header>
+            <div class="scan-card-content">
+              <p>Single live pregnancy, crown-rump length 47 mm, heartbeat present at 162 bpm.</p>
+              <div class="scan-image-note"><i class="fa-regular fa-image"></i> Image stored in clinic records</div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div class="app-toast" id="recordsToast" role="status" aria-live="polite"></div>
+    </main>
+    <footer class="patient-dashboard-footer">
+      <span>© 2026 NURTURA · Maternal health management</span>
+    </footer>
+  </div>
+
+
+  <div id="page-appointments" class="page app-page patient-appointments-page">
+    <header class="patient-topbar">
+      <a href="#" class="patient-brand" onclick="showPage('login');return false;" aria-label="Nurtura home">
+        <span class="patient-brand-mark"><i class="fa-solid fa-heart"></i></span>
+        <span>NURTURA</span>
+      </a>
+      <nav class="patient-nav" aria-label="Patient navigation">
+        <a href="#" onclick="showPage('dashboard');return false;"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="#" onclick="showPage('profile');return false;"><i class="fa-regular fa-user"></i> My profile</a>
+        <a href="#" onclick="showPage('records');return false;"><i class="fa-regular fa-file-lines"></i> Records</a>
+        <a href="#" class="active" aria-current="page" onclick="showPage('appointments');return false;"><i
+            class="fa-regular fa-calendar-check"></i> Appointments</a>
+        <a href="#" onclick="showPage('postpartum');return false;"><i class="fa-regular fa-heart"></i>
+          Postpartum</a>
+      </nav>
+      <div class="patient-topbar-actions">
+        <span class="patient-space-badge">PATIENT SPACE</span>
+        <button class="patient-notification" type="button" aria-label="Notifications"
+          onclick="toggleNotifications(this)" aria-haspopup="dialog">
+          <i class="fa-regular fa-bell"></i><span>2</span>
+        </button>
+        <div class="patient-user-chip">
+          <span class="patient-user-avatar">MS</span>
+          <span class="patient-user-info"><strong>Maria</strong><small>Patient · PT-1041</small></span>
+          <button class="patient-logout" type="button" aria-label="Sign out" onclick="signOut()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="patient-appointments-content">
+      <header class="appointments-page-heading">
+        <div>
+          <p class="profile-eyebrow">APPOINTMENTS</p>
+          <h1>Visits and follow-ups</h1>
+          <p>Review upcoming appointments, request a new slot, and check what happened at past visits.</p>
+        </div>
+        <button class="patient-button patient-button-primary" type="button"
+          onclick="requestAppointment()">
+          <i class="fa-solid fa-plus"></i> Request appointment
+        </button>
+      </header>
+
+      <div class="appointment-tabs" role="tablist" aria-label="Appointment history">
+        <button class="appointment-tab active" type="button" role="tab" aria-selected="true"
+          aria-controls="appointments-upcoming" onclick="showAppointmentTab('upcoming', this)">Upcoming</button>
+        <button class="appointment-tab" type="button" role="tab" aria-selected="false" aria-controls="appointments-past"
+          onclick="showAppointmentTab('past', this)">Past</button>
+      </div>
+
+      <section class="appointment-panel active" id="appointments-upcoming" role="tabpanel">
+        <div class="appointments-list">
+          <article class="appointment-card">
+            <div class="appointment-card-heading">
+              <h2>28-week prenatal check</h2><span class="appointment-status">Confirmed</span>
+            </div>
+            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 27 Oct 2026</span><span><i
+                  class="fa-regular fa-clock"></i> 10:30 AM</span><span><i class="fa-solid fa-location-dot"></i> In
+                person</span></p>
+            <p class="appointment-description">Bring your home blood pressure log and urine sample.</p>
+            <div class="appointment-card-footer">
+              <span>Dr. Adaeze Okafor · Bayview Women's Health · Room 4</span>
+              <div>
+                <button type="button" class="appointment-action appointment-reschedule"
+                  onclick="rescheduleAppointment(this)">Reschedule</button>
+                <button type="button" class="appointment-action appointment-cancel"
+                  onclick="cancelAppointment(this)">Cancel</button>
+              </div>
+            </div>
+          </article>
+          <article class="appointment-card">
+            <div class="appointment-card-heading">
+              <h2>Antenatal class · Session 3</h2><span class="appointment-status">Confirmed</span>
+            </div>
+            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 31 Oct 2026</span><span><i
+                  class="fa-regular fa-clock"></i> 6:00 PM</span><span><i class="fa-solid fa-location-dot"></i> In
+                person</span></p>
+            <p class="appointment-description">Topic: labour positions and breathing practice. Partners welcome.</p>
+            <div class="appointment-card-footer">
+              <span>Midwife Ruth Alvarez · Community Room, Bayview Women's Health</span>
+              <div>
+                <button type="button" class="appointment-action appointment-reschedule"
+                  onclick="rescheduleAppointment(this)">Reschedule</button>
+                <button type="button" class="appointment-action appointment-cancel"
+                  onclick="cancelAppointment(this)">Cancel</button>
+              </div>
+            </div>
+          </article>
+          <article class="appointment-card">
+            <div class="appointment-card-heading">
+              <h2>32-week growth scan</h2><span class="appointment-status appointment-status-pending">Pending</span>
+            </div>
+            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 12 Nov 2026</span><span><i
+                  class="fa-regular fa-clock"></i> 9:15 AM</span><span><i class="fa-solid fa-location-dot"></i> In
+                person</span></p>
+            <p class="appointment-description">Awaiting imaging department confirmation.</p>
+            <div class="appointment-card-footer">
+              <span>Dr. Adaeze Okafor · Imaging Suite, Level 2</span>
+              <div>
+                <button type="button" class="appointment-action appointment-reschedule"
+                  onclick="rescheduleAppointment(this)">Reschedule</button>
+                <button type="button" class="appointment-action appointment-cancel"
+                  onclick="cancelAppointment(this)">Cancel</button>
+              </div>
+            </div>
+          </article>
+          <article class="appointment-card">
+            <div class="appointment-card-heading">
+              <h2>Prenatal check (telehealth)</h2><span class="appointment-status">Confirmed</span>
+            </div>
+            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 26 Nov 2026</span><span><i
+                  class="fa-regular fa-clock"></i> 2:00 PM</span><span><i class="fa-solid fa-video"></i> Video</span>
+            </p>
+            <p class="appointment-description">Review kick counts, swelling, and birth plan draft.</p>
+            <div class="appointment-card-footer">
+              <span>Nurse Lena Park · Video call link sent by email</span>
+              <div>
+                <button type="button" class="appointment-action appointment-reschedule"
+                  onclick="rescheduleAppointment(this)">Reschedule</button>
+                <button type="button" class="appointment-action appointment-cancel"
+                  onclick="cancelAppointment(this)">Cancel</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="appointments-sidebar">
+          <section class="appointment-side-card">
+            <header>
+              <h2>Preparation checklist</h2>
+              <p>For your 28-week visit</p>
+            </header>
+            <ul class="appointment-checklist">
+              <li><label><input type="checkbox"><span>Bring your home blood pressure log</span></label></li>
+              <li><label><input type="checkbox"><span>Urine sample collected that morning</span></label></li>
+              <li><label><input type="checkbox"><span>Note any reduced fetal movements</span></label></li>
+              <li><label><input type="checkbox"><span>List questions about your birth plan</span></label></li>
+            </ul>
+          </section>
+          <section class="appointment-side-card clinic-contact-card">
+            <header>
+              <h2>Clinic contact</h2>
+            </header>
+            <div>
+              <strong>Bayview Women's Health</strong>
+              <a href="tel:+14155550180">+1 (415) 555-0180</a>
+              <p>Call the clinic directly for urgent concerns, changes within 24 hours, or if you feel unwell.</p>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="appointment-panel" id="appointments-past" role="tabpanel" hidden>
+        <div class="appointments-list">
+          <article class="appointment-card past-appointment-card">
+            <div class="appointment-card-heading">
+              <h2>27-week prenatal check</h2><span
+                class="appointment-status appointment-status-completed">Completed</span>
+            </div>
+            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 22 Oct 2026</span><span><i
+                  class="fa-regular fa-clock"></i> 10:00 AM</span><span><i class="fa-solid fa-location-dot"></i> In
+                person</span></p>
+            <p class="appointment-description">Glucose tolerance test completed. All results normal.</p>
+            <div class="appointment-card-footer"><span>Dr. Adaeze Okafor · Bayview Women's Health · Room 4</span></div>
+          </article>
+          <article class="appointment-card past-appointment-card">
+            <div class="appointment-card-heading">
+              <h2>23-week prenatal check</h2><span
+                class="appointment-status appointment-status-completed">Completed</span>
+            </div>
+            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 24 Sep 2026</span><span><i
+                  class="fa-regular fa-clock"></i> 11:30 AM</span><span><i class="fa-solid fa-location-dot"></i> In
+                person</span></p>
+            <p class="appointment-description">Blood pressure stable, iron levels improving.</p>
+            <div class="appointment-card-footer"><span>Nurse Lena Park · Bayview Women's Health · Room 2</span></div>
+          </article>
+          <article class="appointment-card past-appointment-card">
+            <div class="appointment-card-heading">
+              <h2>Anatomy ultrasound</h2><span class="appointment-status appointment-status-completed">Completed</span>
+            </div>
+            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 20 Aug 2026</span><span><i
+                  class="fa-regular fa-clock"></i> 8:45 AM</span><span><i class="fa-solid fa-location-dot"></i> In
+                person</span></p>
+            <p class="appointment-description">Anatomy scan within expected range.</p>
+            <div class="appointment-card-footer"><span>Dr. Adaeze Okafor · Imaging Suite, Level 2</span></div>
+          </article>
+          <article class="appointment-card past-appointment-card">
+            <div class="appointment-card-heading">
+              <h2>15-week prenatal check</h2><span
+                class="appointment-status appointment-status-completed">Completed</span>
+            </div>
+            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 23 Jul 2026</span><span><i
+                  class="fa-regular fa-clock"></i> 3:15 PM</span><span><i class="fa-solid fa-location-dot"></i> In
+                person</span></p>
+            <p class="appointment-description">First trimester screening reviewed as low risk.</p>
+            <div class="appointment-card-footer"><span>Midwife Ruth Alvarez · Bayview Women's Health · Room 5</span>
+            </div>
+          </article>
+        </div>
+        <aside class="appointments-sidebar">
+          <section class="appointment-side-card">
+            <header>
+              <h2>Preparation checklist</h2>
+              <p>For your 28-week visit</p>
+            </header>
+            <ul class="appointment-checklist">
+              <li><label><input type="checkbox"><span>Bring your home blood pressure log</span></label></li>
+              <li><label><input type="checkbox"><span>Urine sample collected that morning</span></label></li>
+              <li><label><input type="checkbox"><span>Note any reduced fetal movements</span></label></li>
+              <li><label><input type="checkbox"><span>List questions about your birth plan</span></label></li>
+            </ul>
+          </section>
+          <section class="appointment-side-card clinic-contact-card">
+            <header>
+              <h2>Clinic contact</h2>
+            </header>
+            <div>
+              <strong>Bayview Women's Health</strong>
+              <a href="tel:+14155550180">+1 (415) 555-0180</a>
+              <p>Call the clinic directly for urgent concerns, changes within 24 hours, or if you feel unwell.</p>
+            </div>
+          </section>
+        </aside>
+      </section>
+      <div class="app-toast" id="appointmentsToast" role="status" aria-live="polite"></div>
+    </main>
+    <footer class="patient-dashboard-footer">
+      <span>© 2026 NURTURA · Maternal health management</span>
+    </footer>
+  </div>
+
+
+  <div id="page-caretaker" class="page app-page caretaker-page" data-view="overview">
+    <header class="app-bar">
+      <a href="#" class="app-brand" onclick="showPage('login');return false;">
+        <div class="app-brand-icon"><i class="fa-solid fa-heart"></i></div>
+        <div class="app-brand-text">
+          <span class="app-brand-name">NURTURA</span>
+        </div>
+      </a>
+      <nav class="app-nav" aria-label="Caretaker navigation">
+        <button class="app-nav-item active" type="button" data-caretaker-section="top"
+          onclick="showCaretakerSection('top', this)"><i class="fa-solid fa-gauge-high"></i> Overview</button>
+        <button class="app-nav-item" type="button" data-caretaker-section="caretakerTasksCard"
+          onclick="showCaretakerSection('caretakerTasksCard', this)"><i class="fa-solid fa-list-check"></i>
+          Tasks</button>
+        <button class="app-nav-item" type="button" data-caretaker-section="caretakerMessagesCard"
+          onclick="showCaretakerSection('caretakerMessagesCard', this)"><i class="fa-regular fa-envelope"></i>
+          Messages</button>
+      </nav>
+      <div class="app-bar-right">
+        <span class="provider-space-badge">CARETAKER</span>
+        <button class="notif-btn" type="button" aria-label="Unread messages"
+          onclick="showCaretakerSection('caretakerMessagesCard', null)">
+          <i class="fa-regular fa-bell"></i><span class="notif-dot" id="caretakerNotifCount" hidden>0</span>
+        </button>
+        <div class="user-chip">
+          <div class="user-avatar">DC</div>
+          <div class="user-info">
+            <span class="user-name">Daniel Cruz</span>
+            <span class="user-meta">Caretaker</span>
+          </div>
+        </div>
+        <button class="pov-topbar-icon-btn" type="button" aria-label="Sign out" onclick="signOut()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body provider-body caretaker-body">
+      <div class="pov-greeting-bar">
+        <div>
+          <p class="pov-eyebrow">CARETAKER SPACE</p>
+          <h1 class="pov-greeting">Supporting <span id="caretakerPatientName">your patient</span></h1>
+          <p class="pov-greeting-sub">Appointments, reminders and support tasks for the patient you look after. Clinical
+            notes and health readings stay with the care team.</p>
+        </div>
+        <div class="pov-greeting-actions">
+          <button class="pov-btn-outline" type="button"
+            onclick="jumpToCard('caretakerTasksCard')"><i
+              class="fa-solid fa-list-check"></i> My tasks</button>
+          <button class="pov-btn-primary" type="button"
+            onclick="jumpToCard('caretakerMessagesCard')"><i
+              class="fa-regular fa-envelope"></i> Messages</button>
+        </div>
+      </div>
+
+      <div class="pov-stat-row">
+        <article class="pov-stat-card">
+          <p class="pov-stat-label">NEXT VISIT</p>
+          <p class="pov-stat-num caretaker-stat-date" id="caretakerNextVisit">—</p>
+          <p class="pov-stat-meta" id="caretakerNextVisitMeta"></p>
+        </article>
+        <article class="pov-stat-card pov-stat-card--tint">
+          <p class="pov-stat-label">TASKS DONE</p>
+          <p class="pov-stat-num"><span id="caretakerTasksDone">0</span><span class="caretaker-of"> of <span
+                id="caretakerTasksTotal">0</span></span></p>
+          <div class="caretaker-progress" aria-hidden="true"><span id="caretakerProgressBar"></span></div>
+        </article>
+        <article class="pov-stat-card pov-stat-card--pink">
+          <p class="pov-stat-label">UNREAD MESSAGES</p>
+          <p class="pov-stat-num" id="caretakerUnread">0</p>
+          <p class="pov-stat-meta" id="caretakerUnreadMeta"></p>
+        </article>
+        <article class="pov-stat-card">
+          <p class="pov-stat-label">VISITS SCHEDULED</p>
+          <p class="pov-stat-num" id="caretakerVisitCount">0</p>
+          <p class="pov-stat-meta">Upcoming</p>
+        </article>
+      </div>
+
+      <div class="pov-body-cols">
+        <section class="pov-card pov-clinic-col">
+          <div class="pov-card-head">
+            <div>
+              <h2 class="pov-card-title">Upcoming appointments</h2>
+              <p class="pov-card-sub">From the clinic schedule</p>
+            </div>
+          </div>
+          <div id="caretakerAppointments" class="pov-clinic-list"></div>
+        </section>
+
+        <div class="pov-right-col">
+          <section class="pov-card" id="caretakerTasksCard">
+            <div class="pov-card-head">
+              <div>
+                <h2 class="pov-card-title">Your support tasks</h2>
+                <p class="pov-card-sub">Tick off as you go. Saved automatically.</p>
+              </div>
+            </div>
+            <ul id="caretakerTasks" class="caretaker-checklist"></ul>
+          </section>
+
+          <section class="pov-card" id="caretakerMessagesCard">
+            <div class="pov-card-head">
+              <div>
+                <h2 class="pov-card-title">Messages from the care team</h2>
+                <p class="pov-card-sub">Latest first</p>
+              </div>
+            </div>
+            <div id="caretakerMessages"></div>
+          </section>
+
+          <section class="pov-card caretaker-alert-card">
+            <div class="pov-card-head">
+              <div>
+                <h2 class="pov-card-title">When to call for help</h2>
+                <p class="pov-card-sub">Tell Maria to contact her clinic or emergency services right away if she has:
+                </p>
+              </div>
+            </div>
+            <ul class="caretaker-warning-list">
+              <li>A severe headache, vision changes, or pain under the ribs</li>
+              <li>Swelling of the face or hands, or sudden weight gain</li>
+              <li>Bleeding, or fluid leaking from the vagina</li>
+              <li>Chest pain or trouble breathing</li>
+              <li>Less movement from the baby than usual</li>
+            </ul>
+            <p class="caretaker-note">You support Maria, but you don't give medical advice. Pass any concern to the
+              nurse or clinic.</p>
+          </section>
+
+          <section class="pov-card">
+            <div class="pov-card-head">
+              <div>
+                <h2 class="pov-card-title">Helpful tips</h2>
+                <p class="pov-card-sub">For caretakers</p>
+              </div>
+            </div>
+            <ul class="caretaker-tips">
+              <li><i class="fa-solid fa-car"></i><span>Confirm transport the day before each visit.</span></li>
+              <li><i class="fa-solid fa-phone"></i><span>Save the clinic's number so you can call with questions about
+                  appointments.</span></li>
+              <li><i class="fa-solid fa-heart-pulse"></i><span>If Maria reports urgent symptoms, encourage her to
+                  contact her clinic or emergency services right away.</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <p class="caretaker-footnote">Caretaker access is limited to appointments, reminders and support tasks. Changes
+        you make here are saved to the clinic database.</p>
+    </div>
+    <footer class="app-footer"><span>© 2026 NURTURA · Maternal health management</span></footer>
+  </div>
+
+  <div id="page-provider" class="page app-page">
+    <header class="app-bar">
+      <a href="#" class="app-brand" onclick="showPage('login');return false;">
+        <div class="app-brand-icon"><i class="fa-solid fa-heart"></i></div>
+        <div class="app-brand-text">
+          <span class="app-brand-name">NURTURA</span>
+        </div>
+      </a>
+      <nav class="app-nav" aria-label="Care provider navigation">
+        <button class="app-nav-item active" data-provider-panel="overview"
+          onclick="showProviderPanel('overview', this)"><i class="fa-solid fa-gauge-high"></i> Overview</button>
+        <button class="app-nav-item" data-provider-panel="patients" onclick="showProviderPanel('patients', this)"><i
+            class="fa-solid fa-user-group"></i> Caseload</button>
+        <button class="app-nav-item" data-provider-panel="appointments"
+          onclick="showProviderPanel('appointments', this)"><i class="fa-regular fa-calendar-days"></i>
+          Schedule</button>
+      </nav>
+      <div class="app-bar-right">
+        <span class="provider-space-badge" id="providerSpaceBadge">CARE TEAM</span>
+        <div class="provider-notification-wrap" id="providerNotificationWrap">
+          <button class="notif-btn provider-notification-trigger" id="providerNotificationTrigger" type="button"
+            aria-label="Notifications, 3 unread" aria-expanded="false" aria-controls="providerNotifications"
+            onclick="toggleProviderNotifications()">
+            <i class="fa-regular fa-bell"></i><span class="notif-dot" id="providerNotificationCount">3</span>
+          </button>
+          <section class="provider-notification-panel" id="providerNotifications" aria-label="Notifications" hidden>
+            <header class="provider-notification-header">
+              <div>
+                <h2>Notifications</h2>
+                <p id="providerNotificationUnread">3 unread messages</p>
+              </div>
+              <button type="button" onclick="markAllProviderNotificationsRead()">Mark all read</button>
+            </header>
+            <div class="provider-notification-list" id="providerNotificationList">
+              <button class="provider-notification-item unread" type="button" data-unread="true"
+                onclick="markProviderNotificationRead(this)">
+                <span class="provider-notification-icon bp"><i class="fa-solid fa-heart-pulse"></i></span>
+                <span class="provider-notification-copy"><strong>Amara Bello · BP trending up</strong><span>Blood
+                    pressure has risen across the last three visits. Repeat check booked for 26 Oct.</span><time>TODAY,
+                    9:05 AM</time></span>
+                <span class="provider-notification-unread-dot" aria-label="Unread"></span>
+              </button>
+              <button class="provider-notification-item unread" type="button" data-unread="true"
+                onclick="markProviderNotificationRead(this)">
+                <span class="provider-notification-icon consent"><i
+                    class="fa-solid fa-file-circle-exclamation"></i></span>
+                <span class="provider-notification-copy"><strong>Sofia Marchetti · consent missing</strong><span>First
+                    trimester screening consent form has not been signed yet.</span><time>TODAY, 8:50 AM</time></span>
+                <span class="provider-notification-unread-dot" aria-label="Unread"></span>
+              </button>
+              <button class="provider-notification-item unread" type="button" data-unread="true"
+                onclick="markProviderNotificationRead(this)">
+                <span class="provider-notification-icon mood"><i class="fa-solid fa-hand-holding-heart"></i></span>
+                <span class="provider-notification-copy"><strong>Hannah Cole · mood screening
+                    due</strong><span>Postpartum EPDS screening is due this week at the week-4
+                    follow-up.</span><time>TODAY, 8:20 AM</time></span>
+                <span class="provider-notification-unread-dot" aria-label="Unread"></span>
+              </button>
+              <button class="provider-notification-item" type="button" data-unread="false"
+                onclick="markProviderNotificationRead(this)">
+                <span class="provider-notification-icon lab"><i class="fa-solid fa-flask"></i></span>
+                <span class="provider-notification-copy"><strong>Maria Santos · lab results filed</strong><span>Glucose
+                    tolerance results are available in the patient record.</span><time>YESTERDAY, 3:40 PM</time></span>
+                <span class="provider-notification-unread-dot" aria-hidden="true"></span>
+              </button>
+            </div>
+            <footer class="provider-notification-footer">Notifications here are sample messages and are not
+              sent by email.</footer>
+          </section>
+        </div>
+        <div class="user-chip">
+          <div class="user-avatar" id="providerAvatar">AO</div>
+          <div class="user-info">
+            <span class="user-name" id="providerName">Dr. Adaeze Okafor</span>
+            <span class="user-meta" id="providerMeta">Obstetrician · Care team lead</span>
+          </div>
+        </div>
+        <button class="pov-topbar-icon-btn" type="button" aria-label="Sign out" onclick="signOut()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body provider-body">
+      <section class="provider-panel active" id="provider-overview">
+
+        <!-- Greeting bar -->
+        <div class="pov-greeting-bar">
+          <div>
+            <p class="pov-eyebrow">CARE TEAM SPACE</p>
+            <h1 class="pov-greeting" id="providerGreeting">Good morning, Okafor.</h1>
+            <p class="pov-greeting-sub">Your clinic list, caseload watchlist, and the alerts that need a decision before
+              the day is out.</p>
+          </div>
+          <div class="pov-greeting-actions">
+            <button class="pov-btn-outline" type="button" onclick="focusCaseloadNote()"><i
+                class="fa-solid fa-pen-to-square"></i> New clinical note</button>
+            <button class="pov-btn-primary" type="button"
+              onclick="showProviderPanel('patients', document.querySelector('[data-provider-panel=patients]'))"><i
+                class="fa-solid fa-users"></i> Open caseload</button>
+          </div>
+        </div>
+
+        <!-- Stat cards row -->
+        <div class="pov-stat-row">
+          <article class="pov-stat-card">
+            <p class="pov-stat-label">PATIENTS IN CASELOAD</p>
+            <p class="pov-stat-num">42</p>
+            <p class="pov-stat-meta">5 reviewed today</p>
+          </article>
+          <article class="pov-stat-card pov-stat-card--tint">
+            <p class="pov-stat-label">VISITS TODAY</p>
+            <p class="pov-stat-num">9</p>
+            <p class="pov-stat-meta">3 remaining</p>
+          </article>
+          <article class="pov-stat-card">
+            <p class="pov-stat-label">OPEN FOLLOW-UPS</p>
+            <p class="pov-stat-num">6</p>
+            <p class="pov-stat-meta">3 overdue</p>
+          </article>
+          <article class="pov-stat-card pov-stat-card--pink">
+            <p class="pov-stat-label">HIGH-RISK WATCH</p>
+            <p class="pov-stat-num">3</p>
+            <p class="pov-stat-meta">BP monitoring</p>
+          </article>
+        </div>
+
+        <!-- Visits mothers booked themselves -->
+        <section class="pov-card new-bookings-card" aria-labelledby="povBookingsTitle">
+          <div class="pov-card-head">
+            <div>
+              <h2 class="pov-card-title" id="povBookingsTitle">New appointments</h2>
+              <p class="pov-card-sub">Visits mothers booked themselves from their dashboard.</p>
+            </div>
+            <button class="pov-text-btn" type="button" onclick="markAllBookingsSeen(this)">Mark all seen</button>
+          </div>
+          <div class="new-bookings-list" aria-live="polite"></div>
+        </section>
+
+        <!-- Two-column body: clinic list left, alerts right -->
+        <div class="pov-body-cols">
+
+          <!-- Today's clinic list -->
+          <section class="pov-card pov-clinic-col">
+            <div class="pov-card-head">
+              <div>
+                <h2 class="pov-card-title">Today's clinic list</h2>
+                <p class="pov-card-sub">Clinic day · 08:00 – 16:00 · 5 appointments</p>
+              </div>
+              <button class="pov-text-btn"
+                onclick="showProviderPanel('appointments', document.querySelector('[data-provider-panel=appointments]'))">Full
+                schedule <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            <div class="pov-clinic-list">
+              <div class="pov-clinic-row">
+                <span class="pov-clinic-time">08:15<br><small>ROOM 1</small></span>
+                <span class="pov-clinic-avatar" style="background:#c8dfd9;color:#1a3c34">SM</span>
+                <div class="pov-clinic-info">
+                  <strong>Sofia Marchetti</strong>
+                  <span>First trimester screening</span>
+                </div>
+                <span class="pov-appt-badge pov-appt-badge--checked">Checked in</span>
+              </div>
+              <div class="pov-clinic-row">
+                <span class="pov-clinic-time">09:00<br><small>ROOM 4</small></span>
+                <span class="pov-clinic-avatar" style="background:#f5d6c8;color:#7a2e0e">AB</span>
+                <div class="pov-clinic-info">
+                  <strong>Amara Bello</strong>
+                  <span>BP review</span>
+                </div>
+                <span class="pov-appt-badge pov-appt-badge--inroom">In room</span>
+              </div>
+              <div class="pov-clinic-row">
+                <span class="pov-clinic-time">10:30<br><small>ROOM 4</small></span>
+                <span class="pov-clinic-avatar" style="background:#c8dfd9;color:#1a3c34">MS</span>
+                <div class="pov-clinic-info">
+                  <strong>Maria Santos</strong>
+                  <a href="#" class="pov-clinic-link"
+                    onclick="openProviderSummaryById('MH-2025-0148');return false;">28-week prenatal check</a>
+                </div>
+                <span class="pov-appt-badge pov-appt-badge--waiting">Waiting</span>
+              </div>
+              <div class="pov-clinic-row">
+                <span class="pov-clinic-time">11:45<br><small>ROOM 1</small></span>
+                <span class="pov-clinic-avatar" style="background:#e8d5f0;color:#5b2d82">PR</span>
+                <div class="pov-clinic-info">
+                  <strong>Priya Raman</strong>
+                  <span>Routine prenatal check</span>
+                </div>
+                <span class="pov-appt-badge pov-appt-badge--scheduled">Scheduled</span>
+              </div>
+              <div class="pov-clinic-row">
+                <span class="pov-clinic-time">14:15<br><small>ROOM 3</small></span>
+                <span class="pov-clinic-avatar" style="background:#d5e8f5;color:#1a3c5e">HC</span>
+                <div class="pov-clinic-info">
+                  <strong>Hannah Cole</strong>
+                  <span>Postpartum follow-up</span>
+                </div>
+                <span class="pov-appt-badge pov-appt-badge--scheduled">Scheduled</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Alerts + caseload snapshot right column -->
+          <div class="pov-right-col">
+
+            <section class="pov-card pov-alerts-card">
+              <div class="pov-card-head">
+                <div>
+                  <h2 class="pov-card-title">Alerts</h2>
+                  <p class="pov-card-sub">Review before and at end of clinic.</p>
+                </div>
+              </div>
+              <div class="pov-alert-item pov-alert--attention">
+                <div class="pov-alert-body">
+                  <strong>Amara Bello</strong>
+                  <p>Blood pressure trending upward over last three visits.</p>
+                </div>
+                <span class="pov-alert-tag pov-alert-tag--attention">ATTENTION</span>
+              </div>
+              <div class="pov-alert-item pov-alert--action">
+                <div class="pov-alert-body">
+                  <strong>Sofia Marchetti</strong>
+                  <p>Screening consent form not yet signed.</p>
+                </div>
+                <span class="pov-alert-tag pov-alert-tag--action">ACTION NEEDED</span>
+              </div>
+              <div class="pov-alert-item pov-alert--routine">
+                <div class="pov-alert-body">
+                  <strong>Hannah Cole</strong>
+                  <p>Postpartum mood screening due this week.</p>
+                </div>
+                <span class="pov-alert-tag pov-alert-tag--routine">ROUTINE</span>
+              </div>
+              <button class="pov-acknowledge-btn" type="button"
+                onclick="acknowledgeAlerts(this)"><i
+                  class="fa-solid fa-check"></i> Acknowledge all</button>
+            </section>
+
+            <section class="pov-card pov-snapshot-card">
+              <p class="pov-snapshot-eyebrow">CASELOAD SNAPSHOT</p>
+              <p class="pov-snapshot-heading">3 patients on BP watch</p>
+              <p class="pov-snapshot-body">Amara Bello, Hannah Cole, and Sofia Marchetti have open follow-ups this week.
+              </p>
+              <p class="pov-snapshot-ts"><i class="fa-regular fa-clock"></i> Last reviewed 12 minutes ago</p>
+            </section>
+
+          </div>
+        </div>
+
+        <!-- Caseload preview table -->
+        <section class="pov-card care-message-card" id="careMessageCard">
+          <div class="pov-card-head">
+            <div>
+              <h2 class="pov-card-title">Message a caretaker</h2>
+              <p class="pov-card-sub">The caretaker sees this on their workspace. Only the care team can send messages.
+              </p>
+            </div>
+          </div>
+          <form class="care-message-form" onsubmit="sendCareMessageFromCare(event)" novalidate>
+            <label>Patient
+              <select id="careMessagePatient"></select>
+            </label>
+            <label>Message
+              <textarea id="careMessageBody" rows="3" maxlength="1000"
+                placeholder="e.g. Please remind Maria about her visit on Thursday."></textarea>
+            </label>
+            <p class="care-form-error" id="careMessageError" role="alert"></p>
+            <button type="submit" class="pov-btn-primary">Send to caretaker</button>
+          </form>
+        </section>
+
+        <section class="pov-card pov-caseload-preview-card">
+          <div class="pov-card-head">
+            <div>
+              <h2 class="pov-card-title">Caseload preview</h2>
+              <p class="pov-card-sub">Patients with the nearest visits</p>
+            </div>
+            <button class="pov-text-btn"
+              onclick="showProviderPanel('patients', document.querySelector('[data-provider-panel=patients]'))">View
+              all</button>
+          </div>
+          <div class="pov-preview-table-wrap">
+            <table class="pov-preview-table">
+              <thead>
+                <tr>
+                  <th>PATIENT</th>
+                  <th>GESTATION</th>
+                  <th>RISK</th>
+                  <th>NEXT VISIT</th>
+                  <th>LATEST BP</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="#" class="pov-patient-link"
+                      onclick="openProviderSummaryById('MH-2025-0148');return false;"><strong>Maria Santos</strong>
+                      <span class="pov-pid">PT-1041</span></a></td>
+                  <td>28w 2d</td>
+                  <td><span class="pov-risk-badge pov-risk--low">Low risk</span></td>
+                  <td>27 Oct · 10:30</td>
+                  <td>114/71</td>
+                </tr>
+                <tr>
+                  <td><a href="#" class="pov-patient-link"
+                      onclick="openProviderSummaryById('PT-1038');return false;"><strong>Amara Bello</strong> <span
+                        class="pov-pid">PT-1038</span></a></td>
+                  <td>34w 5d</td>
+                  <td><span class="pov-risk-badge pov-risk--elevated">Elevated BP</span></td>
+                  <td>26 Oct · 09:00</td>
+                  <td>138/88</td>
+                </tr>
+                <tr>
+                  <td><a href="#" class="pov-patient-link"
+                      onclick="openProviderSummaryById('PT-1029');return false;"><strong>Priya Raman</strong> <span
+                        class="pov-pid">PT-1029</span></a></td>
+                  <td>21w 1d</td>
+                  <td><span class="pov-risk-badge pov-risk--low">Low risk</span></td>
+                  <td>28 Oct · 14:15</td>
+                  <td>112/70</td>
+                </tr>
+                <tr>
+                  <td><a href="#" class="pov-patient-link"
+                      onclick="openProviderSummaryById('PT-1046');return false;"><strong>Hannah Cole</strong> <span
+                        class="pov-pid">PT-1046</span></a></td>
+                  <td>Postpartum · week 3</td>
+                  <td><span class="pov-risk-badge pov-risk--postpartum">Postpartum follow-up</span></td>
+                  <td>02 Nov · 11:00</td>
+                  <td>118/76</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </section>
+
+      <!-- Midwife overview: shown instead of the doctor's overview when a midwife signs in -->
+      <section class="provider-panel mw-overview" id="provider-midwife-overview">
+        <div class="mw-hero">
+          <div class="mw-hero-copy">
+            <p class="mw-eyebrow"><i class="fa-solid fa-person-pregnant"></i> MIDWIFE SPACE</p>
+            <h1 class="mw-greeting" id="midwifeGreeting">Good morning.</h1>
+            <p class="mw-hero-sub">Your mothers, today's round and the births to prepare for.</p>
+            <div class="mw-hero-actions">
+              <button class="mw-btn-light" type="button" onclick="openMidwifeVisitNote()"><i
+                  class="fa-solid fa-notes-medical"></i> Record a visit</button>
+              <button class="mw-btn-ghost" type="button"
+                onclick="showProviderPanel('patients', document.querySelector('[data-provider-panel=patients]'))"><i
+                  class="fa-solid fa-users"></i> My mothers</button>
+            </div>
+          </div>
+          <dl class="mw-hero-stats">
+            <div><dt>Mothers in care</dt><dd id="mwStatMothers">24</dd></div>
+            <div><dt>Due in 4 weeks</dt><dd id="mwStatDue">3</dd></div>
+            <div><dt>Visits today</dt><dd id="mwStatVisits">4</dd></div>
+            <div><dt>New bookings</dt><dd id="mwStatBookings">0</dd></div>
+          </dl>
+        </div>
+
+        <section class="mw-card new-bookings-card" aria-labelledby="mwBookingsTitle">
+          <div class="mw-card-head">
+            <div>
+              <h2 id="mwBookingsTitle"><i class="fa-regular fa-calendar-plus"></i> New appointments</h2>
+              <p>Visits mothers booked themselves from their dashboard.</p>
+            </div>
+            <button class="mw-text-btn" type="button" onclick="markAllBookingsSeen(this)">Mark all seen</button>
+          </div>
+          <div class="new-bookings-list" aria-live="polite"></div>
+        </section>
+
+        <div class="mw-grid">
+          <section class="mw-card mw-round" aria-labelledby="mwRoundTitle">
+            <div class="mw-card-head">
+              <div>
+                <h2 id="mwRoundTitle"><i class="fa-solid fa-route"></i> Today's round</h2>
+                <p><span id="mwRoundDone">0</span> of 4 done</p>
+              </div>
+            </div>
+            <ol class="mw-timeline">
+              <li data-round-id="r1">
+                <span class="mw-time">08:30</span>
+                <div class="mw-stop">
+                  <strong>Maria Santos</strong>
+                  <span>Prenatal check · 28 weeks · clinic room 4</span>
+                </div>
+                <button type="button" class="mw-done-btn" onclick="toggleRoundStop(this)" aria-pressed="false"><i
+                    class="fa-solid fa-check"></i> Done</button>
+              </li>
+              <li data-round-id="r2">
+                <span class="mw-time">10:00</span>
+                <div class="mw-stop">
+                  <strong>Hannah Cole</strong>
+                  <span>Home visit · postpartum day 21 · feeding support</span>
+                </div>
+                <button type="button" class="mw-done-btn" onclick="toggleRoundStop(this)" aria-pressed="false"><i
+                    class="fa-solid fa-check"></i> Done</button>
+              </li>
+              <li data-round-id="r3">
+                <span class="mw-time">13:30</span>
+                <div class="mw-stop">
+                  <strong>Amara Bello</strong>
+                  <span>BP check · 34 weeks · repeat reading</span>
+                </div>
+                <button type="button" class="mw-done-btn" onclick="toggleRoundStop(this)" aria-pressed="false"><i
+                    class="fa-solid fa-check"></i> Done</button>
+              </li>
+              <li data-round-id="r4">
+                <span class="mw-time">15:00</span>
+                <div class="mw-stop">
+                  <strong>Antenatal class</strong>
+                  <span>Session 3 · labour positions and breathing · community room</span>
+                </div>
+                <button type="button" class="mw-done-btn" onclick="toggleRoundStop(this)" aria-pressed="false"><i
+                    class="fa-solid fa-check"></i> Done</button>
+              </li>
+            </ol>
+          </section>
+
+          <section class="mw-card mw-due" aria-labelledby="mwDueTitle">
+            <div class="mw-card-head">
+              <div>
+                <h2 id="mwDueTitle"><i class="fa-solid fa-baby"></i> Due soon</h2>
+                <p>Birth plans to confirm before the due date</p>
+              </div>
+            </div>
+            <ul class="mw-due-list">
+              <li>
+                <span class="mw-due-days"><strong>12</strong><small>days</small></span>
+                <div><strong>Amara Bello</strong><span>Due 20 Dec · birth plan drafted</span></div>
+                <button type="button" class="mw-chip-btn" onclick="openProviderSummaryById('PT-1038')">Summary</button>
+              </li>
+              <li>
+                <span class="mw-due-days"><strong>19</strong><small>days</small></span>
+                <div><strong>Sofia Marchetti</strong><span>Due 27 Dec · birth plan not started</span></div>
+                <button type="button" class="mw-chip-btn" onclick="openProviderSummaryById('PT-1052')">Summary</button>
+              </li>
+              <li>
+                <span class="mw-due-days"><strong>27</strong><small>days</small></span>
+                <div><strong>Maria Santos</strong><span>Due 09 Jan · birth plan agreed</span></div>
+                <button type="button" class="mw-chip-btn" onclick="openProviderSummaryById('MH-2025-0148')">Summary</button>
+              </li>
+            </ul>
+          </section>
+
+          <section class="mw-card mw-postpartum" aria-labelledby="mwPostTitle">
+            <div class="mw-card-head">
+              <div>
+                <h2 id="mwPostTitle"><i class="fa-solid fa-hand-holding-heart"></i> Postpartum follow-up</h2>
+                <p>Checks after birth: day 3, day 7 and week 6</p>
+              </div>
+            </div>
+            <ul class="mw-post-list">
+              <li><span class="mw-day-chip">Day 21</span>
+                <div><strong>Hannah Cole</strong><span>Mood screening due this week</span></div>
+                <button type="button" class="mw-chip-btn" onclick="openProviderSummaryById('PT-1046')">Open</button>
+              </li>
+              <li><span class="mw-day-chip">Week 2</span>
+                <div><strong>Janelle Reyes</strong><span>Baby weight check and feeding</span></div>
+                <button type="button" class="mw-chip-btn" onclick="openProviderSummaryById('MH-2025-0109')">Open</button>
+              </li>
+            </ul>
+          </section>
+
+          <section class="mw-card mw-class" aria-labelledby="mwClassTitle">
+            <div class="mw-card-head">
+              <div>
+                <h2 id="mwClassTitle"><i class="fa-solid fa-people-group"></i> Antenatal class</h2>
+                <p>Session 3 · today 15:00 · community room</p>
+              </div>
+            </div>
+            <p class="mw-class-topic">Labour positions and breathing practice. Partners welcome.</p>
+            <div class="mw-class-meter" role="img" aria-label="8 of 12 places taken"><span style="width:66%"></span></div>
+            <p class="mw-class-meta">8 of 12 places taken</p>
+            <button type="button" class="mw-btn-outline" onclick="openMidwifeVisitNote('Antenatal class · session 3')"><i
+                class="fa-solid fa-pen"></i> Write class notes</button>
+          </section>
+        </div>
+      </section>
+
+      <section class="provider-panel" id="provider-patients">
+
+        <!-- Page heading -->
+        <div class="cl2-page-head">
+          <div>
+            <p class="cl2-eyebrow">CASELOAD</p>
+            <h1 class="cl2-title">Patients under your care</h1>
+            <p class="cl2-sub">Search your panel, review risk flags, and open a <span class="cl2-link-text">patient
+                summary</span> before their next visit.</p>
+          </div>
+          <button class="cl2-export-btn" type="button" onclick="exportProviderCaseload()">
+            <i class="fa-solid fa-download"></i> Export list
+          </button>
+        </div>
+
+        <!-- Toolbar: search + filters -->
+        <div class="cl2-toolbar">
+          <label class="cl2-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="caseloadSearch" type="search" placeholder="Search by name or patient ID"
+              oninput="filterProviderCaseload()" aria-label="Search caseload" class="cl2-search-input">
+          </label>
+          <div class="cl2-filter-pills" role="group" aria-label="Filter by risk">
+            <button type="button" class="cl2-filter active" data-caseload-filter="all"
+              onclick="setCaseloadRiskFilter('all', this)">All</button>
+            <button type="button" class="cl2-filter" data-caseload-filter="low"
+              onclick="setCaseloadRiskFilter('low', this)">Low risk</button>
+            <button type="button" class="cl2-filter" data-caseload-filter="elevated"
+              onclick="setCaseloadRiskFilter('elevated', this)">Elevated BP</button>
+            <button type="button" class="cl2-filter" data-caseload-filter="postpartum"
+              onclick="setCaseloadRiskFilter('postpartum', this)">Postpartum follow-up</button>
+          </div>
+        </div>
+
+        <!-- Patient card grid -->
+        <div class="cl2-grid" id="providerCaseloadGrid">
+
+          <article class="cl2-card" data-patient-id="MH-2025-0148" data-risk="low" data-review-status="up-to-date">
+            <div class="cl2-card-top">
+              <div class="cl2-identity">
+                <span class="cl2-avatar" style="background:#c8dfd9;color:#1a3c34">MS</span>
+                <div>
+                  <h2 class="cl2-name">Maria Santos</h2>
+                  <p class="cl2-id">PT-1041 · 29 yrs</p>
+                </div>
+              </div>
+              <span class="cl2-risk cl2-risk--low">Low risk</span>
+            </div>
+            <div class="cl2-metrics">
+              <div><span>Gestation</span><strong>28w 2d</strong></div>
+              <div><span>Latest BP</span><strong>114/71</strong></div>
+              <div><span>Weight</span><strong>66.4 kg</strong></div>
+              <div><span>Next visit</span><strong>27 Oct · <span class="cl2-visit-time">10:30</span></strong></div>
+            </div>
+            <div class="cl2-tags"><span>Iron supplement</span><span>First-time follow-up</span></div>
+            <div class="cl2-card-footer">
+              <button class="cl2-open-btn" type="button" onclick="openProviderSummary(this)">Open summary</button>
+              <button class="cl2-bookmark-btn" type="button" aria-label="Bookmark Maria Santos"
+                onclick="toggleBookmark(this)" aria-pressed="false"><i
+                  class="fa-regular fa-bookmark"></i></button>
+            </div>
+          </article>
+
+          <article class="cl2-card" data-patient-id="PT-1038" data-risk="high" data-filter-category="elevated"
+            data-review-status="needs-review">
+            <div class="cl2-card-top">
+              <div class="cl2-identity">
+                <span class="cl2-avatar" style="background:#f5d6c8;color:#7a2e0e">AB</span>
+                <div>
+                  <h2 class="cl2-name">Amara Bello</h2>
+                  <p class="cl2-id">PT-1038 · 32 yrs</p>
+                </div>
+              </div>
+              <span class="cl2-risk cl2-risk--elevated">Elevated BP</span>
+            </div>
+            <div class="cl2-metrics">
+              <div><span>Gestation</span><strong>34w 5d</strong></div>
+              <div><span>Latest BP</span><strong class="cl2-bp-warn">138/88</strong></div>
+              <div><span>Weight</span><strong>72.1 kg</strong></div>
+              <div><span>Next visit</span><strong>26 Oct · <span class="cl2-visit-time">09:00</span></strong></div>
+            </div>
+            <div class="cl2-tags"><span>Blood pressure watch</span></div>
+            <div class="cl2-card-footer">
+              <button class="cl2-open-btn" type="button" onclick="openProviderSummary(this)">Open summary</button>
+              <button class="cl2-bookmark-btn" type="button" aria-label="Bookmark Amara Bello"
+                onclick="toggleBookmark(this)" aria-pressed="false"><i
+                  class="fa-regular fa-bookmark"></i></button>
+            </div>
+          </article>
+
+          <article class="cl2-card" data-patient-id="PT-1029" data-risk="low" data-review-status="up-to-date">
+            <div class="cl2-card-top">
+              <div class="cl2-identity">
+                <span class="cl2-avatar" style="background:#e8d5f0;color:#5b2d82">PR</span>
+                <div>
+                  <h2 class="cl2-name">Priya Raman</h2>
+                  <p class="cl2-id">PT-1029 · 31 yrs</p>
+                </div>
+              </div>
+              <span class="cl2-risk cl2-risk--low">Low risk</span>
+            </div>
+            <div class="cl2-metrics">
+              <div><span>Gestation</span><strong>21w 1d</strong></div>
+              <div><span>Latest BP</span><strong>112/70</strong></div>
+              <div><span>Weight</span><strong>61.8 kg</strong></div>
+              <div><span>Next visit</span><strong>28 Oct · <span class="cl2-visit-time">14:15</span></strong></div>
+            </div>
+            <div class="cl2-tags"><span>Second pregnancy</span></div>
+            <div class="cl2-card-footer">
+              <button class="cl2-open-btn" type="button" onclick="openProviderSummary(this)">Open summary</button>
+              <button class="cl2-bookmark-btn" type="button" aria-label="Bookmark Priya Raman"
+                onclick="toggleBookmark(this)" aria-pressed="false"><i
+                  class="fa-regular fa-bookmark"></i></button>
+            </div>
+          </article>
+
+          <article class="cl2-card" data-patient-id="PT-1046" data-risk="medium" data-filter-category="postpartum"
+            data-review-status="needs-review">
+            <div class="cl2-card-top">
+              <div class="cl2-identity">
+                <span class="cl2-avatar" style="background:#d5e8f5;color:#1a3c5e">HC</span>
+                <div>
+                  <h2 class="cl2-name">Hannah Cole</h2>
+                  <p class="cl2-id">PT-1046 · 26 yrs</p>
+                </div>
+              </div>
+              <span class="cl2-risk cl2-risk--postpartum">Postpartum follow-up</span>
+            </div>
+            <div class="cl2-metrics">
+              <div><span>Gestation</span><strong>Postpartum · week 3</strong></div>
+              <div><span>Latest BP</span><strong>118/76</strong></div>
+              <div><span>Weight</span><strong>68.9 kg</strong></div>
+              <div><span>Next visit</span><strong>02 Nov · <span class="cl2-visit-time">11:00</span></strong></div>
+            </div>
+            <div class="cl2-tags"><span>Postpartum</span><span>Feeding support</span></div>
+            <div class="cl2-card-footer">
+              <button class="cl2-open-btn" type="button" onclick="openProviderSummary(this)">Open summary</button>
+              <button class="cl2-bookmark-btn" type="button" aria-label="Bookmark Hannah Cole"
+                onclick="toggleBookmark(this)" aria-pressed="false"><i
+                  class="fa-regular fa-bookmark"></i></button>
+            </div>
+          </article>
+
+          <article class="cl2-card" data-patient-id="PT-1052" data-risk="low" data-review-status="up-to-date">
+            <div class="cl2-card-top">
+              <div class="cl2-identity">
+                <span class="cl2-avatar" style="background:#c8dfd9;color:#1a3c34">SM</span>
+                <div>
+                  <h2 class="cl2-name">Sofia Marchetti</h2>
+                  <p class="cl2-id">PT-1052 · 30 yrs</p>
+                </div>
+              </div>
+              <span class="cl2-risk cl2-risk--low">Low risk</span>
+            </div>
+            <div class="cl2-metrics">
+              <div><span>Gestation</span><strong>12w 4d</strong></div>
+              <div><span>Latest BP</span><strong>108/66</strong></div>
+              <div><span>Weight</span><strong>58.4 kg</strong></div>
+              <div><span>Next visit</span><strong>28 Oct · <span class="cl2-visit-time">08:45</span></strong></div>
+            </div>
+            <div class="cl2-tags"><span>Advanced maternal age</span></div>
+            <div class="cl2-card-footer">
+              <button class="cl2-open-btn" type="button" onclick="openProviderSummary(this)">Open summary</button>
+              <button class="cl2-bookmark-btn" type="button" aria-label="Bookmark Sofia Marchetti"
+                onclick="toggleBookmark(this)" aria-pressed="false"><i
+                  class="fa-regular fa-bookmark"></i></button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Caseload notes -->
+        <section class="cl2-notes-card">
+          <div class="cl2-notes-head">
+            <h2>Caseload notes</h2>
+            <p>Shared with the wider care team</p>
+          </div>
+          <ul class="cl2-notes-list">
+            <li><i class="fa-regular fa-square" aria-hidden="true"></i><span><strong>Amara Bello</strong> needs a repeat
+                BP reading before her appointment on 26 Oct.</span></li>
+            <li><i class="fa-regular fa-square" aria-hidden="true"></i><span><strong>Sofia Marchetti</strong> consent
+                form still outstanding for first trimester screening.</span></li>
+            <li><i class="fa-regular fa-square" aria-hidden="true"></i><span><strong>Hannah Cole</strong> feeding
+                support review scheduled with the lactation clinic.</span></li>
+          </ul>
+        </section>
+
+        <!-- Hidden legacy structures kept for JS compatibility -->
+        <div id="providerPatientDirectory" hidden>
+          <section class="provider-card">
+            <div class="provider-card-heading">
+              <div>
+                <h2>Assigned patients</h2>
+                <p class="card-sub">Patient information is for care coordination.</p>
+              </div>
+              <input class="patient-search" id="patientSearch" type="search" placeholder="Search patients"
+                oninput="filterPatients(this.value)" aria-label="Search patients">
+            </div>
+            <div class="patient-table-wrap">
+              <table class="patient-table">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Care stage</th>
+                    <th>Next appointment</th>
+                    <th>Latest update</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="patientRows">
+                  <tr data-patient-id="MH-2025-0148">
+                    <td><strong>Maria Santos</strong><span>MH-2025-0148</span></td>
+                    <td>28 weeks · Third trimester</td>
+                    <td>9:00 AM</td>
+                    <td><span class="status-badge status-confirmed">Wellness check</span></td>
+                    <td><button class="small-action" onclick="openProviderRecord(this)">View record</button></td>
+                  </tr>
+                  <tr data-patient-id="MH-2025-0162">
+                    <td><strong>Leah Cruz</strong><span>MH-2025-0162</span></td>
+                    <td>32 weeks · Third trimester</td>
+                    <td>10:30 AM</td>
+                    <td><span class="status-badge status-pending">BP follow-up</span></td>
+                    <td><button class="small-action" onclick="openProviderRecord(this)">View record</button></td>
+                  </tr>
+                  <tr data-patient-id="MH-2025-0109">
+                    <td><strong>Janelle Reyes</strong><span>MH-2025-0109</span></td>
+                    <td>2 weeks postpartum</td>
+                    <td>1:00 PM</td>
+                    <td><span class="status-badge status-confirmed">Questionnaire</span></td>
+                    <td><button class="small-action" onclick="openProviderRecord(this)">View record</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <section class="provider-record-detail" id="providerRecordDetail" hidden aria-labelledby="providerRecordName">
+          <div class="provider-record-toolbar"><button class="text-action" type="button"
+              onclick="closeProviderRecord()"><i class="fa-solid fa-arrow-left"></i> Back to patients</button><span
+              class="status-badge status-pending">Not clinically verified</span></div>
+          <section class="provider-card">
+            <div class="provider-card-heading">
+              <div>
+                <p class="dash-date">CARE COORDINATION RECORD</p>
+                <h2 id="providerRecordName" tabindex="-1">Patient record</h2>
+                <p class="card-sub" id="providerRecordId"></p>
+              </div><span class="status-badge status-confirmed" id="providerRecordStage"></span>
+            </div>
+            <div class="provider-record-facts">
+              <div><span>Next appointment</span><strong id="providerRecordAppointment"></strong></div>
+              <div><span>Latest patient update</span><strong id="providerRecordUpdate"></strong></div>
+              <div><span>Reported history</span><strong id="providerRecordHistory"></strong></div>
+            </div>
+            <div class="provider-record-note"><label for="providerCareNote">Add a follow-up note</label><textarea
+                id="providerCareNote" rows="3" maxlength="500"
+                placeholder="Enter a care-coordination note"></textarea>
+              <p class="prototype-inline-note">Notes are saved to the care-team database. Do not enter real patient information until the system is approved for live use.</p>
+              <button class="small-action" type="button" onclick="addProviderCareNote()">Add note</button>
+              <ul class="provider-note-list" id="providerCareNotes" aria-live="polite"></ul>
+            </div>
+          </section>
+        </section>
+
+      </section>
+
+      <section class="provider-panel" id="provider-appointments">
+
+        <!-- Page heading -->
+        <div class="sch-page-head">
+          <div>
+            <p class="sch-eyebrow">SCHEDULE</p>
+            <h1 class="sch-title">Clinic week at a glance</h1>
+            <p class="sch-sub">Move <span class="sch-link-text">appointments</span> between days on the week board, then
+              drill into a <span class="sch-link-text">single clinic day</span> when you need the detail.</p>
+          </div>
+          <div class="sch-head-actions">
+            <div class="sch-week-nav" role="group" aria-label="Week shown">
+              <button type="button" class="sch-week-btn" aria-label="Previous week" onclick="changeScheduleWeek(-1)"><i
+                  class="fa-solid fa-chevron-left"></i></button>
+              <button type="button" class="sch-week-label" id="schWeekLabel" title="Back to this week"
+                onclick="changeScheduleWeek(0)"></button>
+              <button type="button" class="sch-week-btn" aria-label="Next week" onclick="changeScheduleWeek(1)"><i
+                  class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="sch-view-toggle" role="group" aria-label="Schedule view">
+              <button type="button" class="sch-view-btn active" id="providerWeekViewButton"
+                onclick="setProviderScheduleView('week', this)">Week board</button>
+              <button type="button" class="sch-view-btn" id="providerDayViewButton"
+                onclick="setProviderScheduleView('day', this)">Day list</button>
+            </div>
+            <button type="button" class="sch-add-btn" onclick="toggleSchAddForm()">
+              <i class="fa-solid fa-plus"></i> Add appointment
+            </button>
+          </div>
+        </div>
+
+        <!-- Week board -->
+        <section class="care-form-card" id="schAddPanel" hidden>
+          <h2 class="care-form-title">Add an appointment</h2>
+          <form id="schAddForm" onsubmit="submitSchAppointment(event)" novalidate>
+            <div class="care-form-grid">
+              <label>Patient
+                <select id="schAddPatient" required></select>
+              </label>
+              <label>Date
+                <input type="date" id="schAddDate" required>
+              </label>
+              <label>Time
+                <input type="time" id="schAddTime" required>
+              </label>
+              <label>Visit type
+                <input type="text" id="schAddVisit" placeholder="e.g. Blood pressure check" maxlength="120" required>
+              </label>
+              <label>Room
+                <input type="text" id="schAddRoom" placeholder="e.g. Room 2" maxlength="40">
+              </label>
+            </div>
+            <p class="care-form-error" id="schAddError" role="alert"></p>
+            <div class="care-form-actions">
+              <button type="button" class="pov-btn-outline" onclick="toggleSchAddForm()">Cancel</button>
+              <button type="submit" class="pov-btn-primary">Save appointment</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="sch-week-wrap" id="providerWeekBoard">
+          <div class="sch-week-header">
+            <p class="sch-week-label">Week calendar</p>
+            <p class="sch-week-hint">Drag an appointment card onto another day, or use the move button on the card.</p>
+            <span class="sch-drag-hint"><i class="fa-solid fa-arrows-up-down-left-right"></i> drag &amp; drop</span>
+          </div>
+          <div class="sch-week-grid" id="schWeekGrid">
+            <!-- Rendered by renderSchWeek() -->
+          </div>
+        </div>
+
+        <!-- Day list (hidden by default) -->
+        <div class="sch-day-wrap" id="providerDayList" hidden>
+          <div class="sch-day-selectors" id="providerDaySelectors"></div>
+          <div class="sch-day-cards" id="schDayCards"></div>
+        </div>
+
+        <!-- Legend -->
+        <div class="sch-legend" id="schLegend">
+          <span><i class="sch-legend-dot sch-legend-dot--scheduled"></i> Scheduled</span>
+          <span><i class="sch-legend-dot sch-legend-dot--completed"></i> Completed</span>
+          <span class="sch-legend-note" id="schCapacityNote"></span>
+        </div>
+
+      </section>
+      <dialog class="provider-summary-dialog" id="providerSummaryDialog" aria-labelledby="providerSummaryName">
+        <div class="provider-summary-heading">
+          <div>
+            <p>CARE TEAM · SUMMARY</p>
+            <h2 id="providerSummaryName"></h2><span id="providerSummaryId"></span>
+          </div><button type="button" class="account-dialog-close"
+            onclick="document.getElementById('providerSummaryDialog').close()" aria-label="Close patient summary"><i
+              class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="provider-summary-stage" id="providerSummaryStage"></p>
+        <div class="provider-summary-content">
+          <div><span>Gestation</span><strong id="providerSummaryGestation"></strong></div>
+          <div><span>Latest BP</span><strong id="providerSummaryBloodPressure"></strong></div>
+          <div><span>Weight</span><strong id="providerSummaryWeight"></strong></div>
+          <div><span>Next visit</span><strong id="providerSummaryAppointment"></strong></div>
+        </div>
+        <div class="provider-summary-clinical-note" id="providerSummaryClinicalNoteWrap"><strong>CLINICAL NOTE</strong>
+          <p id="providerSummaryClinicalNote"></p>
+        </div>
+        <div class="provider-summary-tags" id="providerSummaryTags" aria-label="Patient care tags"></div>
+        <span class="provider-summary-flag" id="providerSummaryFlag"></span>
+        <p class="provider-summary-disclaimer">Summary for review only. This is not a verified medical record or
+          clinical recommendation.</p>
+        <div class="provider-summary-actions"><button type="button" class="text-action"
+            onclick="document.getElementById('providerSummaryDialog').close()">Close</button><button type="button"
+            class="small-action" id="providerSummaryFullRecord">Open full record</button></div>
+      </dialog>
+      <div class="app-toast" id="appToast" role="status" aria-live="polite"></div>
+      <div class="app-toast" id="providerToast" role="status" aria-live="polite"></div>
+    </div>
+    <footer class="app-footer"><span>© 2026 NURTURA · Maternal health management</span></footer>
+  </div>
+
+
+  <div id="page-postpartum" class="page app-page patient-postpartum-page">
+    <header class="patient-topbar">
+      <a href="#" class="patient-brand" onclick="showPage('login');return false;" aria-label="Nurtura home">
+        <span class="patient-brand-mark"><i class="fa-solid fa-heart"></i></span>
+        <span>NURTURA</span>
+      </a>
+      <nav class="patient-nav" aria-label="Patient navigation">
+        <a href="#" onclick="showPage('dashboard');return false;"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="#" onclick="showPage('profile');return false;"><i class="fa-regular fa-user"></i> My profile</a>
+        <a href="#" onclick="showPage('records');return false;"><i class="fa-regular fa-file-lines"></i> Records</a>
+        <a href="#" onclick="showPatientAppointments();return false;"><i class="fa-regular fa-calendar-check"></i>
+          Appointments</a>
+        <a href="#" class="active" aria-current="page" onclick="showPage('postpartum');return false;"><i
+            class="fa-regular fa-heart"></i> Postpartum</a>
+      </nav>
+      <div class="patient-topbar-actions">
+        <span class="patient-space-badge">PATIENT SPACE</span>
+        <button class="patient-notification" type="button" aria-label="Notifications"
+          onclick="toggleNotifications(this)" aria-haspopup="dialog">
+          <i class="fa-regular fa-bell"></i><span>2</span>
+        </button>
+        <div class="patient-user-chip">
+          <span class="patient-user-avatar">MS</span>
+          <span class="patient-user-info"><strong>Maria</strong><small>Patient · PT-1041</small></span>
+          <button class="patient-logout" type="button" aria-label="Sign out" onclick="signOut()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="patient-postpartum-content">
+      <header class="postpartum-page-heading">
+        <div>
+          <p class="profile-eyebrow">POSTPARTUM</p>
+          <h1>After baby arrives</h1>
+          <p>Everything prepared for the first six weeks after birth — checklists, newborn reviews, and support.</p>
+        </div>
+        <button class="patient-button patient-button-light" type="button"
+          onclick="shareCarePlan(this)"><i
+            class="fa-solid fa-share-nodes"></i> Share with care team</button>
+      </header>
+
+      <div class="postpartum-layout">
+        <div class="postpartum-main-column">
+          <section class="postpartum-care-plan">
+            <p class="postpartum-plan-eyebrow">POSTPARTUM CARE PLAN</p>
+            <h2><span id="postpartumCompletedCount">0</span> of 5 steps prepared</h2>
+            <p>Your midwife will review this plan with you before discharge and again at your six-week postnatal check.
+            </p>
+            <div class="postpartum-progress-track" role="progressbar" aria-label="Postpartum checklist progress"
+              aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="postpartumProgressFill"></span></div>
+            <div class="postpartum-plan-summary">
+              <div><span>EXPECTED ARRIVAL</span><strong>Expected 09 Jan 2027</strong></div>
+              <div><span>FEEDING PLAN</span><strong>Breastfeeding with paced bottle support</strong></div>
+              <div><span>NEXT REVIEW</span><strong>6-week postnatal check</strong></div>
+            </div>
+          </section>
+
+          <section class="postpartum-checklist-card">
+            <header>
+              <h2>Postpartum checklist</h2>
+              <p>Tap to mark items as prepared</p>
+            </header>
+            <ul class="postpartum-task-list">
+              <li><label><input type="checkbox" onchange="updatePostpartumProgress()"><span>6-week postnatal check with
+                    your provider<small>Week 6</small></span></label></li>
+              <li><label><input type="checkbox" onchange="updatePostpartumProgress()"><span>Newborn weight and feeding
+                    review<small>Week 1</small></span></label></li>
+              <li><label><input type="checkbox" onchange="updatePostpartumProgress()"><span>Book contraception
+                    review<small>Week 6</small></span></label></li>
+              <li><label><input type="checkbox" onchange="updatePostpartumProgress()"><span>Postpartum mood check-in
+                    (EPDS)<small>Week 2</small></span></label></li>
+              <li><label><input type="checkbox" onchange="updatePostpartumProgress()"><span>Register birth
+                    certificate<small>Within 30 days</small></span></label></li>
+            </ul>
+          </section>
+        </div>
+
+        <aside class="postpartum-side-column">
+          <section class="postpartum-side-card newborn-care-card">
+            <header>
+              <h2>Newborn care</h2>
+              <p>Baby Santos</p>
+            </header>
+            <ul>
+              <li><span class="newborn-care-icon"><i class="fa-regular fa-heart"></i></span>
+                <div><strong>Newborn screening</strong>
+                  <p>Heel-prick test and hearing screen</p><small>First 72 hours</small>
+                </div>
+              </li>
+              <li><span class="newborn-care-icon"><i class="fa-regular fa-heart"></i></span>
+                <div><strong>First paediatric visit</strong>
+                  <p>Weight, jaundice, feeding check</p><small>Day 3–5</small>
+                </div>
+              </li>
+              <li><span class="newborn-care-icon"><i class="fa-regular fa-heart"></i></span>
+                <div><strong>Vitamin K &amp; immunisations</strong>
+                  <p>As per national schedule</p><small>At birth and 6 weeks</small>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="postpartum-side-card postpartum-support-card">
+            <header>
+              <h2>Support contacts</h2>
+            </header>
+            <ul>
+              <li>
+                <div><strong>Ruth Alvarez</strong><small>Midwife</small></div><a href="tel:+14155550166">+1 (415)
+                  555-0166</a>
+              </li>
+              <li>
+                <div><strong>Bayview feeding clinic</strong><small>Lactation support</small></div><a
+                  href="tel:+14155550177">+1 (415) 555-0177</a>
+              </li>
+              <li>
+                <div><strong>Labour &amp; delivery triage</strong><small>Urgent concerns</small></div><a
+                  href="tel:+14155550100">+1 (415) 555-0100</a>
+              </li>
+            </ul>
+            <p class="postpartum-emergency-note">For emergencies call your local emergency number. This system does
+              not dispatch care.</p>
+          </section>
+        </aside>
+      </div>
+      <div class="app-toast" id="postpartumToast" role="status" aria-live="polite"></div>
+    </main>
+    <footer class="patient-dashboard-footer">
+      <span>© 2026 NURTURA · Maternal health management</span>
+    </footer>
+  </div>
+
+
+  <div id="page-admin" class="page app-page">
+    <div class="page-breadcrumb">Administrator Workspace</div>
+    <header class="app-bar">
+      <a href="#" class="app-brand" onclick="showPage('login');return false;">
+        <div class="app-brand-icon"><i class="fa-solid fa-heart"></i></div>
+        <div class="app-brand-text">
+          <span class="app-brand-name">NURTURA</span>
+        </div>
+      </a>
+      <nav class="app-nav" aria-label="Administrator navigation">
+        <button class="app-nav-item active" data-admin-panel="overview" onclick="showAdminPanel('overview', this)"><i
+            class="fa-solid fa-house"></i> Overview</button>
+        <button class="app-nav-item" data-admin-panel="accounts" onclick="showAdminPanel('accounts', this)"><i
+            class="fa-solid fa-users-gear"></i> Accounts</button>
+        <button class="app-nav-item" data-admin-panel="audit" onclick="showAdminPanel('audit', this)"><i
+            class="fa-solid fa-clock-rotate-left"></i> Audit log</button>
+      </nav>
+      <div class="app-bar-right">
+        <span class="admin-space-badge">ADMIN</span>
+        <button class="notif-btn" type="button" aria-label="Contact form messages" aria-haspopup="dialog"
+          onclick="toggleAdminMessages(this)"><i
+            class="fa-regular fa-bell"></i><span class="notif-dot" id="adminMessageCount" hidden>0</span></button>
+        <div class="user-chip">
+          <div class="user-avatar admin-avatar">IC</div>
+          <div class="user-info"><span class="user-name">Iris Chen</span><span class="user-meta">System
+              administrator</span>
+          </div>
+          <button class="logout-btn" onclick="signOut()" aria-label="Sign out"><i
+              class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="app-body admin-body">
+      <section class="admin-panel active" id="admin-overview">
+        <div class="ov-shell">
+          <header class="ov-top">
+            <div>
+              <p class="ov-eyebrow" id="ovDate">ADMIN SPACE</p>
+              <h1 class="ov-greeting" id="ovGreeting">Welcome back.</h1>
+              <p class="ov-sub">Accounts and sign-ins across NURTURA, from the live database.</p>
+            </div>
+            <div class="ov-actions">
+              <button class="admin-button admin-button-light" type="button" onclick="showAdminPanel('audit')">View audit log</button>
+              <button class="admin-button admin-button-primary" type="button" onclick="showAdminPanel('accounts')"><i class="fa-solid fa-user-gear"></i> Manage accounts</button>
+            </div>
+          </header>
+
+          <div class="ov-grid">
+            <article class="ov-hero">
+              <p class="ov-hero-eyebrow">ACCOUNTS</p>
+              <p class="ov-hero-value" id="ovTotal">–</p>
+              <p class="ov-hero-label">accounts in NURTURA</p>
+              <div class="ov-hero-foot">
+                <span><strong id="ovActive">–</strong> active</span>
+                <span><strong id="ovSuspended">–</strong> suspended</span>
+              </div>
+              <i class="fa-solid fa-heart ov-hero-icon" aria-hidden="true"></i>
+            </article>
+
+            <div class="ov-stats">
+              <article class="ov-stat">
+                <p class="ov-stat-label">Sign-ins today</p>
+                <p class="ov-stat-value" id="ovSignins">–</p>
+                <p class="ov-stat-meta">from the audit log</p>
+              </article>
+              <article class="ov-stat">
+                <p class="ov-stat-label">Accounts invited</p>
+                <p class="ov-stat-value" id="ovInvited">–</p>
+                <p class="ov-stat-meta">all time</p>
+              </article>
+              <article class="ov-stat">
+                <p class="ov-stat-label">Suspensions</p>
+                <p class="ov-stat-value" id="ovSuspendEvents">–</p>
+                <p class="ov-stat-meta">all time</p>
+              </article>
+              <article class="ov-stat">
+                <p class="ov-stat-label">Log entries</p>
+                <p class="ov-stat-value" id="ovEvents">–</p>
+                <p class="ov-stat-meta">latest 200 shown</p>
+              </article>
+            </div>
+
+            <section class="ov-card ov-roles" aria-labelledby="ovRolesTitle">
+              <header class="ov-card-head"><h2 id="ovRolesTitle">Accounts by role</h2></header>
+              <div class="ov-role-list" id="ovRoles"><p class="ov-empty">Loading…</p></div>
+            </section>
+
+            <section class="ov-card ov-activity" aria-labelledby="ovActivityTitle">
+              <header class="ov-card-head">
+                <h2 id="ovActivityTitle">Recent activity</h2>
+                <button class="admin-link-button" type="button" onclick="showAdminPanel('audit')">View all</button>
+              </header>
+              <div class="ov-activity-list" id="ovActivity"><p class="ov-empty">Loading…</p></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="admin-accounts">
+        <div class="admin-account-heading">
+          <div class="dash-header">
+            <p class="dash-date">ACCOUNTS</p>
+            <h1>Users and access</h1>
+            <p class="dash-sub">Every patient, care provider, and administrator account in the network, with join dates
+              and current status.</p>
+          </div>
+          <button class="admin-button admin-button-primary" type="button" onclick="openInviteDialog()"><i
+              class="fa-solid fa-user-plus"></i> Invite account</button>
+        </div>
+        <div class="accounts-toolbar">
+          <label class="accounts-search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="accountSearch" type="search" placeholder="Search name, email, or account ID"
+              oninput="filterAccounts(this.value)" aria-label="Search name, email, or account ID">
+          </label>
+          <div class="account-role-filters" role="group" aria-label="Filter accounts by role">
+            <button type="button" class="active" data-account-filter="all" aria-pressed="true"
+              onclick="setAccountRoleFilter('all', this)">All roles</button>
+            <button type="button" data-account-filter="mother" aria-pressed="false"
+              onclick="setAccountRoleFilter('mother', this)">Mothers</button>
+            <button type="button" data-account-filter="physician" aria-pressed="false"
+              onclick="setAccountRoleFilter('physician', this)">Physicians</button>
+            <button type="button" data-account-filter="midwife" aria-pressed="false"
+              onclick="setAccountRoleFilter('midwife', this)">Midwives</button>
+            <button type="button" data-account-filter="caretaker" aria-pressed="false"
+              onclick="setAccountRoleFilter('caretaker', this)">Caretaker</button>
+            <button type="button" data-account-filter="sysadmin,rhu_admin,admin" aria-pressed="false"
+              onclick="setAccountRoleFilter('sysadmin,rhu_admin,admin', this)">Administrator</button>
+          </div>
+        </div>
+        <section class="admin-card accounts-card">
+          <header class="admin-card-heading accounts-card-heading">
+            <div>
+              <h2>All accounts</h2>
+              <p id="accountCount" aria-live="polite">8 of 8 accounts shown</p>
+            </div>
+          </header>
+          <div class="accounts-table-wrap">
+            <table class="accounts-table">
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="accountRows">
+                <tr>
+                  <td colspan="5" class="accounts-empty">Loading accounts…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <div class="accounts-security-note"><i class="fa-regular fa-shield-halved"
+            aria-hidden="true"></i><span>Suspended accounts cannot sign in, and their open sessions end straight away.
+            Status changes are saved to the clinic database.</span></div>
+        <dialog class="account-detail-dialog" id="inviteDialog" aria-labelledby="inviteTitle">
+          <div class="account-detail-heading">
+            <div>
+              <p>NEW ACCOUNT</p>
+              <h2 id="inviteTitle">Invite account</h2>
+            </div>
+            <button type="button" class="account-dialog-close" onclick="document.getElementById('inviteDialog').close()"
+              aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <form id="inviteForm" onsubmit="submitInvite(event)" novalidate>
+            <label class="invite-field">Full name
+              <input id="inviteName" type="text" maxlength="100" autocomplete="off" required>
+            </label>
+            <label class="invite-field">Email address
+              <input id="inviteEmail" type="email" autocomplete="off" required>
+            </label>
+            <label class="invite-field">Role
+              <select id="inviteRole">
+                <option value="mother">Mother</option>
+                <option value="bhw">Barangay Health Worker</option>
+                <option value="midwife">Midwife</option>
+                <option value="physician">Physician</option>
+                <option value="rhu_admin">RHU administrator</option>
+                <option value="sysadmin">System administrator</option>
+                <option value="caretaker">Caretaker</option>
+              </select>
+            </label>
+            <p class="account-detail-disclaimer">They set their own password with "Forgot password?" on the sign-in
+              page. No password is shared.</p>
+            <p class="care-form-error" id="inviteError" role="alert"></p>
+            <div class="care-form-actions">
+              <button type="button" class="admin-button admin-button-light"
+                onclick="document.getElementById('inviteDialog').close()">Cancel</button>
+              <button type="submit" class="admin-button admin-button-primary">Create account</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog class="account-detail-dialog" id="accountDetailDialog" aria-labelledby="accountDetailName">
+          <div class="account-detail-heading">
+            <div>
+              <p>ACCOUNT DETAILS</p>
+              <h2 id="accountDetailName"></h2>
+            </div>
+            <button type="button" class="account-dialog-close"
+              onclick="document.getElementById('accountDetailDialog').close()" aria-label="Close account details"><i
+                class="fa-solid fa-xmark"></i></button>
+          </div>
+          <dl class="account-detail-list">
+            <div>
+              <dt>Account ID</dt>
+              <dd id="accountDetailId"></dd>
+            </div>
+            <div>
+              <dt>Email address</dt>
+              <dd id="accountDetailEmail"></dd>
+            </div>
+            <div>
+              <dt>Role</dt>
+              <dd id="accountDetailRole"></dd>
+            </div>
+            <div>
+              <dt>Joined</dt>
+              <dd id="accountDetailJoined"></dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd id="accountDetailStatus"></dd>
+            </div>
+          </dl>
+          <p class="account-detail-disclaimer">Details come from the clinic database.</p>
+        </dialog>
+      </section>
+
+      <section class="admin-panel" id="admin-audit">
+        <div class="admin-account-heading">
+          <div class="dash-header">
+            <p class="dash-date">AUDIT LOG</p>
+            <h1>Activity and access history</h1>
+            <p class="dash-sub">A tamper-evident trail of account changes and record access.</p>
+          </div>
+          <button class="admin-button admin-button-light" type="button" onclick="exportAuditLog()"><i
+              class="fa-solid fa-download"></i> Export log</button>
+        </div>
+        <div class="audit-filter-tabs" role="group" aria-label="Filter audit events">
+          <button type="button" class="active" data-audit-filter="all" aria-pressed="true"
+            onclick="setAuditFilter('all', this)">All events</button>
+          <button type="button" data-audit-filter="accounts" aria-pressed="false"
+            onclick="setAuditFilter('accounts', this)">Accounts</button>
+          <button type="button" data-audit-filter="records" aria-pressed="false"
+            onclick="setAuditFilter('records', this)">Records</button>
+        </div>
+        <div class="audit-layout">
+          <section class="admin-card audit-stream-card">
+            <header class="admin-card-heading">
+              <div>
+                <h2>Event stream</h2>
+                <p id="auditEventCount" aria-live="polite">5 events in this view</p>
+              </div>
+            </header>
+            <div class="audit-timeline" id="auditEventStream">
+              <article class="audit-event" data-category="accounts">
+                <span class="audit-timeline-marker"></span>
+                <div>
+                  <h3>New patient account created <span class="audit-category">ACCOUNTS</span></h3>
+                  <p>Sofia Marchetti · PT-1052</p><time>Today, 09:12</time>
+                </div>
+              </article>
+              <article class="audit-event" data-category="records">
+                <span class="audit-timeline-marker"></span>
+                <div>
+                  <h3>Record access log exported <span class="audit-category">RECORDS</span></h3>
+                  <p>Iris Chen · audit report</p><time>Today, 08:40</time>
+                </div>
+              </article>
+              <article class="audit-event" data-category="accounts">
+                <span class="audit-timeline-marker"></span>
+                <div>
+                  <h3>Care provider assigned <span class="audit-category">ACCOUNTS</span></h3>
+                  <p>Dr. Adaeze Okafor → Priya Raman</p><time>Yesterday, 16:25</time>
+                </div>
+              </article>
+              <article class="audit-event" data-category="accounts">
+                <span class="audit-timeline-marker"></span>
+                <div>
+                  <h3>Account status updated <span class="audit-category">ACCOUNTS</span></h3>
+                  <p>Hannah Cole moved to Active</p><time>Yesterday, 11:05</time>
+                </div>
+              </article>
+              <article class="audit-event" data-category="accounts">
+                <span class="audit-timeline-marker"></span>
+                <div>
+                  <h3>Account status updated <span class="audit-category">ACCOUNTS</span></h3>
+                  <p>Hannah Cole moved to Active</p><time>02 Oct 2026</time>
+                </div>
+              </article>
+            </div>
+          </section>
+          <aside class="audit-sidebar">
+            <section class="admin-card access-summary-card">
+              <header class="admin-card-heading">
+                <div>
+                  <h2>Access summary</h2>
+                  <p>Last 7 days</p>
+                </div>
+              </header>
+              <div class="access-summary-list">
+                <div class="access-summary-item">
+                  <div><span>Clinical record views</span><strong>148</strong></div>
+                  <div class="access-bar" role="progressbar" aria-label="Clinical record views" aria-valuemin="0"
+                    aria-valuemax="200" aria-valuenow="148"><span style="width:74%"></span></div>
+                </div>
+                <div class="access-summary-item">
+                  <div><span>Account changes</span><strong>22</strong></div>
+                  <div class="access-bar" role="progressbar" aria-label="Account changes" aria-valuemin="0"
+                    aria-valuemax="40" aria-valuenow="22"><span style="width:56%"></span></div>
+                </div>
+                <div class="access-summary-item">
+                  <div><span>Exports generated</span><strong>6</strong></div>
+                  <div class="access-bar" role="progressbar" aria-label="Exports generated" aria-valuemin="0"
+                    aria-valuemax="20" aria-valuenow="6"><span style="width:30%"></span></div>
+                </div>
+                <div class="access-summary-item">
+                  <div><span>Failed sign-in attempts</span><strong>3</strong></div>
+                  <div class="access-bar" role="progressbar" aria-label="Failed sign-in attempts" aria-valuemin="0"
+                    aria-valuemax="15" aria-valuenow="3"><span style="width:20%"></span></div>
+                </div>
+              </div>
+            </section>
+            <section class="admin-card retention-card">
+              <header class="admin-card-heading">
+                <h2>Retention policy</h2>
+              </header>
+              <ul>
+                <li><i class="fa-solid fa-lock"></i><span>Clinical records are retained for 7 years after the last
+                    episode of care.</span></li>
+                <li><i class="fa-regular fa-file-lines"></i><span>Audit entries are immutable and reviewed every
+                    quarter.</span></li>
+                <li><i class="fa-solid fa-user-shield"></i><span>Record access requires an active care
+                    relationship.</span></li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+        <p class="audit-disclaimer">Some records shown are sample records for testing. This system is not connected to a live medical record system.
+        </p>
+      </section>
+      <div class="app-toast" id="adminToast" role="status" aria-live="polite"></div>
+    </div>
+    <footer class="app-footer"><span>© 2026 NURTURA · Maternal health management</span></footer>
+  </div>
+
+
+
+  <!-- BHW workspace -->
+  <div id="page-bhw" class="page app-page bhw-page">
+    <header class="app-bar">
+      <a href="#" class="app-brand" onclick="showPage('login');return false;">
+        <div class="app-brand-icon"><i class="fa-solid fa-heart"></i></div>
+        <div class="app-brand-text">
+          <span class="app-brand-name">NURTURA</span>
+        </div>
+      </a>
+      <nav class="app-nav" aria-label="BHW navigation">
+        <button class="app-nav-item active" type="button" data-bhw-section="bhwOverview"
+          onclick="showBhwSection('bhwOverview', this)">
+          <i class="fa-solid fa-gauge-high"></i> Overview</button>
+        <button class="app-nav-item" type="button" data-bhw-section="bhwVisitsCard"
+          onclick="showBhwSection('bhwVisitsCard', this)">
+          <i class="fa-solid fa-house-medical"></i> Visits</button>
+        <button class="app-nav-item" type="button" data-bhw-section="bhwReferralsCard"
+          onclick="showBhwSection('bhwReferralsCard', this)">
+          <i class="fa-solid fa-people-arrows-left-right"></i> Referrals</button>
+      </nav>
+      <div class="app-bar-right">
+        <span class="provider-space-badge">BHW</span>
+        <div class="user-chip">
+          <div class="user-avatar" id="bhwAvatar">BH</div>
+          <div class="user-info">
+            <span class="user-name" id="bhwName">BHW Worker</span>
+            <span class="user-meta">Barangay Health Worker</span>
+          </div>
+        </div>
+        <button class="pov-topbar-icon-btn" type="button" aria-label="Sign out" onclick="signOut()">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body provider-body bhw-body">
+
+      <!-- Sync status bar — always visible (design.md §5, task 8.5) -->
+      <div class="bhw-sync-bar" id="bhwSyncBar" role="status" aria-label="Offline sync status" aria-live="polite">
+        <div class="bhw-sync-left">
+          <span class="bhw-sync-icon" aria-hidden="true"><i class="fa-solid fa-rotate"></i></span>
+          <span class="bhw-sync-status">
+            <span class="bhw-sync-pending" id="bhwSyncPending">All synced</span>
+            <span class="bhw-sync-sep" aria-hidden="true">·</span>
+            <span class="bhw-sync-time" id="bhwSyncTime">Never synced</span>
+            <span class="bhw-sync-sep" aria-hidden="true">·</span>
+            <span class="bhw-sync-online" id="bhwSyncOnline">Online</span>
+          </span>
+          <button class="bhw-sync-failed-toggle" id="bhwSyncFailedToggle"
+            hidden
+            type="button"
+            aria-expanded="false"
+            aria-controls="bhwSyncDetails"
+            onclick="bhwToggleFailedDetails()">
+            <span id="bhwSyncFailed"></span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="bhw-sync-right">
+          <button class="bhw-sync-btn" id="bhwSyncNow" type="button" onclick="bhwSyncNow()">
+            <i class="fa-solid fa-rotate" aria-hidden="true"></i> Sync now
+          </button>
+        </div>
+        <div class="bhw-sync-details" id="bhwSyncDetails" hidden aria-live="polite"></div>
+      </div><!-- /#bhwSyncBar -->
+
+      <div class="pov-greeting-bar">
+        <div>
+          <p class="pov-eyebrow">BHW SPACE</p>
+          <h1 class="pov-greeting">Your home visits &amp; referrals</h1>
+          <p class="pov-greeting-sub">Assigned mothers, upcoming visits, open flags and referrals needing your attention.</p>
+        </div>
+        <div class="pov-greeting-actions">
+          <button class="pov-btn-outline" type="button"
+            onclick="jumpToCard('bhwVisitsCard')">
+            <i class="fa-solid fa-house-medical"></i> Visits</button>
+          <button class="pov-btn-primary" type="button"
+            onclick="jumpToCard('bhwReferralsCard')">
+            <i class="fa-solid fa-people-arrows-left-right"></i> Referrals</button>
+        </div>
+      </div>
+
+      <!-- Stat row -->
+      <div class="pov-stat-row" id="bhwOverview">
+        <article class="pov-stat-card">
+          <p class="pov-stat-label">ASSIGNED MOTHERS</p>
+          <p class="pov-stat-num" id="bhwMotherCount">—</p>
+          <p class="pov-stat-meta">In your barangay</p>
+        </article>
+        <article class="pov-stat-card pov-stat-card--tint">
+          <p class="pov-stat-label">VISITS DUE TODAY</p>
+          <p class="pov-stat-num" id="bhwVisitsDue">—</p>
+          <p class="pov-stat-meta" id="bhwVisitsDueMeta">Home visits</p>
+        </article>
+        <article class="pov-stat-card">
+          <p class="pov-stat-label">OVERDUE VISITS</p>
+          <p class="pov-stat-num" id="bhwVisitsMissed">—</p>
+          <p class="pov-stat-meta">Need reschedule</p>
+        </article>
+        <article class="pov-stat-card pov-stat-card--pink">
+          <p class="pov-stat-label">OPEN REFERRALS</p>
+          <p class="pov-stat-num" id="bhwReferralCount">—</p>
+          <p class="pov-stat-meta">Awaiting update</p>
+        </article>
+      </div>
+
+      <div class="pov-body-cols">
+        <!-- Visits -->
+        <section class="pov-card pov-clinic-col" id="bhwVisitsCard">
+          <div class="pov-card-head">
+            <div>
+              <h2 class="pov-card-title">Home visits</h2>
+              <p class="pov-card-sub">Due today and overdue</p>
+            </div>
+          </div>
+          <div class="pov-clinic-list" id="bhwVisitsList">
+            <p class="caretaker-empty">No visits recorded yet. Visit data loads from the server.</p>
+          </div>
+        </section>
+
+        <!-- Referrals and pending sync -->
+        <div class="pov-right-col">
+          <section class="pov-card" id="bhwReferralsCard">
+            <div class="pov-card-head">
+              <div>
+                <h2 class="pov-card-title">Open referrals</h2>
+                <p class="pov-card-sub">Awaiting acknowledgement or update</p>
+              </div>
+            </div>
+            <div id="bhwReferralsList">
+              <p class="caretaker-empty">No open referrals. Referral data loads from the server.</p>
+            </div>
+          </section>
+
+          <section class="pov-card bhw-tips-card">
+            <div class="pov-card-head">
+              <div>
+                <h2 class="pov-card-title">Field tips</h2>
+                <p class="pov-card-sub">Working offline</p>
+              </div>
+            </div>
+            <ul class="caretaker-tips">
+              <li><i class="fa-solid fa-rotate"></i>
+                <span>Changes are saved on this device first. Tap <strong>Sync now</strong> when you are back on signal.</span></li>
+              <li><i class="fa-solid fa-triangle-exclamation"></i>
+                <span>All flags need review by a qualified health professional before action is taken.</span></li>
+              <li><i class="fa-solid fa-phone"></i>
+                <span>For urgent concerns, call the RHU directly. This app does not dispatch emergency care.</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <p class="caretaker-footnote">BHW access is limited to assigned mothers, home visits, and referrals. Clinical review stays with the RHU.</p>
+    </div><!-- /.app-body -->
+
+    <div class="app-toast" id="bhwToast" role="status" aria-live="polite"></div>
+    <footer class="app-footer"><span>© 2026 NURTURA · Maternal health management</span></footer>
+  </div><!-- /#page-bhw -->
+
+  <!-- JS — utility functions (toast) -->
+  <script src="js/utils.js"></script>
+  <!-- JS — BHW and RHU dashboard live counts (task 9.1) -->
+  <script src="js/dashboard.js"></script>
+  <script src="js/education.js"></script>
+  <script src="js/admin-overview.js"></script>
+  <script src="js/booking.js"></script>
+  <!-- JS — offline outbox (IndexedDB + Web Crypto, design.md §5) -->
+  <script src="js/offline-store.js"></script>
+  <!-- JS — BHW sync status display (design.md §5, task 8.5) -->
+  <script src="js/sync-ui.js"></script>
+  <!-- JS — login form, role detection, identity, password toggle -->
+  <script src="js/auth.js"></script>
+  <!-- JS — page routing, tab switching, section scrolling -->
+  <script src="js/navigation.js"></script>
+  <!-- JS — admin workspace: panels, accounts, audit log, reports -->
+  <script src="js/admin.js"></script>
+  <!-- JS — care team workspace: schedule, caseload, summaries, records -->
+  <script src="js/provider.js"></script>
+  <!-- JS — app initialisation (runs last) -->
+  <script src="js/caretaker.js"></script>
+  <script src="js/patient-actions.js"></script>
+  <script src="js/care-team.js"></script>
+  <script src="js/init.js"></script>
+
+</body>
+
+</html>

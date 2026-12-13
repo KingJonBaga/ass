@@ -1,0 +1,14 @@
+Sign-in details for every account (passwords set by role on 2026-12-08).
+
+maria.santos@gmail.com                        mother     patient2026
+nina.flores@example.com                       mother     patient2026
+a.rahman@gmail.com                            physician  doctor2026
+e.reyes@mhms.example                          physician  doctor2026
+l.park@mhms.example                           midwife    midwife2026
+d.cruz@mhms.example                           caretaker  caretaker2026
+admin@gmail.com                               sysadmin   admin2026
+b.reyes@bhw.example                           bhw        bhw2026
+c.lim@rhu.example                             midwife    midwife2026
+a.okafor@rhu.example                          physician  doctor2026
+rhu.admin@rhu.example                         rhu_admin  admin2026
+bagakingjon@gmail.com                         mother     patient2026

@@ -1,0 +1,11 @@
+Sign-in details for every account (passwords set by role on 2026-12-09).
+
+maria.santos@gmail.com                        mother     patient1
+nina.flores@gmail.com                         mother     patient1
+bagakingjon@gmail.com                         mother     patient1
+a.rahman@gmail.com                            physician  doctor2026
+e.reyes@gmail.com                             physician  doctor2026
+a.okafor@gmail.com                            physician  doctor2026
+l.park@gmail.com                              nurse      nurse1
+c.lim@gmail.com                               midwife    midwives1
+admin@gmail.com                               sysadmin   admin123

@@ -1,0 +1,332 @@
+/* Tidy layout for the caretaker page, the admin overview and the admin accounts page.
+   One card style, one message style and full-width content, like the other pages. */
+
+/* ── Caretaker: overview, tasks and messages ─────────────────── */
+
+#page-caretaker .caretaker-body {
+  max-width: none;
+  padding: 24px 28px 40px;
+  box-sizing: border-box;
+}
+
+#page-caretaker .pov-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+#page-caretaker .pov-stat-card {
+  min-height: 118px;
+  border-radius: 18px;
+  border: 1px solid #e6e1da;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  padding: 18px 20px;
+  box-sizing: border-box;
+}
+
+#page-caretaker .pov-card {
+  background: #fff;
+  border: 1px solid #e6e1da;
+  border-radius: 18px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .05);
+  padding: 20px 22px;
+  box-sizing: border-box;
+}
+
+#page-caretaker .pov-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f1a14;
+}
+
+#page-caretaker .pov-card-sub {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Messages: one neutral style. Unread messages get a single green accent instead of tinted boxes. */
+#page-caretaker .pov-alert-item {
+  background: #fff;
+  border: 1px solid #ece7e1;
+  border-left: 3px solid #e6e1da;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: none;
+}
+
+#page-caretaker .pov-alert--action {
+  border-left-color: #1f4d3f;
+  background: #f7fbf9;
+}
+
+#page-caretaker .pov-alert--routine {
+  border-left-color: #e6e1da;
+}
+
+#page-caretaker .pov-alert-item + .pov-alert-item {
+  margin-top: 10px;
+}
+
+/* Tasks: each one on its own row, same look as the messages */
+#page-caretaker .caretaker-checklist {
+  display: grid;
+  gap: 10px;
+}
+
+#page-caretaker .caretaker-checklist > * {
+  background: #fff;
+  border: 1px solid #ece7e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+/* Appointments: clear rows with even spacing */
+#page-caretaker .pov-clinic-row {
+  padding: 14px 0;
+  border-bottom: 1px solid #f1ede8;
+  font-size: 14px;
+}
+
+#page-caretaker .pov-clinic-row:last-child {
+  border-bottom: 0;
+}
+
+/* ── Admin overview: full width like the other pages ─────────── */
+
+#admin-overview .ov-shell {
+  max-width: none;
+  padding: 24px 28px 40px;
+}
+
+/* ── Admin accounts: larger, easier to read ──────────────────── */
+
+#admin-accounts .accounts-table th {
+  font-size: 12px;
+  padding: 14px 16px;
+}
+
+#admin-accounts .accounts-table td {
+  font-size: 14px;
+  padding: 16px;
+  vertical-align: middle;
+}
+
+#admin-accounts .accounts-table td small,
+#admin-accounts .accounts-table .account-email {
+  font-size: 12px;
+}
+
+#admin-accounts .account-avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 13px;
+}
+
+#admin-accounts .account-status {
+  font-size: 12px;
+  padding: 4px 12px;
+}
+
+#admin-accounts .account-state-button,
+#admin-accounts .account-view-button {
+  min-height: 34px;
+  font-size: 13px;
+}
+
+#admin-accounts .accounts-table tbody tr:hover {
+  background: #faf8f5;
+}
+
+#admin-accounts .accounts-table-wrap {
+  overflow-x: auto;
+}
+
+/* ── Admin overview: fill the whole page width ───────────────── */
+
+#admin-overview.admin-panel.active {
+  display: block !important;
+}
+
+#admin-overview .ov-shell {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#admin-overview .ov-hero > :not(.ov-hero-icon) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Admin audit log: larger text and spacing, like the other pages ── */
+
+#admin-audit {
+  font-size: 14px;
+}
+
+#admin-audit h1 {
+  font-size: 30px;
+}
+
+#admin-audit h2 {
+  font-size: 16px;
+}
+
+#admin-audit p,
+#admin-audit li,
+#admin-audit span {
+  font-size: 13px;
+}
+
+#admin-audit small,
+#admin-audit .audit-disclaimer {
+  font-size: 12px;
+}
+
+#admin-audit .admin-card,
+#admin-audit section {
+  padding: 20px 22px;
+}
+
+#admin-audit button {
+  font-size: 13px;
+}
+
+/* ── Caretaker: one view at a time (Overview, Tasks or Messages) ── */
+
+#page-caretaker[data-view="overview"] #caretakerTasksCard,
+#page-caretaker[data-view="overview"] #caretakerMessagesCard,
+#page-caretaker[data-view="tasks"] .pov-clinic-col,
+#page-caretaker[data-view="tasks"] #caretakerMessagesCard,
+#page-caretaker[data-view="tasks"] .caretaker-alert-card,
+#page-caretaker[data-view="messages"] .pov-clinic-col,
+#page-caretaker[data-view="messages"] #caretakerTasksCard,
+#page-caretaker[data-view="messages"] .caretaker-alert-card {
+  display: none !important;
+}
+
+#page-caretaker[data-view="tasks"] .pov-body-cols,
+#page-caretaker[data-view="messages"] .pov-body-cols {
+  display: block;
+}
+
+#page-caretaker[data-view="tasks"] .pov-right-col,
+#page-caretaker[data-view="messages"] .pov-right-col {
+  max-width: none;
+  width: 100%;
+}
+
+#page-caretaker[data-view="tasks"] .pov-right-col > .pov-card,
+#page-caretaker[data-view="messages"] .pov-right-col > .pov-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 26px 28px;
+}
+
+#page-caretaker[data-view="tasks"] .caretaker-checklist > *,
+#page-caretaker[data-view="messages"] .pov-alert-item {
+  padding: 16px 18px;
+  font-size: 15px;
+}
+
+#page-caretaker[data-view="messages"] .pov-alert-item {
+  margin-bottom: 12px;
+}
+
+/* ── Patient and caretaker headers: larger, like the rest ─────── */
+
+.patient-topbar .patient-brand span:last-child {
+  font-size: 16px;
+}
+
+.patient-topbar .patient-nav a {
+  font-size: 15px;
+  padding: 10px 16px;
+}
+
+.patient-topbar .patient-nav a i {
+  font-size: 15px;
+}
+
+.patient-topbar .patient-space-badge {
+  font-size: 11px;
+  padding: 6px 12px;
+}
+
+.patient-topbar .patient-user-info strong {
+  font-size: 15px;
+}
+
+.patient-topbar .patient-user-info small {
+  font-size: 12px;
+}
+
+.patient-topbar .patient-user-avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 13px;
+}
+
+#page-caretaker .app-nav-item {
+  font-size: 15px;
+  padding: 10px 16px;
+}
+
+#page-caretaker .app-nav-item i {
+  font-size: 15px;
+}
+
+#page-caretaker .app-bar-right .user-name {
+  font-size: 15px;
+}
+
+#page-caretaker .app-bar-right .user-meta {
+  font-size: 12px;
+}
+
+#page-caretaker[data-view="tasks"] .pov-card:not(#caretakerTasksCard),
+#page-caretaker[data-view="messages"] .pov-card:not(#caretakerMessagesCard) {
+  display: none !important;
+}
+
+/* ── One header for every account: same size and text as the patient header ── */
+
+.page.app-page > header.app-bar,
+.page.app-page > header.patient-topbar {
+  min-height: 64px;
+}
+
+.page.app-page .app-nav-item,
+.page.app-page .patient-nav a {
+  font-size: 15px !important;
+  padding: 10px 16px !important;
+  gap: 8px;
+}
+
+.page.app-page .app-nav-item i,
+.page.app-page .patient-nav a i {
+  font-size: 15px;
+}
+
+.page.app-page .app-brand-name,
+.page.app-page .patient-brand span:last-child {
+  font-size: 16px;
+}
+
+.page.app-page .app-bar-right .user-name,
+.page.app-page .patient-user-info strong {
+  font-size: 15px;
+}
+
+.page.app-page .app-bar-right .user-meta,
+.page.app-page .patient-user-info small {
+  font-size: 12px;
+}
+
+.page.app-page .admin-space-badge,
+.page.app-page .patient-space-badge,
+.page.app-page .provider-space-badge {
+  font-size: 11px;
+  padding: 6px 12px;
+}

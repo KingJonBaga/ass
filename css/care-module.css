@@ -1,0 +1,525 @@
+/* Healthcare professional module (js/care-module.js): the shared patient record, each role's
+   dashboard cards, registration and the BHW report. Uses the app's green. */
+
+:root {
+  --cm-green: #1a3c34;
+  --cm-green-dark: #0f2920;
+  --cm-tint: #e4f2ec;
+  --cm-tint-2: #cfe7de;
+  --cm-line: #dcebe3;
+  --cm-ink: #1f2937;
+  --cm-muted: #6b7280;
+}
+
+/* ── Dashboard cards ─────────────────────────────────────── */
+
+.cm-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.nv-main .cm-board { margin: 0; }
+.nv-main .cm-board .cm-card { border-radius: 16px; }
+
+.cm-card,
+.cm-mothers-card,
+.cm-report-card {
+  background: #fff;
+  border: 1px solid var(--cm-line);
+  border-radius: 18px;
+  padding: 18px 18px 14px;
+  box-shadow: 0 1px 2px rgba(15, 41, 32, .04);
+  min-width: 0;
+}
+
+.cm-mothers-card,
+.cm-report-card { margin: 20px 0; }
+
+.cm-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.cm-card-head > div:first-child { flex: 1; min-width: 0; }
+
+.cm-card-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cm-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cm-card-head h2 i { color: var(--cm-green); }
+
+.cm-card-head p {
+  margin: 3px 0 0;
+  font-size: .82rem;
+  color: var(--cm-muted);
+}
+
+.cm-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--cm-tint);
+  color: var(--cm-green);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.cm-card-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.cm-search {
+  border: 1px solid var(--cm-line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: .88rem;
+  min-width: 200px;
+  background: #fbfdfc;
+}
+
+.cm-search:focus { outline: 2px solid rgba(26, 60, 52, .35); outline-offset: 1px; }
+
+.cm-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.cm-mothers-card .cm-card-list { max-height: 480px; }
+
+.cm-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 6px;
+  border-radius: 12px;
+}
+
+.cm-row + .cm-row { border-top: 1px solid #eef4f1; }
+.cm-row:hover { background: #f6faf8; }
+
+.cm-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: var(--cm-ink);
+}
+
+.cm-row-main strong { font-size: .92rem; }
+
+.cm-row-main span {
+  font-size: .8rem;
+  color: var(--cm-muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cm-row-main:focus-visible { outline: 2px solid rgba(26, 60, 52, .45); border-radius: 6px; }
+
+.cm-row-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.cm-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--cm-tint);
+  color: var(--cm-green);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.cm-avatar.is-small { width: 34px; height: 34px; font-size: .78rem; }
+
+.cm-empty {
+  margin: 6px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f7faf9;
+  color: var(--cm-muted);
+  font-size: .86rem;
+  text-align: center;
+}
+
+/* ── Chips and buttons ───────────────────────────────────── */
+
+.cm-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f5f3;
+  color: #374151;
+  font-size: .72rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cm-chip.is-danger { background: #fde8e6; color: #b42318; }
+.cm-chip.is-warn { background: #fff4d6; color: #7a4f00; }
+.cm-chip.is-info { background: #eff5ff; color: #1d4fb8; }
+.cm-chip.is-good { background: var(--cm-tint); color: var(--cm-green); }
+
+.cm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--cm-tint-2);
+  background: #fff;
+  color: var(--cm-green);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cm-btn:hover { background: var(--cm-tint); }
+.cm-btn.is-primary { background: var(--cm-green); border-color: var(--cm-green); color: #fff; }
+.cm-btn.is-primary:hover { background: var(--cm-green-dark); }
+.cm-btn.is-small { padding: 6px 10px; font-size: .78rem; border-radius: 8px; }
+.cm-btn:disabled { opacity: .55; cursor: default; }
+.cm-btn:focus-visible, .cm-action:focus-visible, .cm-tab:focus-visible { outline: 2px solid rgba(26, 60, 52, .45); outline-offset: 2px; }
+
+.cm-link {
+  background: none;
+  border: 0;
+  padding: 4px 0 0;
+  color: var(--cm-green);
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── The patient record ──────────────────────────────────── */
+
+.cm-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(880px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(15, 41, 32, .25);
+  color: var(--cm-ink);
+  overflow: hidden;
+}
+
+.cm-dialog[open] { display: flex; flex-direction: column; }
+.cm-dialog::backdrop { background: rgba(15, 26, 20, .45); }
+.cm-dialog--small { width: min(640px, calc(100vw - 24px)); overflow-y: auto; }
+.cm-dialog--small .cm-form { padding: 22px; }
+
+.cm-loading,
+.cm-record-error { padding: 40px; text-align: center; color: var(--cm-muted); }
+
+.cm-record-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, var(--cm-green) 0%, #24574a 100%);
+  color: #fff;
+}
+
+.cm-record-head .cm-avatar { background: rgba(255, 255, 255, .16); color: #fff; }
+.cm-record-title { flex: 1; min-width: 0; }
+.cm-record-title h2 { margin: 0; font-size: 1.25rem; }
+.cm-record-title p { margin: 3px 0 0; font-size: .85rem; opacity: .85; }
+
+.cm-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.cm-icon-btn:hover { background: rgba(255, 255, 255, .24); }
+
+.cm-record-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #f6faf8;
+  border-bottom: 1px solid var(--cm-line);
+}
+
+.cm-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--cm-tint-2);
+  background: #fff;
+  color: var(--cm-green);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cm-action:hover { background: var(--cm-tint); }
+
+.cm-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--cm-line);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+
+.cm-tab {
+  border: 0;
+  background: none;
+  padding: 12px 10px;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--cm-muted);
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cm-tab.active { color: var(--cm-green); border-bottom-color: var(--cm-green); }
+
+.cm-record-body {
+  padding: 18px 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 200px;
+}
+
+.cm-section + .cm-section { margin-top: 18px; }
+
+.cm-section h3 {
+  margin: 0 0 10px;
+  font-size: .78rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--cm-muted);
+}
+
+.cm-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.cm-facts div {
+  background: #f7faf9;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.cm-facts dt { font-size: .74rem; color: var(--cm-muted); }
+.cm-facts dd { margin: 3px 0 0; font-size: .9rem; font-weight: 600; white-space: pre-line; }
+
+.cm-item {
+  border: 1px solid var(--cm-line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.cm-item + .cm-item { margin-top: 10px; }
+.cm-item .cm-facts { margin-top: 10px; }
+
+.cm-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.cm-item-top strong { font-size: .92rem; }
+.cm-item-meta { margin: 4px 0 0; font-size: .8rem; color: var(--cm-muted); }
+.cm-item-text { margin: 6px 0 0; font-size: .88rem; white-space: pre-line; }
+
+.cm-history-row {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef4f1;
+  font-size: .85rem;
+}
+
+.cm-history-row time { color: var(--cm-muted); font-size: .78rem; }
+.cm-history-row div { display: flex; flex-direction: column; gap: 2px; }
+.cm-history-row span { color: #374151; }
+.cm-history-row small { color: var(--cm-muted); text-align: right; }
+
+/* ── Forms ───────────────────────────────────────────────── */
+
+.cm-form h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.cm-form-intro { margin: 0 0 14px; font-size: .85rem; color: var(--cm-muted); }
+
+.cm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.cm-field { display: flex; flex-direction: column; gap: 5px; font-size: .8rem; font-weight: 600; color: #374151; }
+.cm-field.is-full, .cm-check.is-full, .cm-signs.is-full { grid-column: 1 / -1; }
+
+.cm-field input,
+.cm-field select,
+.cm-field textarea {
+  border: 1px solid #d5e3dc;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 400;
+  color: var(--cm-ink);
+  background: #fff;
+}
+
+.cm-field input:focus,
+.cm-field select:focus,
+.cm-field textarea:focus { outline: 2px solid rgba(26, 60, 52, .35); border-color: var(--cm-green); }
+
+.cm-check { display: flex; align-items: flex-start; gap: 8px; font-size: .86rem; color: #374151; cursor: pointer; }
+.cm-check input { margin-top: 3px; accent-color: var(--cm-green); }
+
+.cm-signs {
+  border: 1px solid #f3d3cf;
+  background: #fff9f8;
+  border-radius: 12px;
+  padding: 10px 12px 12px;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px 14px;
+}
+
+.cm-signs legend { font-size: .8rem; font-weight: 700; color: #b42318; padding: 0 4px; }
+
+.cm-form-error { min-height: 1.2em; margin: 10px 0 0; color: #b42318; font-size: .85rem; }
+.cm-form-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+
+/* ── BHW report ──────────────────────────────────────────── */
+
+.cm-report-scope { margin: 4px 0 10px; font-weight: 600; color: var(--cm-green); }
+.cm-report-sub { margin: 18px 0 8px; font-size: .9rem; }
+
+.cm-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.cm-table th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--cm-muted); padding: 8px 10px; background: #f6faf8; }
+.cm-table td { padding: 8px 10px; border-bottom: 1px solid #eef4f1; }
+.cm-table td:last-child, .cm-table th:last-child { text-align: right; }
+.cm-table td:not(:first-child) { font-variant-numeric: tabular-nums; }
+
+/* ── Caseload, requests and the mother's booking card ────── */
+
+.cl2-card-footer .cm-record-btn { background: var(--cm-green); color: #fff; border-color: var(--cm-green); }
+
+.new-booking-tag.is-done { background: #eef4f1; color: #374151; }
+.new-booking-row.is-declined { opacity: .6; }
+
+.booking-status { font-style: normal; font-size: .78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; justify-self: start; }
+.booking-status.is-pending { background: #fff4d6; color: #7a4f00; }
+.booking-status.is-confirmed { background: var(--cm-tint); color: var(--cm-green); }
+.booking-status.is-declined { background: #fde8e6; color: #b42318; }
+.booking-status-note { display: block; color: #b42318; font-size: .78rem; }
+
+.provider-notification-icon[class*="cm-kind-"] { background: var(--cm-tint); color: var(--cm-green); }
+.provider-notification-icon.cm-kind-attention,
+.provider-notification-icon.cm-kind-missed { background: #fde8e6; color: #b42318; }
+
+/* ── Small screens ───────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .cm-board { grid-template-columns: 1fr; gap: 14px; }
+  .cm-row { flex-wrap: wrap; }
+  .cm-row-actions { width: 100%; justify-content: flex-end; }
+  .cm-search { min-width: 0; flex: 1; }
+  .cm-card-head { flex-wrap: wrap; }
+  .cm-card-tools { width: 100%; }
+  .cm-dialog { width: 100vw; max-height: 100vh; border-radius: 0; }
+  .cm-record-head { padding: 14px; }
+  .cm-record-actions { padding: 10px 14px; }
+  .cm-record-body { padding: 14px; }
+  .cm-history-row { grid-template-columns: 1fr; gap: 2px; }
+  .cm-history-row small { text-align: left; }
+}
+
+/* ── Printing the community report ───────────────────────── */
+
+@media print {
+  body.cm-printing * { visibility: hidden; }
+  body.cm-printing #bhwReportCard,
+  body.cm-printing #bhwReportCard * { visibility: visible; }
+  body.cm-printing #bhwReportCard { position: absolute; inset: 0; border: 0; box-shadow: none; }
+  body.cm-printing #bhwReportCard .cm-card-tools { display: none; }
+}
+
+/* Phones: the doctor and BHW overviews stack into one column, two stat cards per row,
+   and the header keeps only the avatar so the bell fits. */
+@media (max-width: 760px) {
+  .pov-stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 16px 0; }
+  .pov-body-cols { grid-template-columns: minmax(0, 1fr); padding: 14px 16px 0; }
+  .pov-right-col { min-width: 0; }
+  #page-bhw .app-bar-right,
+  #page-provider .app-bar-right { gap: 6px; min-width: 0; }
+  #page-bhw .app-bar-right .user-info,
+  #page-provider .app-bar-right .user-info { display: none; }
+  #page-bhw .provider-space-badge { display: none; }
+  /* The bell is not at the screen's edge, so its panel spans the screen instead of hanging off it */
+  #page-bhw .provider-notification-panel,
+  #page-provider .provider-notification-panel {
+    position: fixed;
+    top: 64px;
+    right: 12px;
+    bottom: auto;
+    left: 12px;
+    width: auto;
+  }
+}

@@ -1,0 +1,52 @@
+/* Clinic photo behind the form (Pexels, free to use). A light wash keeps the form easy to read. */
+.register-page {
+  background:
+    linear-gradient(180deg, rgba(247, 245, 242, 0.84) 0%, rgba(247, 245, 242, 0.92) 100%),
+    url("https://images.pexels.com/photos/263201/pexels-photo-263201.jpeg?auto=compress&cs=tinysrgb&w=1600") center / cover no-repeat fixed;
+  min-height: 100vh;
+}
+
+.register-main {
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px 56px;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border: 1px solid #e2ddd7;
+  border-radius: 18px;
+  padding: 32px 30px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+  box-sizing: border-box;
+}
+
+.register-card .ln-welcome {
+  margin-top: 12px;
+}
+
+.register-card .ln-form {
+  margin-top: 18px;
+}
+
+.register-card .ln-error:empty {
+  display: none;
+}
+/* Date of birth and due date side by side */
+.register-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+}
+
+.ln-optional {
+  color: #8a94a3;
+  font-weight: 500;
+  font-size: .9em;
+}
+
+@media (max-width: 520px) {
+  .register-row-2 { grid-template-columns: 1fr; }
+}
