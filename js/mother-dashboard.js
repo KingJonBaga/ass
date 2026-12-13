@@ -680,7 +680,7 @@ const MD_PAST_STATUS = {
 
 function mdAppointmentCard(item, d, past) {
   const key = `${item.title} · ${item.date}${item.time ? ' ' + item.time : ''}`;
-  let status = ['Confirmed', ''];
+  let status = ['Pending', 'appointment-status-pending'];
   if (item.approval === 'pending' && past) status = ['Not confirmed', 'appointment-status-cancelled'];
   else if (item.approval === 'pending') status = ['Waiting for confirmation', 'appointment-status-pending'];
   else if (item.approval === 'declined') status = ['Declined', 'appointment-status-cancelled'];
