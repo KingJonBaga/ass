@@ -52,6 +52,10 @@ class Client:
         assert res.status == 200, f"login failed for {email}: {res.data}"
         return res.data["token"]
 
+    def approve(self, email):
+        """New sign-ups wait for the clinic admin: approve one, as the admin would."""
+        self.app.db.execute("UPDATE users SET status = 'active' WHERE email = ?", (email,))
+
 
 CONSENT = "2026-10-01T08:00:00Z"
 FUTURE  = "2099-01-01T09:00:00"   # always in the future
@@ -112,6 +116,7 @@ class VisitRecordsTests(unittest.TestCase):
     def test_mother_role_cannot_access_visits(self):
         self.req("POST", "/api/register",
                  body={"phone": "0917 123 4567", "dateOfBirth": "1996-03-14", "address": "12 Mabini St, Poblacion", "name": "M Role", "email": "mrole@example.com", "password": "longenough9"})
+        self.client.approve("mrole@example.com")
         tok = self.client.sign_in("mrole@example.com", "longenough9")
         self.assertEqual(self.req("GET", f"/api/mothers/{self.mid}/prenatal", token=tok).status, 403)
 

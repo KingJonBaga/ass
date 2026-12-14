@@ -29,6 +29,7 @@ class NewBookingTests(unittest.TestCase):
         self.client.request("POST", "/api/register", body={
             "name": "Rosa Lim", "email": "rosa@example.com", "password": PASSWORD,
             "phone": "0917 222 3333", "dateOfBirth": "1994-02-02", "address": "8 Luna St, Poblacion"})
+        self.client.approve("rosa@example.com")
         self.mother = self.client.sign_in("rosa@example.com", PASSWORD)
         doctor = self.db.execute("SELECT email FROM users WHERE role = 'physician' LIMIT 1").fetchone()[0]
         midwife = self.db.execute("SELECT email FROM users WHERE role = 'midwife' LIMIT 1").fetchone()[0]

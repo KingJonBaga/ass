@@ -356,33 +356,6 @@ async function amLoadOverviewCare() {
       amStat('Open warning signs', data.openFlags, 'Reported by staff', data.openFlags ? 'alert' : ''),
       amStat('Missed check-ups', a.missed, 'In the last 30 days', a.missed ? 'warn' : ''),
     ]),
-    amEl('div', { className: 'am-ov-grid' }, [
-      amEl('section', { className: 'ov-card' }, [
-        amEl('header', { className: 'ov-card-head' }, [amEl('h2', { textContent: 'Pregnancies by trimester' }), go('mothers', 'View mothers')]),
-        amBars([
-          { label: 'First trimester (weeks 1–13)', value: m.trimesters.first },
-          { label: 'Second trimester (weeks 14–27)', value: m.trimesters.second },
-          { label: 'Third trimester (weeks 28+)', value: m.trimesters.third },
-          { label: 'Due date not recorded', value: m.trimesters.unknown, tone: 'muted' },
-        ].filter(entry => entry.value || entry.tone !== 'muted'), 'No pregnancies recorded yet.'),
-      ]),
-      amEl('section', { className: 'ov-card' }, [
-        amEl('header', { className: 'ov-card-head' }, [amEl('h2', { textContent: 'Mothers by barangay' }), go('settings', 'Barangays')]),
-        amBars(data.byBarangay.slice(0, 8).map(row => ({ label: row.barangay + (row.highRisk ? ` · ${row.highRisk} high risk` : ''), value: row.mothers })),
-          'No mothers registered yet.'),
-      ]),
-      amEl('section', { className: 'ov-card am-ov-places' }, [
-        amEl('header', { className: 'ov-card-head' }, [amEl('h2', { textContent: 'System' })]),
-        amEl('ul', { className: 'am-fact-list' }, [
-          amEl('li', {}, [amEl('span', { textContent: 'Active barangays' }), amEl('strong', { textContent: data.places.barangays })]),
-          amEl('li', {}, [amEl('span', { textContent: 'Health facilities' }), amEl('strong', { textContent: data.places.facilities })]),
-          amEl('li', {}, [amEl('span', { textContent: 'Live announcements' }), amEl('strong', { textContent: data.announcements })]),
-          amEl('li', {}, [amEl('span', { textContent: 'Mothers using the app' }), amEl('strong', { textContent: m.withAccount })]),
-          amEl('li', {}, [amEl('span', { textContent: 'Failed sign-ins (7 days)' }), amEl('strong', { textContent: data.signIns.failed7Days })]),
-        ]),
-        amEl('div', { className: 'am-quick-links' }, [go('highrisk', 'High-risk monitoring'), go('reports', 'Monthly report')]),
-      ]),
-    ]),
   );
 }
 
@@ -415,7 +388,7 @@ if (typeof viewAccount === 'function') {
     set('accountDetailEmail', account.email);
     set('accountDetailRole', amRoleLabel(account.role));
     set('accountDetailJoined', row.dataset.joined);
-    set('accountDetailStatus', row.dataset.status === 'suspended' ? 'Suspended' : 'Active');
+    set('accountDetailStatus', accountStatusLabel(row.dataset.status));
     set('accountDetailPhone', account.phone);
     set('accountDetailFacility', account.facility);
     set('accountDetailBarangay', account.barangay);

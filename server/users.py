@@ -156,7 +156,8 @@ def invite_account(db, data):
 
 
 def set_account_status(db, account_row_id, status):
-    """Sets an account to 'active' or 'suspended'. Returns the account, or None if not found."""
+    """Sets an account to 'active' (also approves a pending one) or 'suspended'.
+    Returns the account, or None if not found."""
     cursor = db.execute("UPDATE users SET status = ? WHERE id = ?", (status, account_row_id))
     if not cursor.rowcount:
         return None
@@ -188,11 +189,13 @@ def register_patient(db, data):
     # The account, her profile and her caseload entry are saved together, or not at all.
     try:
         with transaction(db):
+            # A new account waits for the clinic admin to approve it before she can sign in.
             cursor = db.execute(
-                "INSERT INTO users (email, name, role, password_hash) VALUES (?, ?, ?, ?)",
+                "INSERT INTO users (email, name, role, password_hash, status) VALUES (?, ?, ?, ?, 'pending')",
                 (clean_email, clean_name, role, hash_password(clean_password)),
             )
-            user = {"id": cursor.lastrowid, "email": clean_email, "name": clean_name, "role": role}
+            user = {"id": cursor.lastrowid, "email": clean_email, "name": clean_name, "role": role,
+                    "status": "pending"}
             patient_records.create_registration_records(db, user, details)
     except sqlite3.IntegrityError as error:
         if "UNIQUE" in str(error):

@@ -146,8 +146,9 @@ async function mdLoad() {
   md.loadedAt = Date.now();
   const steps = [
     mdRenderIdentity, mdRenderHero, mdRenderStats, mdRenderProgress, mdRenderVitals, mdRenderNextVisit,
-    mdRenderAnnouncements, mdRenderWeek, mdRenderRecords, mdRenderClinicDays, mdRenderWarnings, mdRenderTips,
+    mdRenderAnnouncements, mdRenderWeek, mdRenderRecords, mdRenderClinicDays, mdRenderTips,
     mdRenderFacility, mdRenderActivity, mdRenderCareUpdates, mdRenderAppointments, mdRenderProfile,
+    mdRenderRecordsPage, mdRenderPostpartumPage,
   ];
   steps.forEach(step => {
     try {
@@ -603,7 +604,7 @@ function mdRenderTips(d) {
   panel.append(...mdKids(mdEl('ul', { className: 'md-tip-list' }, d.tips.slice(0, 7).map(tip => mdEl('li', {}, [
     mdIcon('fa-solid fa-leaf'), mdEl('span', { textContent: tip }),
   ]))), p.stage !== 'postpartum' ? mdEl('p', { className: 'md-footnote', textContent: d.checkupAdvice }) : null));
-  mdPlace(panel, '#mdWarnings');
+  mdPlace(panel, '#mdClinicDays');
 }
 
 function mdRenderFacility(d) {
@@ -793,3 +794,66 @@ function mdRenderProfile(d) {
 }
 
 Object.assign(window, { mdLoad, mdEditPregnancy });
+
+// ── Records, profile prenatal table and postpartum page: her own data only ───
+
+function mdRenderRecordsPage(d) {
+  const checkups = d.health.checkups;
+  const count = document.getElementById('recordsVisitCount');
+  if (count) count.textContent = `${checkups.length} recorded visit${checkups.length === 1 ? '' : 's'}`;
+  const list = document.getElementById('recordsVisitList');
+  if (list) {
+    list.replaceChildren(...(checkups.length ? checkups.map(c => mdEl('li', {}, [
+      mdEl('span', { className: 'timeline-dot' }),
+      mdEl('div', { className: 'timeline-entry' }, [
+        mdEl('h3', { textContent: MD_KIND_LABELS[c.kind] || 'Check-up' }),
+        mdEl('p', { className: 'timeline-meta', textContent: mdDate(c.date) + (c.recordedBy ? ' · ' + c.recordedBy : '') }),
+        mdVitalsText(c.vitals || {}) ? mdEl('p', { className: 'timeline-note', textContent: mdVitalsText(c.vitals || {}) }) : null,
+      ]),
+    ])) : [mdEl('li', { className: 'records-empty', textContent: 'No visits recorded yet. Your check-ups show here once your care team records them.' })]));
+  }
+  const labs = document.getElementById('recordsLabRows');
+  if (labs) {
+    labs.replaceChildren(...(d.health.labs.length ? d.health.labs.map(l => mdEl('tr', {}, [
+      mdEl('th', { scope: 'row', textContent: l.testName }),
+      mdEl('td', { textContent: mdDate(l.takenOn) }),
+      mdEl('td', { textContent: l.result }),
+      mdEl('td', { textContent: l.reviewedBy || '—' }),
+      mdEl('td', { textContent: l.reviewNote || '—' }),
+    ])) : [mdEl('tr', {}, [mdEl('td', { colSpan: 5, textContent: 'No results shared with you yet.' })])]));
+  }
+  const rows = document.getElementById('profilePrenatalRows');
+  if (rows) {
+    rows.replaceChildren(...(checkups.length ? checkups.map(c => mdEl('tr', {}, [
+      mdEl('td', { textContent: mdDate(c.date) }),
+      mdEl('td', { textContent: MD_KIND_LABELS[c.kind] || 'Check-up' }),
+      mdEl('td', { textContent: c.recordedBy || '—' }),
+      mdEl('td', {}, [mdEl('span', { className: 'status-badge status-confirmed', textContent: 'Recorded' })]),
+    ])) : [mdEl('tr', {}, [mdEl('td', { colSpan: 4, textContent: 'No prenatal records yet. Your check-ups show here once your care team records them.' })])]));
+  }
+}
+
+function mdRenderPostpartumPage(d) {
+  const arrival = document.getElementById('postpartumArrival');
+  if (arrival) arrival.textContent = d.pregnancy.edd ? 'Expected ' + mdDate(d.pregnancy.edd) : 'Not set yet';
+  const contacts = document.getElementById('postpartumContacts');
+  if (!contacts) return;
+  const f = d.facility;
+  const tel = number => 'tel:' + number.replace(/[^\d+]/g, '');
+  const items = [
+    ...d.careTeam.team.filter(person => person.phone).map(person => mdEl('li', {}, [
+      mdEl('div', {}, [mdEl('strong', { textContent: person.name }), mdEl('small', { textContent: person.role })]),
+      mdEl('a', { href: tel(person.phone), textContent: person.phone }),
+    ])),
+    f.facility_contact ? mdEl('li', {}, [
+      mdEl('div', {}, [mdEl('strong', { textContent: f.facility_name || 'Health center' }), mdEl('small', { textContent: 'Health center' })]),
+      mdEl('a', { href: tel(f.facility_contact), textContent: f.facility_contact }),
+    ]) : null,
+    f.emergency_hotline ? mdEl('li', {}, [
+      mdEl('div', {}, [mdEl('strong', { textContent: 'Emergency' }), mdEl('small', { textContent: 'Urgent concerns' })]),
+      mdEl('a', { href: tel(f.emergency_hotline), textContent: f.emergency_hotline }),
+    ]) : null,
+  ].filter(Boolean);
+  contacts.replaceChildren(...(items.length ? items
+    : [mdEl('li', { className: 'records-empty', textContent: 'Your midwife and health center contacts show here once they are assigned.' })]));
+}

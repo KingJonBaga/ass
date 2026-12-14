@@ -46,6 +46,10 @@ class Client:
         assert res.status == 200, f"login failed for {email}"
         return res.data["token"]
 
+    def approve(self, email):
+        """New sign-ups wait for the clinic admin: approve one, as the admin would."""
+        self.app.db.execute("UPDATE users SET status = 'active' WHERE email = ?", (email,))
+
 
 class ApiTests(unittest.TestCase):
     @classmethod
@@ -167,6 +171,14 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(created.status, 201)
         self.assertIn(created.data["user"]["role"], ("patient", "mother"),
                       "self-registration should produce a patient or mother role")
+        self.assertTrue(created.data["pending"])
+        # She cannot sign in until the clinic admin approves her account.
+        waiting = self.req("POST", "/api/login", body={"email": email, "password": "longenough1"})
+        self.assertEqual(waiting.status, 403)
+        self.assertIn("approval", waiting.data["error"])
+        user_id = created.data["user"]["id"]
+        approved = self.req("PATCH", f"/api/accounts/{user_id}", token=self.tokens["admin"], body={"status": "active"})
+        self.assertEqual(approved.status, 200, approved.data)
         self.assertEqual(self.req("POST", "/api/login", body={"email": email, "password": "longenough1"}).status, 200)
 
     def test_duplicate_emails_and_weak_passwords_are_refused(self):

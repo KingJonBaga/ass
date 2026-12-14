@@ -185,3 +185,12 @@
 @media (max-width: 600px) {
   .md-week-cols { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Empty states on the records, profile and postpartum pages before her care team adds anything */
+.records-empty {
+  list-style: none;
+  margin: 0;
+  padding: 14px 0;
+  color: var(--patient-muted, #6b7280);
+  font-size: 14px;
+}

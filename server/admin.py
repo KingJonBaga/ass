@@ -451,7 +451,7 @@ ACCOUNT_SQL = """
 
 
 def list_accounts(db):
-    return [_account_out(row) for row in query_all(db, ACCOUNT_SQL + " ORDER BY u.created_at, u.id")]
+    return [_account_out(row) for row in query_all(db, ACCOUNT_SQL + " ORDER BY u.status = 'pending' DESC, u.created_at, u.id")]
 
 
 def get_account(db, account_row_id):

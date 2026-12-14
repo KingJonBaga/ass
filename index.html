@@ -137,17 +137,10 @@
                     autocomplete="street-address">
                   <span class="reg-error" id="registerAddressError"></span>
                 </div>
-                <div class="reg-row">
-                  <div class="reg-field">
-                    <label for="registerDob">Date of birth</label>
-                    <input type="date" id="registerDob" name="dateOfBirth" autocomplete="bday">
-                    <span class="reg-error" id="registerDobError"></span>
-                  </div>
-                  <div class="reg-field">
-                    <label for="registerDue">Due date <span class="reg-optional">(if known)</span></label>
-                    <input type="date" id="registerDue" name="dueDate">
-                    <span class="reg-error" id="registerDueError"></span>
-                  </div>
+                <div class="reg-field">
+                  <label for="registerDob">Date of birth</label>
+                  <input type="date" id="registerDob" name="dateOfBirth" autocomplete="bday">
+                  <span class="reg-error" id="registerDobError"></span>
                 </div>
                 <p class="reg-error reg-form-error" id="registerFormError" role="alert"></p>
                 <div class="reg-actions">
@@ -177,26 +170,6 @@
             <i class="fa-solid fa-xmark"></i>
           </button>
 
-          <!-- A preview of what the app does once she has signed up -->
-          <div class="reg-float reg-chip" aria-hidden="true">
-            <span class="reg-chip-icon"><i class="fa-regular fa-calendar-check"></i></span>
-            <span><strong>Check-up confirmed</strong><small>Prenatal visit · Mon, 10:00 AM</small></span>
-          </div>
-          <div class="reg-bubbles" aria-hidden="true">
-            <span><i class="fa-solid fa-person-breastfeeding"></i></span>
-            <span><i class="fa-solid fa-stethoscope"></i></span>
-            <span><i class="fa-solid fa-user-nurse"></i></span>
-          </div>
-          <div class="reg-float reg-week" id="registerWeek" aria-hidden="true"></div>
-          <div class="reg-float reg-team" aria-hidden="true">
-            <div class="reg-team-head"><strong>Your care team</strong><i class="fa-solid fa-heart-pulse"></i></div>
-            <small>Midwife · Nurse · Doctor · Health worker</small>
-            <div class="reg-team-row">
-              <span class="reg-av">MW</span><span class="reg-av">RN</span><span class="reg-av">MD</span><span
-                class="reg-av">BHW</span>
-              <em>Here for you</em>
-            </div>
-          </div>
         </aside>
       </div>
     </main>
@@ -317,7 +290,7 @@
           PATIENT SPACE
         </div>
 
-        <h2 class="ln-welcome">Hey, welcome<br>back!</h2>
+        <h2 class="ln-welcome">Hey, welcome</h2>
         <p class="ln-welcome-sub">Your next chapter of care starts here. Sign in to catch up.</p>
 
         <form class="ln-form" id="loginForm" novalidate onsubmit="handleLogin(event)">
@@ -815,10 +788,10 @@
           <section class="next-appointment-card" id="patientAppointments">
             <div class="next-appointment-top"><span>NEXT APPOINTMENT</span><i class="fa-regular fa-calendar-check"></i>
             </div>
-            <h2>28-week prenatal check</h2>
-            <p><i class="fa-regular fa-clock"></i> 27 Oct 2026 · 10:30 AM</p>
-            <p><i class="fa-solid fa-location-dot"></i> Bayview Women's Health · Room 4</p>
-            <div class="appointment-provider"><span>AO</span> Dr. Adaeze Okafor</div>
+            <h2>No check-up scheduled</h2>
+            <p><i class="fa-regular fa-clock"></i> Request one with “Schedule a check-up”</p>
+            <p hidden><i class="fa-solid fa-location-dot"></i></p>
+            <div class="appointment-provider" hidden></div>
             <button type="button" onclick="showPatientAppointments()">View appointment details <i
                 class="fa-solid fa-arrow-right"></i></button>
           </section>
@@ -827,20 +800,19 @@
             <header class="patient-panel-heading">
               <div>
                 <h2>Your care plan</h2>
-                <p>3 of 6 complete</p>
-              </div><span class="care-plan-count">3</span>
+                <p>0 of 6 complete</p>
+              </div><span class="care-plan-count">0</span>
             </header>
             <ul class="care-plan-list">
-              <li class="is-complete"><label><input type="checkbox" checked><span>Take prenatal vitamins and iron
+              <li><label><input type="checkbox"><span>Take prenatal vitamins and iron
                     daily<small>Daily</small></span></label></li>
-              <li class="is-complete"><label><input type="checkbox" checked><span>Track blood pressure twice a
+              <li><label><input type="checkbox"><span>Track blood pressure twice a
                     week<small>Weekly</small></span></label></li>
-              <li class="is-complete"><label><input type="checkbox" checked><span>Complete kick counting every
+              <li><label><input type="checkbox"><span>Complete kick counting every
                     evening<small>Daily</small></span></label></li>
-              <li><label><input type="checkbox"><span>Book 32-week growth scan<small>By 05 Nov</small></span></label>
+              <li><label><input type="checkbox"><span>Book 32-week growth scan<small>Around 32 weeks</small></span></label>
               </li>
-              <li><label><input type="checkbox"><span>Attend antenatal class (session 3)<small>31
-                      Oct</small></span></label></li>
+              <li><label><input type="checkbox"><span>Attend antenatal class (session 3)<small>When scheduled</small></span></label></li>
               <li><label><input type="checkbox"><span>Pack hospital bag essentials<small>By 34
                       weeks</small></span></label></li>
             </ul>
@@ -1107,13 +1079,13 @@
               <p class="profile-section-sub">Health information for care coordination</p>
               <div class="profile-fields-grid two-col">
                 <div class="profile-field"><label>Blood type</label>
-                  <div class="field-value">O+</div>
+                  <div class="field-value" id="medicalBloodType">Not recorded yet</div>
                 </div>
                 <div class="profile-field"><label>Known allergies</label>
-                  <div class="field-value">Penicillin</div>
+                  <div class="field-value">Not recorded yet</div>
                 </div>
                 <div class="profile-field full-width"><label>Reported medical history</label>
-                  <div class="field-value">Mild seasonal asthma</div>
+                  <div class="field-value">Not recorded yet</div>
                 </div>
               </div>
             </div>
@@ -1133,24 +1105,9 @@
                       <th>Status</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody id="profilePrenatalRows">
                     <tr>
-                      <td>June 4</td>
-                      <td>Routine prenatal check-up</td>
-                      <td>Dr. Aisha Rahman</td>
-                      <td><span class="status-badge status-confirmed">Recorded</span></td>
-                    </tr>
-                    <tr>
-                      <td>May 21</td>
-                      <td>Pregnancy progress update · Week 26</td>
-                      <td>Dr. Aisha Rahman</td>
-                      <td><span class="status-badge status-confirmed">Recorded</span></td>
-                    </tr>
-                    <tr>
-                      <td>May 7</td>
-                      <td>Routine prenatal check-up</td>
-                      <td>Dr. Aisha Rahman</td>
-                      <td><span class="status-badge status-confirmed">Recorded</span></td>
+                      <td colspan="4">No prenatal records yet. Your check-ups show here once your care team records them.</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1240,65 +1197,11 @@
         <header class="records-panel-heading">
           <div>
             <h2>Prenatal visit history</h2>
-            <p>5 recorded visits</p>
+            <p id="recordsVisitCount">0 recorded visits</p>
           </div>
         </header>
-        <ol class="prenatal-timeline">
-          <li>
-            <span class="timeline-dot"></span>
-            <div class="timeline-entry">
-              <h3>Routine prenatal check <span>27w 6d</span></h3>
-              <p class="timeline-meta">22 Oct 2026 · Dr. Adaeze Okafor</p>
-              <p class="timeline-note">Fundal height 27 cm. Fetal heart rate 147 bpm. Glucose tolerance test normal.
-                Mild ankle swelling reviewed.</p>
-              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 116/73</span><span><i
-                    class="fa-solid fa-weight-scale"></i> 65.2 kg</span></p>
-            </div>
-          </li>
-          <li>
-            <span class="timeline-dot"></span>
-            <div class="timeline-entry">
-              <h3>Routine prenatal check <span>23w 5d</span></h3>
-              <p class="timeline-meta">24 Sep 2026 · Nurse Lena Park</p>
-              <p class="timeline-note">Growth on track. Iron levels rechecked and improving. Discussed sleep and pelvic
-                discomfort.</p>
-              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 114/72</span><span><i
-                    class="fa-solid fa-weight-scale"></i> 62.6 kg</span></p>
-            </div>
-          </li>
-          <li>
-            <span class="timeline-dot"></span>
-            <div class="timeline-entry">
-              <h3>Anatomy ultrasound <span>19w 2d</span></h3>
-              <p class="timeline-meta">20 Aug 2026 · Dr. Adaeze Okafor</p>
-              <p class="timeline-note">Anatomy scan completed. All measurements within expected range. Baby measurements
-                consistent with dates.</p>
-              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 116/73</span><span><i
-                    class="fa-solid fa-weight-scale"></i> 61.4 kg</span></p>
-            </div>
-          </li>
-          <li>
-            <span class="timeline-dot"></span>
-            <div class="timeline-entry">
-              <h3>Routine prenatal check <span>15w 6d</span></h3>
-              <p class="timeline-meta">23 Jul 2026 · Midwife Ruth Alvarez</p>
-              <p class="timeline-note">Nausea settling. Prenatal vitamins reviewed. First trimester screening results
-                reviewed as low risk.</p>
-              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 110/70</span><span><i
-                    class="fa-solid fa-weight-scale"></i> 59.1 kg</span></p>
-            </div>
-          </li>
-          <li>
-            <span class="timeline-dot"></span>
-            <div class="timeline-entry">
-              <h3>First trimester screening <span>11w 4d</span></h3>
-              <p class="timeline-meta">25 Jun 2026 · Dr. Adaeze Okafor</p>
-              <p class="timeline-note">Dating scan confirmed 11w 3d. Heartbeat detected. Baseline blood work collected.
-              </p>
-              <p class="timeline-vitals"><span><i class="fa-regular fa-heart"></i> BP 108/68</span><span><i
-                    class="fa-solid fa-weight-scale"></i> 58.4 kg</span></p>
-            </div>
-          </li>
+        <ol class="prenatal-timeline" id="recordsVisitList">
+          <li class="records-empty">No visits recorded yet. Your check-ups show here once your care team records them.</li>
         </ol>
       </section>
 
@@ -1306,7 +1209,7 @@
         <header class="records-panel-heading">
           <div>
             <h2>Laboratory results</h2>
-            <p>Reference ranges shown for context only</p>
+            <p>Results your care team shared with you</p>
           </div>
         </header>
         <div class="lab-results-table-wrap">
@@ -1316,191 +1219,23 @@
                 <th scope="col">Test</th>
                 <th scope="col">Date</th>
                 <th scope="col">Result</th>
-                <th scope="col">Reference</th>
-                <th scope="col">Status</th>
+                <th scope="col">Reviewed by</th>
+                <th scope="col">Note</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Glucose tolerance (75 g)</th>
-                <td>22 Oct 2026</td>
-                <td>4.8 mmol/L</td>
-                <td>3.5 – 7.8 mmol/L</td>
-                <td><span class="record-status">Normal</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Haemoglobin</th>
-                <td>22 Oct 2026</td>
-                <td>11.4 g/dL</td>
-                <td>11.0 – 15.0 g/dL</td>
-                <td><span class="record-status">Normal</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Ferritin</th>
-                <td>24 Sep 2026</td>
-                <td>28 μg/L</td>
-                <td>15 – 150 μg/L</td>
-                <td><span class="record-status">Normal</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Blood group &amp; antibodies</th>
-                <td>25 Jun 2026</td>
-                <td>O positive, no antibodies</td>
-                <td>—</td>
-                <td><span class="record-status record-status-neutral">Recorded</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Urine protein</th>
-                <td>22 Oct 2026</td>
-                <td>Negative</td>
-                <td>Negative</td>
-                <td><span class="record-status">Normal</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Thyroid stimulating hormone</th>
-                <td>25 Jun 2026</td>
-                <td>1.9 mIU/L</td>
-                <td>0.4 – 4.0 mIU/L</td>
-                <td><span class="record-status">Normal</span></td>
-              </tr>
+            <tbody id="recordsLabRows">
+              <tr><td colspan="5">No results shared with you yet.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section class="records-panel" id="record-history" role="tabpanel" hidden>
-        <div class="medical-history-grid">
-          <section class="records-panel medical-history-card">
-            <header class="records-panel-heading">
-              <div>
-                <h2>Conditions &amp; procedures</h2>
-                <p>Recorded by your care team</p>
-              </div>
-            </header>
-            <div class="history-entry-list">
-              <article>
-                <div>
-                  <h3>Mild iron-deficiency anemia</h3>
-                  <p>Managed with oral iron supplements</p>
-                </div><time>Mar 2025</time>
-              </article>
-              <article>
-                <div>
-                  <h3>Seasonal allergic rhinitis</h3>
-                  <p>Antihistamines as needed</p>
-                </div><time>2011</time>
-              </article>
-              <article>
-                <div>
-                  <h3>Appendectomy</h3>
-                  <p>Laparoscopic, no complications</p>
-                </div><time>Aug 2018</time>
-              </article>
-            </div>
-          </section>
-          <section class="records-panel medical-history-card">
-            <header class="records-panel-heading">
-              <div>
-                <h2>Allergies</h2>
-                <p>Always share these before any treatment</p>
-              </div>
-            </header>
-            <div class="allergy-list">
-              <article>
-                <div>
-                  <h3>Penicillin</h3>
-                  <p>Rash and mild swelling</p>
-                </div><span class="allergy-severity">Moderate</span>
-              </article>
-              <article>
-                <div>
-                  <h3>Peanuts</h3>
-                  <p>Oral itching</p>
-                </div><span class="allergy-severity">Mild</span>
-              </article>
-            </div>
-          </section>
-          <section class="records-panel medical-history-card">
-            <header class="records-panel-heading">
-              <div>
-                <h2>Current medications</h2>
-              </div>
-            </header>
-            <ul class="medication-list">
-              <li><i class="fa-solid fa-pills"></i>
-                <div>
-                  <h3>Ferrous fumarate 210 mg</h3>
-                  <p>1 tablet daily · Anaemia</p>
-                </div>
-              </li>
-              <li><i class="fa-solid fa-pills"></i>
-                <div>
-                  <h3>Prenatal multivitamin</h3>
-                  <p>1 tablet daily · Routine pregnancy support</p>
-                </div>
-              </li>
-              <li><i class="fa-solid fa-pills"></i>
-                <div>
-                  <h3>Vitamin D3 1000 IU</h3>
-                  <p>1 capsule daily · Vitamin D support</p>
-                </div>
-              </li>
-            </ul>
-          </section>
-          <section class="records-panel medical-history-card">
-            <header class="records-panel-heading">
-              <div>
-                <h2>Family &amp; pregnancy history</h2>
-              </div>
-            </header>
-            <div class="family-history-content">
-              <article>
-                <div>
-                  <h3>Gestational diabetes</h3>
-                  <p>Both pregnancies</p>
-                </div><span>Mother</span>
-              </article>
-              <article>
-                <div>
-                  <h3>Hypertension</h3>
-                  <p>Diagnosed at age 52</p>
-                </div><span>Father</span>
-              </article>
-              <div class="previous-pregnancy"><strong>2021 · Live birth · Vaginal delivery</strong>
-                <p>39w 4d · Luca, 3.2 kg · No complications</p>
-              </div>
-            </div>
-          </section>
-        </div>
+        <p class="records-empty">No medical history recorded yet. Your care team adds conditions, allergies,
+          medicines and past pregnancies at your check-ups.</p>
       </section>
-
       <section class="records-panel" id="record-scans" role="tabpanel" hidden>
-        <div class="scan-card-grid">
-          <article class="records-panel scan-card">
-            <header class="records-panel-heading">
-              <div>
-                <h2>Anatomy scan · 19 weeks</h2>
-                <p>20 Aug 2026</p>
-              </div>
-            </header>
-            <div class="scan-card-content">
-              <p>Cephalic presentation, placenta anterior, amniotic fluid normal. Estimated fetal weight 310 g.</p>
-              <div class="scan-image-note"><i class="fa-regular fa-image"></i> Image stored in clinic records</div>
-            </div>
-          </article>
-          <article class="records-panel scan-card">
-            <header class="records-panel-heading">
-              <div>
-                <h2>Dating scan · 11 weeks</h2>
-                <p>25 Jun 2026</p>
-              </div>
-            </header>
-            <div class="scan-card-content">
-              <p>Single live pregnancy, crown-rump length 47 mm, heartbeat present at 162 bpm.</p>
-              <div class="scan-image-note"><i class="fa-regular fa-image"></i> Image stored in clinic records</div>
-            </div>
-          </article>
-        </div>
+        <p class="records-empty">No scans recorded yet.</p>
       </section>
       <div class="app-toast" id="recordsToast" role="status" aria-live="polite"></div>
     </main>
@@ -1563,85 +1298,14 @@
 
       <section class="appointment-panel active" id="appointments-upcoming" role="tabpanel">
         <div class="appointments-list">
-          <article class="appointment-card">
-            <div class="appointment-card-heading">
-              <h2>28-week prenatal check</h2><span class="appointment-status">Confirmed</span>
-            </div>
-            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 27 Oct 2026</span><span><i
-                  class="fa-regular fa-clock"></i> 10:30 AM</span><span><i class="fa-solid fa-location-dot"></i> In
-                person</span></p>
-            <p class="appointment-description">Bring your home blood pressure log and urine sample.</p>
-            <div class="appointment-card-footer">
-              <span>Dr. Adaeze Okafor · Bayview Women's Health · Room 4</span>
-              <div>
-                <button type="button" class="appointment-action appointment-reschedule"
-                  onclick="rescheduleAppointment(this)">Reschedule</button>
-                <button type="button" class="appointment-action appointment-cancel"
-                  onclick="cancelAppointment(this)">Cancel</button>
-              </div>
-            </div>
-          </article>
-          <article class="appointment-card">
-            <div class="appointment-card-heading">
-              <h2>Antenatal class · Session 3</h2><span class="appointment-status">Confirmed</span>
-            </div>
-            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 31 Oct 2026</span><span><i
-                  class="fa-regular fa-clock"></i> 6:00 PM</span><span><i class="fa-solid fa-location-dot"></i> In
-                person</span></p>
-            <p class="appointment-description">Topic: labour positions and breathing practice. Partners welcome.</p>
-            <div class="appointment-card-footer">
-              <span>Midwife Ruth Alvarez · Community Room, Bayview Women's Health</span>
-              <div>
-                <button type="button" class="appointment-action appointment-reschedule"
-                  onclick="rescheduleAppointment(this)">Reschedule</button>
-                <button type="button" class="appointment-action appointment-cancel"
-                  onclick="cancelAppointment(this)">Cancel</button>
-              </div>
-            </div>
-          </article>
-          <article class="appointment-card">
-            <div class="appointment-card-heading">
-              <h2>32-week growth scan</h2><span class="appointment-status appointment-status-pending">Pending</span>
-            </div>
-            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 12 Nov 2026</span><span><i
-                  class="fa-regular fa-clock"></i> 9:15 AM</span><span><i class="fa-solid fa-location-dot"></i> In
-                person</span></p>
-            <p class="appointment-description">Awaiting imaging department confirmation.</p>
-            <div class="appointment-card-footer">
-              <span>Dr. Adaeze Okafor · Imaging Suite, Level 2</span>
-              <div>
-                <button type="button" class="appointment-action appointment-reschedule"
-                  onclick="rescheduleAppointment(this)">Reschedule</button>
-                <button type="button" class="appointment-action appointment-cancel"
-                  onclick="cancelAppointment(this)">Cancel</button>
-              </div>
-            </div>
-          </article>
-          <article class="appointment-card">
-            <div class="appointment-card-heading">
-              <h2>Prenatal check (telehealth)</h2><span class="appointment-status">Confirmed</span>
-            </div>
-            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 26 Nov 2026</span><span><i
-                  class="fa-regular fa-clock"></i> 2:00 PM</span><span><i class="fa-solid fa-video"></i> Video</span>
-            </p>
-            <p class="appointment-description">Review kick counts, swelling, and birth plan draft.</p>
-            <div class="appointment-card-footer">
-              <span>Nurse Lena Park · Video call link sent by email</span>
-              <div>
-                <button type="button" class="appointment-action appointment-reschedule"
-                  onclick="rescheduleAppointment(this)">Reschedule</button>
-                <button type="button" class="appointment-action appointment-cancel"
-                  onclick="cancelAppointment(this)">Cancel</button>
-              </div>
-            </div>
-          </article>
+          <div class="md-appointments-empty"><strong>No upcoming appointments</strong></div>
         </div>
 
         <aside class="appointments-sidebar">
           <section class="appointment-side-card">
             <header>
               <h2>Preparation checklist</h2>
-              <p>For your 28-week visit</p>
+              <p>For your next visit</p>
             </header>
             <ul class="appointment-checklist">
               <li><label><input type="checkbox"><span>Bring your home blood pressure log</span></label></li>
@@ -1655,8 +1319,7 @@
               <h2>Clinic contact</h2>
             </header>
             <div>
-              <strong>Bayview Women's Health</strong>
-              <a href="tel:+14155550180">+1 (415) 555-0180</a>
+              <strong>Your health center</strong>
               <p>Call the clinic directly for urgent concerns, changes within 24 hours, or if you feel unwell.</p>
             </div>
           </section>
@@ -1665,56 +1328,13 @@
 
       <section class="appointment-panel" id="appointments-past" role="tabpanel" hidden>
         <div class="appointments-list">
-          <article class="appointment-card past-appointment-card">
-            <div class="appointment-card-heading">
-              <h2>27-week prenatal check</h2><span
-                class="appointment-status appointment-status-completed">Completed</span>
-            </div>
-            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 22 Oct 2026</span><span><i
-                  class="fa-regular fa-clock"></i> 10:00 AM</span><span><i class="fa-solid fa-location-dot"></i> In
-                person</span></p>
-            <p class="appointment-description">Glucose tolerance test completed. All results normal.</p>
-            <div class="appointment-card-footer"><span>Dr. Adaeze Okafor · Bayview Women's Health · Room 4</span></div>
-          </article>
-          <article class="appointment-card past-appointment-card">
-            <div class="appointment-card-heading">
-              <h2>23-week prenatal check</h2><span
-                class="appointment-status appointment-status-completed">Completed</span>
-            </div>
-            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 24 Sep 2026</span><span><i
-                  class="fa-regular fa-clock"></i> 11:30 AM</span><span><i class="fa-solid fa-location-dot"></i> In
-                person</span></p>
-            <p class="appointment-description">Blood pressure stable, iron levels improving.</p>
-            <div class="appointment-card-footer"><span>Nurse Lena Park · Bayview Women's Health · Room 2</span></div>
-          </article>
-          <article class="appointment-card past-appointment-card">
-            <div class="appointment-card-heading">
-              <h2>Anatomy ultrasound</h2><span class="appointment-status appointment-status-completed">Completed</span>
-            </div>
-            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 20 Aug 2026</span><span><i
-                  class="fa-regular fa-clock"></i> 8:45 AM</span><span><i class="fa-solid fa-location-dot"></i> In
-                person</span></p>
-            <p class="appointment-description">Anatomy scan within expected range.</p>
-            <div class="appointment-card-footer"><span>Dr. Adaeze Okafor · Imaging Suite, Level 2</span></div>
-          </article>
-          <article class="appointment-card past-appointment-card">
-            <div class="appointment-card-heading">
-              <h2>15-week prenatal check</h2><span
-                class="appointment-status appointment-status-completed">Completed</span>
-            </div>
-            <p class="appointment-datetime"><span><i class="fa-regular fa-calendar"></i> 23 Jul 2026</span><span><i
-                  class="fa-regular fa-clock"></i> 3:15 PM</span><span><i class="fa-solid fa-location-dot"></i> In
-                person</span></p>
-            <p class="appointment-description">First trimester screening reviewed as low risk.</p>
-            <div class="appointment-card-footer"><span>Midwife Ruth Alvarez · Bayview Women's Health · Room 5</span>
-            </div>
-          </article>
+          <div class="md-appointments-empty"><strong>No past appointments yet</strong></div>
         </div>
         <aside class="appointments-sidebar">
           <section class="appointment-side-card">
             <header>
               <h2>Preparation checklist</h2>
-              <p>For your 28-week visit</p>
+              <p>For your next visit</p>
             </header>
             <ul class="appointment-checklist">
               <li><label><input type="checkbox"><span>Bring your home blood pressure log</span></label></li>
@@ -1728,8 +1348,7 @@
               <h2>Clinic contact</h2>
             </header>
             <div>
-              <strong>Bayview Women's Health</strong>
-              <a href="tel:+14155550180">+1 (415) 555-0180</a>
+              <strong>Your health center</strong>
               <p>Call the clinic directly for urgent concerns, changes within 24 hours, or if you feel unwell.</p>
             </div>
           </section>
@@ -3042,8 +2661,8 @@
             <div class="postpartum-progress-track" role="progressbar" aria-label="Postpartum checklist progress"
               aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="postpartumProgressFill"></span></div>
             <div class="postpartum-plan-summary">
-              <div><span>EXPECTED ARRIVAL</span><strong>Expected 09 Jan 2027</strong></div>
-              <div><span>FEEDING PLAN</span><strong>Breastfeeding with paced bottle support</strong></div>
+              <div><span>EXPECTED ARRIVAL</span><strong id="postpartumArrival">Not set yet</strong></div>
+              <div><span>FEEDING PLAN</span><strong>Not set yet</strong></div>
               <div><span>NEXT REVIEW</span><strong>6-week postnatal check</strong></div>
             </div>
           </section>
@@ -3072,7 +2691,7 @@
           <section class="postpartum-side-card newborn-care-card">
             <header>
               <h2>Newborn care</h2>
-              <p>Baby Santos</p>
+              <p>Your baby</p>
             </header>
             <ul>
               <li><span class="newborn-care-icon"><i class="fa-regular fa-heart"></i></span>
@@ -3097,19 +2716,8 @@
             <header>
               <h2>Support contacts</h2>
             </header>
-            <ul>
-              <li>
-                <div><strong>Ruth Alvarez</strong><small>Midwife</small></div><a href="tel:+14155550166">+1 (415)
-                  555-0166</a>
-              </li>
-              <li>
-                <div><strong>Bayview feeding clinic</strong><small>Lactation support</small></div><a
-                  href="tel:+14155550177">+1 (415) 555-0177</a>
-              </li>
-              <li>
-                <div><strong>Labour &amp; delivery triage</strong><small>Urgent concerns</small></div><a
-                  href="tel:+14155550100">+1 (415) 555-0100</a>
-              </li>
+            <ul id="postpartumContacts">
+              <li class="records-empty">Your midwife and health center contacts show here once they are assigned.</li>
             </ul>
             <p class="postpartum-emergency-note">For emergencies call your local emergency number. This system does
               not dispatch care.</p>

@@ -259,7 +259,7 @@ async function handleResetConfirm(e) {
 // Creates a patient account in the database, then sends the user to the sign-in form.
 // ── Sign-up (two steps: her account, then about her) ───────────────────────
 
-const REGISTER_STEP_FIELDS = { 1: ['name', 'email', 'password', 'confirm'], 2: ['phone', 'address', 'dob', 'due'] };
+const REGISTER_STEP_FIELDS = { 1: ['name', 'email', 'password', 'confirm'], 2: ['phone', 'address', 'dob'] };
 
 function _registerFields() {
   return {
@@ -267,7 +267,6 @@ function _registerFields() {
     email: document.getElementById('registerEmail'),
     phone: document.getElementById('registerPhone'),
     dob: document.getElementById('registerDob'),
-    due: document.getElementById('registerDue'),
     address: document.getElementById('registerAddress'),
     password: document.getElementById('registerPassword'),
     confirm: document.getElementById('registerConfirm')
@@ -338,10 +337,6 @@ function _registerCheck(keys) {
   const age = born ? (today - born) / (365.25 * 24 * 3600 * 1000) : 0;
   if (!born) problems.dob = 'Please enter your date of birth.';
   else if (age < 10 || age > 60) problems.dob = 'Please check your date of birth.';
-  if (v('due')) {
-    const weeksAway = (new Date(v('due') + 'T00:00') - today) / (7 * 24 * 3600 * 1000);
-    if (weeksAway < -8 || weeksAway > 42) problems.due = 'Please check your expected due date.';
-  }
   if (v('address').trim().length < 3) problems.address = 'Please enter your home address.';
   if (v('password').length < 8) problems.password = 'Password must be at least 8 characters.';
   if (v('confirm') !== v('password')) problems.confirm = 'The passwords do not match.';
@@ -395,35 +390,6 @@ function toggleRegisterPw(button) {
   button.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
 }
 
-// The week strip on the sign-up photo shows the real current week.
-function renderRegisterWeek() {
-  const box = document.getElementById('registerWeek');
-  if (!box) return;
-  const today = new Date();
-  const start = new Date(today);
-  start.setDate(today.getDate() - today.getDay());
-  const head = document.createElement('div');
-  head.className = 'reg-week-head';
-  head.innerHTML = '<strong>This week</strong><span><i class="fa-solid fa-circle"></i> Check-up</span>';
-  const days = Array.from({ length: 7 }, (_, i) => {
-    const day = new Date(start);
-    day.setDate(start.getDate() + i);
-    const cell = document.createElement('span');
-    cell.className = 'reg-day';
-    if (day.toDateString() === today.toDateString()) cell.classList.add('is-today');
-    if (i === (today.getDay() + 2) % 7) cell.classList.add('has-visit');
-    const name = document.createElement('small');
-    name.textContent = day.toLocaleDateString('en', { weekday: 'short' }).slice(0, 2);
-    const date = document.createElement('b');
-    date.textContent = day.getDate();
-    cell.append(name, date);
-    return cell;
-  });
-  box.replaceChildren(head, ...days);
-}
-document.addEventListener('DOMContentLoaded', renderRegisterWeek);
-if (document.readyState !== 'loading') renderRegisterWeek();
-
 async function handleRegister(e) {
   e.preventDefault();
   // Enter on the first step moves on instead of sending a half-filled form.
@@ -439,7 +405,6 @@ async function handleRegister(e) {
     name: fields.name.value,
     phone: fields.phone.value.trim(),
     dateOfBirth: fields.dob.value,
-    dueDate: fields.due.value,
     address: fields.address.value.trim()
   };
 
@@ -465,7 +430,6 @@ async function handleRegister(e) {
       const field = response.status === 409 ? 'email'
         : /phone|mobile/i.test(message) ? 'phone'
         : /birth/i.test(message) ? 'dob'
-        : /due date/i.test(message) ? 'due'
         : /address/i.test(message) ? 'address'
         : /password/i.test(message) ? 'password'
         : /email/i.test(message) ? 'email' : 'name';
@@ -473,19 +437,13 @@ async function handleRegister(e) {
       return;
     }
     document.getElementById('registerForm').reset();
-    if (withGoogle) {
-      // Signed up with Google: she is signed in straight away.
-      registerLeaveGoogle();
-      window.caapSession.setToken(data.token);
-      enterWorkspace(data.user);
-      showToast('Welcome to NURTURA! Your account is ready.');
-      return;
-    }
+    // Every new account waits for the clinic admin's approval before she can sign in.
+    if (withGoogle) registerLeaveGoogle();
     document.getElementById('email').value = data.user.email;
     document.getElementById('password').value = '';
     registerShowStep(1);
     showPage('login');
-    showToast('Account created. Sign in with your new password.');
+    showToast('Account created. It is waiting for approval by the clinic admin; you can sign in once it is approved.');
   } catch (error) {
     document.getElementById('registerFormError').textContent =
       "Can't reach the server. Double-click start.bat, then open http://localhost:3000.";

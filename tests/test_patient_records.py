@@ -28,6 +28,7 @@ class PatientRecordTests(unittest.TestCase):
     def _register(self, email, name):
         res = self.client.request("POST", "/api/register", body={"phone": "0917 123 4567", "dateOfBirth": "1996-03-14", "address": "12 Mabini St, Poblacion", "email": email, "name": name, "password": PASSWORD})
         self.assertEqual(res.status, 201, res.data)
+        self.client.approve(email)
         return self.client.sign_in(email, PASSWORD)
 
     def call(self, method, path, body=None, token=None):

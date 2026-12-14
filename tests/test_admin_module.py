@@ -43,6 +43,7 @@ class AdminModuleTests(unittest.TestCase):
         self.assertEqual(res.status, 201, res.data)
         self.admin = self.client.sign_in("admin@example.com", STAFF_PASSWORD)
         self.rhu_admin = self.client.sign_in("rhu.admin@rhu.example", STAFF_PASSWORD)
+        self.client.approve("rosa@example.com")
         self.mother = self.client.sign_in("rosa@example.com", MOTHER_PASSWORD)
         self.doctor = self.client.sign_in("a.okafor@rhu.example", STAFF_PASSWORD)
         self.midwife = self.client.sign_in("c.lim@rhu.example", STAFF_PASSWORD)

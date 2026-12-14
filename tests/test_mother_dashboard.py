@@ -54,6 +54,7 @@ class MotherDashboardTests(unittest.TestCase):
             "name": "Rosa Lim", "email": "rosa@example.com", "password": MOTHER_PASSWORD,
             "phone": "0917 222 3333", "dateOfBirth": "1994-02-02", "address": "8 Luna St, Poblacion"})
         self.assertEqual(res.status, 201, res.data)
+        self.client.approve("rosa@example.com")
         self.mother = self.client.sign_in("rosa@example.com", MOTHER_PASSWORD)
         self.doctor = self.client.sign_in("a.okafor@rhu.example", STAFF_PASSWORD)
         self.midwife = self.client.sign_in("c.lim@rhu.example", STAFF_PASSWORD)

@@ -134,7 +134,7 @@ class App:
             if "user" not in result:
                 raise HttpError(result.get("status", 400), result["error"])
             audit.record_audit(db, {"email": result["user"]["email"], "role": result["user"]["role"]}, "register")
-            return 201, {"user": result["user"]}
+            return 201, {"user": result["user"], "pending": True}
 
         def google_profile(token):
             try:
@@ -143,14 +143,13 @@ class App:
                 raise HttpError(error.status, error.message)
 
         def register_with_google(body):
-            # Signs her straight in: she has no password to type on the sign-in page.
+            # Like any new account, it waits for the clinic admin's approval before she can sign in.
             profile = google_profile(body.get("googleAccessToken"))
             result = users.register_patient_with_google(db, body, profile)
             if "user" not in result:
                 raise HttpError(result.get("status", 400), result["error"])
-            user = {**result["user"], "status": "active"}
-            audit.record_audit(db, user, "register_google")
-            return 201, {"user": user, "token": sessions.create_session(db, user)}
+            audit.record_audit(db, result["user"], "register_google")
+            return 201, {"user": result["user"], "pending": True}
 
         def google_config(ctx):
             client = google_auth.client_id()
@@ -162,11 +161,18 @@ class App:
             if not user:
                 # No account yet: the page takes her to sign-up with her Google name and email filled in.
                 return 200, {"needsRegistration": True, "email": profile["email"], "name": profile["name"]}
-            if user["status"] == "suspended":
-                audit.record_audit(db, user, "login_suspended")
-                raise HttpError(403, "This account is suspended. Contact the administrator.")
+            refuse_inactive(user)
             audit.record_audit(db, user, "login_google")
             return 200, {"user": user, "token": sessions.create_session(db, user)}
+
+        def refuse_inactive(user):
+            if user["status"] == "pending":
+                audit.record_audit(db, user, "login_pending")
+                raise HttpError(403, "Your account is waiting for approval by the clinic admin. "
+                                     "You can sign in once it is approved.")
+            if user["status"] != "active":
+                audit.record_audit(db, user, "login_suspended")
+                raise HttpError(403, "This account is suspended. Contact the administrator.")
 
         def login(ctx):
             body = ctx["body"]
@@ -174,9 +180,7 @@ class App:
             if not user:
                 audit.record_audit(db, {"email": str(body.get("email") or ""), "role": "unknown"}, "login_failed")
                 raise HttpError(401, "Email or password is incorrect.")
-            if user["status"] == "suspended":
-                audit.record_audit(db, user, "login_suspended")
-                raise HttpError(403, "This account is suspended. Contact the administrator.")
+            refuse_inactive(user)
             audit.record_audit(db, user, "login")
             return 200, {"user": user, "token": sessions.create_session(db, user)}
 

@@ -917,6 +917,8 @@ async function loadPatientRecord(user) {
   const labels = {};
   Object.entries(NA_PROFILE_COLUMNS).forEach(([label, column]) => { labels[label] = record.profile[column] || ''; });
   naApplyProfile(labels);
+  const bloodType = document.getElementById('medicalBloodType');
+  if (bloodType) bloodType.textContent = record.profile.blood_type || 'Not recorded yet';
   document.querySelectorAll('.patient-user-info small').forEach(el => { el.textContent = 'Patient'; });
   const idLine = document.querySelector('.patient-profile-identity small');
   if (idLine) idLine.textContent = user.email;

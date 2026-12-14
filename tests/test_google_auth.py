@@ -61,15 +61,19 @@ class GoogleSignInRouteTests(unittest.TestCase):
         self.assertEqual(res.data, {"needsRegistration": True, "email": "joy.mercado@gmail.com", "name": "Joy Mercado"})
         self.assertIsNone(self.db.execute("SELECT id FROM users WHERE email = 'joy.mercado@gmail.com'").fetchone())
 
-    def test_signing_up_with_google_uses_the_google_email_and_signs_her_in(self):
+    def test_signing_up_with_google_uses_the_google_email_and_waits_for_approval(self):
         with google_says():
             res = self.post("/api/register", {**DETAILS, "email": "someone.else@example.com",
                                               "googleAccessToken": "token"})
         self.assertEqual(res.status, 201, res.data)
         self.assertEqual(res.data["user"]["email"], "joy.mercado@gmail.com")
         self.assertEqual(res.data["user"]["role"], "mother")
-        me = self.client.request("GET", "/api/me", token=res.data["token"])
-        self.assertEqual(me.data["user"]["name"], "Joy Mercado")
+        # Like any sign-up, she is not signed in until the clinic admin approves her account.
+        self.assertTrue(res.data["pending"])
+        self.assertNotIn("token", res.data)
+        with google_says():
+            self.assertEqual(self.post("/api/auth/google", {"accessToken": "token"}).status, 403)
+        self.db.execute("UPDATE users SET status = 'active' WHERE email = 'joy.mercado@gmail.com'")
         # Her profile and caseload entry are saved like any other sign-up
         user_id = res.data["user"]["id"]
         self.assertIsNotNone(self.db.execute("SELECT 1 FROM patient_profiles WHERE user_id = ?", (user_id,)).fetchone())

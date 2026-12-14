@@ -45,7 +45,7 @@ def get_session_user(db, token):
         """
         SELECT u.id, u.email, u.name, u.role
         FROM sessions s JOIN users u ON u.id = s.user_id
-        WHERE s.token_hash = ?
+        WHERE s.token_hash = ? AND u.status = 'active'
         """,
         (hash_token(token),),
     )

@@ -57,6 +57,10 @@ class Client:
         assert res.status == 200, f"login failed for {email}: {res.data}"
         return res.data["token"]
 
+    def approve(self, email):
+        """New sign-ups wait for the clinic admin: approve one, as the admin would."""
+        self.app.db.execute("UPDATE users SET status = 'active' WHERE email = ?", (email,))
+
 
 # ── Fixtures ──────────────────────────────────────────────────────────────────
 
@@ -101,6 +105,7 @@ class MothersTests(unittest.TestCase):
         self.req("POST", "/api/register",
                  body={"phone": "0917 123 4567", "dateOfBirth": "1996-03-14", "address": "12 Mabini St, Poblacion", "name": "Test Mother", "email": "tm@example.com",
                        "password": "longenough1"})
+        self.client.approve("tm@example.com")
         tok = self.client.sign_in("tm@example.com", "longenough1")
         self.assertEqual(self.req("GET",  "/api/mothers",   token=tok).status, 403)
         self.assertEqual(self.req("POST", "/api/mothers",   token=tok).status, 403)

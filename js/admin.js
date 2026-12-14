@@ -80,6 +80,10 @@ function setAccountsMessage(text) {
   document.getElementById('accountCount').textContent = '';
 }
 
+function accountStatusLabel(status) {
+  return status === 'suspended' ? 'Suspended' : status === 'pending' ? 'Waiting for approval' : 'Active';
+}
+
 function buildAccountRow(account) {
   const row = document.createElement('tr');
   row.dataset.role = account.role;
@@ -113,8 +117,9 @@ function buildAccountRow(account) {
   const statusCell = document.createElement('td');
   const status = document.createElement('span');
   const suspended = account.status === 'suspended';
-  status.className = 'account-status ' + (suspended ? 'suspended' : 'active');
-  status.textContent = suspended ? 'Suspended' : 'Active';
+  const pending = account.status === 'pending';
+  status.className = 'account-status ' + (suspended ? 'suspended' : pending ? 'pending' : 'active');
+  status.textContent = accountStatusLabel(account.status);
   statusCell.appendChild(status);
 
   const actionsCell = document.createElement('td');
@@ -129,7 +134,8 @@ function buildAccountRow(account) {
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'account-state-button';
-  toggle.textContent = suspended ? 'Activate' : 'Suspend';
+  toggle.textContent = pending ? 'Approve' : suspended ? 'Activate' : 'Suspend';
+  if (pending) toggle.classList.add('is-approve');
   toggle.addEventListener('click', () => toggleAccount(toggle));
   actions.append(view, toggle);
   actionsCell.appendChild(actions);
@@ -164,13 +170,14 @@ function viewAccount(button) {
   document.getElementById('accountDetailEmail').textContent = row.dataset.email;
   document.getElementById('accountDetailRole').textContent = row.cells[1].textContent;
   document.getElementById('accountDetailJoined').textContent = row.dataset.joined;
-  document.getElementById('accountDetailStatus').textContent = row.dataset.status === 'suspended' ? 'Suspended' : 'Active';
+  document.getElementById('accountDetailStatus').textContent = accountStatusLabel(row.dataset.status);
   document.getElementById('accountDetailDialog').showModal();
 }
 
 async function toggleAccount(button) {
   const row = button.closest('tr');
-  const nextStatus = row.dataset.status === 'suspended' ? 'active' : 'suspended';
+  const wasPending = row.dataset.status === 'pending';
+  const nextStatus = row.dataset.status === 'active' ? 'suspended' : 'active';
   button.disabled = true;
   try {
     const response = await fetch(`/api/accounts/${row.dataset.id}`, {
@@ -186,7 +193,7 @@ async function toggleAccount(button) {
     }
     showAdminToast(row.dataset.name + (nextStatus === 'suspended'
       ? ' is suspended and can no longer sign in.'
-      : ' is active again.'));
+      : wasPending ? ' is approved and can now sign in.' : ' is active again.'));
     await loadAccounts();
   } catch (error) {
     button.disabled = false;

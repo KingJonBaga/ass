@@ -13,7 +13,8 @@ const OV_ACTION_LABELS = {
   login_suspended: 'Sign-in refused (suspended)',
   account_invited: 'Account invited',
   account_suspended: 'Account suspended',
-  account_activated: 'Account reactivated',
+  account_activated: 'Account activated or approved',
+  login_pending: 'Sign-in refused (waiting for approval)',
   register: 'Patient registered',
   password_reset_requested: 'Password reset requested',
   password_reset_completed: 'Password reset completed',
@@ -137,7 +138,7 @@ async function loadAdminOverview() {
     const suspensions = events.filter(e => e.action === 'account_suspended').length;
 
     _ovText('ovTotal', accounts.length);
-    _ovText('ovActive', accounts.length - suspended);
+    _ovText('ovActive', accounts.filter(a => a.status === 'active').length);
     _ovText('ovSuspended', suspended);
     _ovText('ovSignins', signinsToday);
     _ovText('ovInvited', invited);
